@@ -1,4 +1,4 @@
-import { Archivo, Bodoni_Moda, Bricolage_Grotesque, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Archivo, Cormorant_Garamond, Bricolage_Grotesque, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 
 /**
  * Self-hosted at build time by next/font — no request to Google from the
@@ -13,8 +13,10 @@ export const archivo = Archivo({
   display: "swap",
 });
 
-export const bodoni = Bodoni_Moda({
+export const bodoni = Cormorant_Garamond({
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-bodoni",
   display: "swap",
   preload: false,

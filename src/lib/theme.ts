@@ -49,9 +49,9 @@ export function accentText(accent: string): string {
 const FONT_STACKS: Record<Theme["fontPairing"], { display: string; transform: string; stretch: string; tracking: string; weight: string }> = {
   signage: {
     display: "var(--font-archivo)",
-    transform: "uppercase",
-    stretch: "125%",
-    tracking: "0.005em",
+    transform: "none",
+    stretch: "100%",
+    tracking: "-0.03em",
     weight: "800",
   },
   editorial: {
@@ -77,6 +77,7 @@ const RADII: Record<Theme["corners"], { card: string; control: string; pill: str
 };
 
 export const ACCENT_PRESETS = [
+  { name: "Feisty Pink", value: "#FF5FA8" },
   { name: "Petrol", value: "#0F4C5C" },
   { name: "Ink", value: "#161614" },
   { name: "Pine", value: "#1D5B3A" },

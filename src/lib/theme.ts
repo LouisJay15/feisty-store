@@ -32,6 +32,8 @@ export function contrastRatio(a: string, b: string): number {
 
 const INK = "#161614";
 const WHITE = "#ffffff";
+/** Feisty™'s dark purple page colour: `--paper` in src/app/globals.css. */
+export const PAPER = "#2A0D33";
 
 /** Text colour for a surface filled with `accent`: whichever reads better. */
 export function readableOn(accent: string): string {
@@ -39,11 +41,12 @@ export function readableOn(accent: string): string {
 }
 
 /**
- * The accent as a text colour on white. Light accents (a pale yellow, say)
- * are fine as button fills but unreadable as text, so text falls back to ink.
+ * The accent as a text colour on the page (sale prices, links). The pages are
+ * dark purple, so a dark accent (plum, ink) would vanish there: text then
+ * falls back to the page's white ink, while the accent still fills buttons.
  */
 export function accentText(accent: string): string {
-  return contrastRatio(accent, WHITE) >= 4.5 ? accent : INK;
+  return contrastRatio(accent, PAPER) >= 4.5 ? accent : WHITE;
 }
 
 const FONT_STACKS: Record<Theme["fontPairing"], { display: string; transform: string; stretch: string; tracking: string; weight: string }> = {

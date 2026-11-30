@@ -171,7 +171,7 @@ export const CORNER_STYLES = ["sharp", "soft", "round"] as const;
 export const settingsSchema = z.object({
   store: z
     .object({
-      name: z.string().trim().min(1, "Your store needs a name").max(60).default("My Store"),
+      name: z.string().trim().min(1, "Your store needs a name").max(60).default("Feisty™"),
       tagline: text(120),
       description: text(500),
       logoUrl: imageUrlSchema.default(""),
@@ -181,7 +181,7 @@ export const settingsSchema = z.object({
         .trim()
         .toUpperCase()
         .refine(isSupportedCurrency, "Unknown currency code")
-        .default("USD"),
+        .default("ZAR"),
       /** Canonical address used in shared links. Blank = the address in use. */
       siteUrl: optionalUrl,
     })
@@ -257,8 +257,9 @@ export const settingsSchema = z.object({
 
   theme: z
     .object({
-      accent: hexColor.default("#0F4C5C"),
-      fontPairing: z.enum(FONT_PAIRINGS).default("signage"),
+      // Feisty™: Feisty Pink, with Cormorant Garamond headings.
+      accent: hexColor.default("#FF5FA8"),
+      fontPairing: z.enum(FONT_PAIRINGS).default("editorial"),
       corners: z.enum(CORNER_STYLES).default("soft"),
     })
     .prefault({}),

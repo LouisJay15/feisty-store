@@ -18,6 +18,8 @@ const eslintConfig = defineConfig([
     "tests/.artifacts/**",
     ".data/**",
     ".data-backups/**",
+    // Netlify's local build output (`netlify build`).
+    ".netlify/**",
   ]),
 ]);
 

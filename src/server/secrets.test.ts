@@ -53,12 +53,12 @@ describe("secrets", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("have only placeholders in .env.example", () => {
+  it("have no values at all in .env.example, only blanks to fill in", () => {
     const example = readFileSync(path.join(root, ".env.example"), "utf8");
-    for (const line of example.split("\n").filter((entry) => /^[A-Z_]+=/.test(entry))) {
-      const value = line.slice(line.indexOf("=") + 1);
-      expect(value === "" || /^your-|^https:\/\/your-|^true$|^false$/.test(value), line).toBe(true);
-    }
-    expect(example).not.toMatch(/sb_secret_[A-Za-z0-9]/);
+    const settings = example.split("\n").filter((entry) => /^[A-Z_]+=/.test(entry));
+    expect(settings.map((line) => line.split("=")[0])).toEqual(
+      expect.arrayContaining(["SUPABASE_SECRET_KEY", "PAYFAST_MERCHANT_KEY", "PAYFAST_PASSPHRASE"]),
+    );
+    for (const line of settings) expect(line, line).toMatch(/^[A-Z_]+=$/);
   });
 });

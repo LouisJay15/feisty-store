@@ -3,7 +3,7 @@
  * first — `npm run test:e2e` does both.
  *
  *   node tests/e2e/server.mjs                  the store, on a brand-new local
- *                                              data folder (the demo store)
+ *                                              data folder (Halden's sample store)
  *   node tests/e2e/server.mjs --public-demo    the same in public demo mode
  *
  * With E2E_BACKEND=supabase it uses the Supabase project from the
@@ -44,6 +44,8 @@ if (supabase) {
     NODE_ENV: "production",
     STORE_BACKEND: "local",
     STORE_DATA_DIR: dataDir,
+    // The suite is written around Halden's 30-product sample store.
+    STORE_SEED: "halden-demo",
     ADMIN_SETUP_TOKEN: process.env.E2E_SETUP_TOKEN ?? "e2e-setup-token",
     SESSION_SECRET: randomBytes(32).toString("base64url"),
     CATALOG_CACHE_SECONDS: "0",

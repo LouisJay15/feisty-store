@@ -75,6 +75,15 @@ export function backendProblem(): string | null {
   return null;
 }
 
+/**
+ * What a brand-new local store starts as: the Feisty™ shop, or — only for
+ * Halden's own end-to-end tests, which are written around it — Halden's
+ * 30-product sample store (STORE_SEED=halden-demo).
+ */
+export function localSeedKind(): "feisty" | "halden-demo" {
+  return read("STORE_SEED") === "halden-demo" ? "halden-demo" : "feisty";
+}
+
 /** Where the local backend keeps its data file and uploads. */
 export function localDataDir(): string {
   return path.resolve(read("STORE_DATA_DIR") ?? path.join(process.cwd(), ".data"));

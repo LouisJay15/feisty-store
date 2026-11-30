@@ -1,10 +1,14 @@
 # Feisty™ — personal safety kits for women
 
-The Feisty™ shop by Winona Thompson: the three Feisty™ kits, an admin dashboard, and an 18+ checkout, in Feisty's dark purple, Feisty Pink and Cormorant Garamond. Built on the **Halden** e-commerce starter (Next.js 16, React 19, Tailwind CSS 4 and Supabase).
+The Feisty™ shop by Winona Thompson: the three Feisty™ kits, an admin dashboard, Payfast payments and an 18+ checkout, in Feisty's dark purple, Feisty Pink and Cormorant Garamond. Built on the **Halden** e-commerce starter (Next.js 16, React 19, Tailwind CSS 4 and Supabase), hosted on **Netlify**.
 
-**Running the Feisty™ store: start with [docs/feisty.md](docs/feisty.md)** — what is in the store, the one command that loads the kits into Supabase, how payment works today and the Payfast plan, and what is still waiting on Winona.
+**Running the Feisty™ store: start with [docs/feisty.md](docs/feisty.md)** — deploying on Netlify and the environment variables to set there, the Supabase steps (migration, loading the kits), Payfast, security, and what is still waiting on Winona.
 
-The rest of this README is the Halden starter's own guide (setup, Hostinger, the dashboard), which applies unchanged.
+- **Hosting:** Netlify (free plan), configured by `netlify.toml` with Netlify's official Next.js runtime. Not Hostinger: skip the Hostinger sections in the starter's guide below.
+- **Supabase keep-alive:** Supabase pauses free projects after about a week without activity. A Netlify scheduled function (`netlify/functions/supabase-keepalive.mts`) reads one public row from the store's database once a day so that never happens. It needs no setup; its runs show under Netlify → *Logs → Functions*.
+- **Secrets** go only in Netlify's environment variables and your local `.env.local` — never in GitHub. `.env.example` lists every setting with placeholders.
+
+The rest of this README is the Halden starter's own guide (local setup, Supabase, the dashboard). Its Supabase and dashboard parts apply unchanged.
 
 ---
 

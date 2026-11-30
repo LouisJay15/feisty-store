@@ -1,115 +1,157 @@
 # The Feisty™ store
 
-This repository is the Feisty™ shop by Winona Thompson, built on the Halden e-commerce starter. This page covers what is in the store, how the kits get into Supabase, how shoppers pay today, the Payfast plan, and what is still waiting on Winona.
+This repository is the Feisty™ shop by Winona Thompson, built on the Halden e-commerce starter and hosted on **Netlify** (free plan), with its data in Winona's existing **Supabase** project and payments through **Payfast**.
 
 The earlier work (the Shopify themes, the prototype, the live-store snapshot, the build brief and plan) is kept on the branch `backup/winona-latest-2026-11-30`, in `backup/`.
+
+**Contents:** [What is in the store](#what-is-in-the-store) · [Netlify](#netlify--deploying) · [Environment variables](#environment-variables) · [Supabase](#supabase--the-existing-project) · [Payfast](#payfast) · [Keep-alive](#supabase-keep-alive) · [Dashboard steps](#after-the-first-deploy--in-the-dashboard) · [Security](#security) · [Still waiting on Winona](#still-waiting-on-winona)
 
 ## What is in the store
 
 | | |
 | --- | --- |
-| Look | Dark purple pages, Feisty Pink (`#FF5FA8`) accent, Cormorant Garamond headings. A new store starts this way; the dashboard (Storefront) can still change it. |
-| Name and money | Feisty™, South African rand (shown as `R 1,999`), English. |
-| Kits | 3 products in one category, **Safety kits**. Details below. |
-| Ordering | **Order on WhatsApp**, to the Feisty™ number +27 83 740 6232. Bank transfer and pay on delivery are off (see *Payments*). |
-| 18+ | Every order — website or WhatsApp — needs the shopper to tick *"I confirm I am 18 or older and may lawfully own the products in my order."* The server refuses the order otherwise, and the order's history records the confirmation. The Terms (clause 3.1) only allow adults to buy. |
-| Delivery | One option, *Courier in South Africa*: licensed dangerous-goods courier, adult (18+) signature with ID, no PO boxes or lockers. The live Shipping policy is on the Shipping page. |
-| Shopper accounts | Halden has **no customer login**: public sign-ups are off for safety, and each shopper follows their order on a private link (`/orders/<id>?key=…`) shown right after ordering. The only login is the admin dashboard at `/admin`. |
+| Look | Dark purple pages, Feisty Pink (`#FF5FA8`) accent, Cormorant Garamond headings. |
+| Name and money | Feisty™, South African rand (`R 1,999`), English. |
+| Kits | 3 products in one category, **Safety kits** (below). |
+| Paying | **Card or instant EFT through Payfast**, once the Payfast keys are set on Netlify, and **Order on WhatsApp** (+27 83 740 6232). Bank transfer and pay on delivery are off. |
+| 18+ | Every order — Payfast or WhatsApp — needs *"I confirm I am 18 or older and may lawfully own the products in my order."* ticked. The server refuses the order otherwise, and the order's history records it (Terms, clause 3.1). |
+| Delivery | *Courier in South Africa*: licensed dangerous-goods courier, adult (18+) signature with ID, no PO boxes or lockers. The live Shipping policy is on the Shipping page. |
+| Shopper accounts | None yet: each shopper follows their order on a private link shown after ordering. The database already keeps customer data private (see *Supabase*), ready for customer sign-in later. The only login today is the dashboard at `/admin`. |
 
 ### The kits
 
-| Kit | URL | Price | Was | Choices | Photos |
-| --- | --- | --- | --- | --- | --- |
-| Feisty™ Edition (12+ items) | `/products/feisty-edition` | R699 | — (see below) | 6 colours × 3 gift colours = 18 | kit, what's included, 6 keychain colours |
-| Feisty™ Cam Edition (17+ items) | `/products/feisty-cam-edition` | R1,299 | R1,650 | 3 gift colours (the kit is purple) | kit, what's included, purple keychain |
-| Feisty™ Boujee Edition (25+ items) | `/products/feisty-boujee-edition` | R1,999 | R2,499 | 6 colours × 3 gift colours = 18 | kit, what's included, 6 keychain colours |
+| Kit | URL | Price | Was | Choices |
+| --- | --- | --- | --- | --- |
+| Feisty™ Edition (12+ items) | `/products/feisty-edition` | R699 | — | 6 colours × 3 gift colours = 18 |
+| Feisty™ Cam Edition (17+ items) | `/products/feisty-cam-edition` | R1,299 | R1,650 | 3 gift colours (the kit is purple) |
+| Feisty™ Boujee Edition (25+ items) | `/products/feisty-boujee-edition` | R1,999 | R2,499 | 6 colours × 3 gift colours = 18 |
 
-Sources: the live store's `products.json` (saved 27 Nov 2026) for prices, choices and SKUs, and the prototype (`winona-website-prototype`, branch `Code`) for the wording, item lists, swatch colours and photos. The code is `src/lib/feisty/catalog.ts`.
+Sources: the live store's `products.json` (27 Nov 2026) and the prototype (`winona-website-prototype`, branch `Code`). Decisions: no "™" in URLs; "Boujee" spelling; the Feisty Edition's live "was" price of R550 (lower than its price) is dropped until Winona confirms the right one; the live *Gifts Colours* choice is kept as *Gift colours* but not explained until Winona says what each adds; Cam and Boujee say they contain pepper spray and a taser; stock is not tracked. Code: `src/lib/feisty/catalog.ts`.
 
-Decisions made while migrating:
+## Netlify — deploying
 
-- **No "™" in URLs.** The live Cam URL was `/products/feisty™-cam-box`.
-- **"Boujee"**, as in the prototype. The live store spells it "Boojee"; Winona still has to confirm (brief, conflict C6).
-- **The Feisty Edition's "was" price is dropped.** Live it was R550, *lower* than its R699 price (conflict C5). Set the right one in the dashboard once Winona confirms it, or leave it empty.
-- **"Gift colours"** keeps the live *Gifts Colours* choice (Colour only / Colour + White / Colour + Black). What each adds is not explained anywhere yet (open item O4), so the shop doesn't explain it either.
-- Cam and Boujee say on the page that they contain **pepper spray (60ml) and a diamante self-defence taser**, and every kit says it is for buyers aged 18 and over.
-- Stock is not tracked, as on the live store. Switch it on per product in the dashboard if wanted.
+`netlify.toml` holds everything Netlify needs: the build command, Node 22, Netlify's official Next.js runtime (`@netlify/plugin-nextjs`, pinned in `package.json`), the security headers and the keep-alive function. Nothing in Netlify's build settings needs changing.
 
-## Loading the kits into Supabase — Louis
+1. **Netlify → Add new project → Import an existing project → GitHub →** `LouisJay15/feisty-store`. Choose branch **main**. Netlify reads `netlify.toml`, so leave the build settings it shows as they are.
+2. **Before the first deploy, add the environment variables** (next section): *Site configuration → Environment variables → Add a variable*.
+3. **Deploy.** Every push to `main` redeploys; every pull request gets its own *Deploy Preview* address — good for trying Payfast's sandbox before going live.
+4. Optional: **Domain management** → add Winona's domain (for example `shop.winonathompson.com`); Netlify issues the HTTPS certificate.
 
-Nothing changes in the database structure, so there is no migration and **no new environment variable** on Hostinger: the store still needs only `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY`.
+## Environment variables
 
-On the computer that has the store's `.env.local` (the one used for `npm run setup`), after this branch is merged:
+Add these in Netlify (*Site configuration → Environment variables*). Keep the default scopes (builds, functions and runtime). Where Netlify offers *Contains secret values*, tick it for the secret ones. Never put any of them in GitHub, a chat or an email; `.env.example` lists them with placeholders only.
+
+| Name | Value | Secret? |
+| --- | --- | --- |
+| `SUPABASE_URL` | Supabase → the project → **Connect** (or *Integrations → Data API*): `https://<ref>.supabase.co` | no |
+| `SUPABASE_PUBLISHABLE_KEY` | Supabase → **Project Settings → API Keys → Publishable key** (`sb_publishable_…`) | no |
+| `SUPABASE_SECRET_KEY` | Same page → **Secret keys** (`sb_secret_…`). Server only: full database access. | **yes** |
+| `PAYFAST_MERCHANT_ID` | Winona's Payfast merchant ID (digits) | no |
+| `PAYFAST_MERCHANT_KEY` | Her merchant key | yes |
+| `PAYFAST_PASSPHRASE` | The passphrase set in her Payfast account's integration settings (it must match exactly) | **yes** |
+| `PAYFAST_SANDBOX` | `true` only while testing with Payfast's **sandbox** merchant details; leave it out for real payments | no |
+
+Use the current Supabase keys, not the *Legacy* anon/service_role ones. Nothing may be named `NEXT_PUBLIC_…` — those are sent to every browser.
+
+A tidy way to test safely: in Netlify, give the Payfast variables **different values per deploy context** — the live merchant on *Production*, and the sandbox merchant plus `PAYFAST_SANDBOX=true` on *Deploy Previews*.
+
+## Supabase — the existing project
+
+Use the project set up earlier with Louis's Claude chats; don't create a new one. Its database already has the store's tables, with row-level security on every table (`npm run db:check` checks it from the outside).
+
+**1. Apply the new database migration.** It adds the Payfast payment method, the server-only function that records a verified payment, customer profiles, the customer-orders function and the database rate limits. It is safe to run again. Either:
+
+- on the computer with the store's `.env.local` (where `npm run setup` ran), after `git pull` and `npm ci`:
+
+  ```bash
+  npm run db:migrate
+  ```
+
+- or in **Supabase → SQL Editor → New query**: paste the whole of `supabase/migrations/20261130000000_feisty_payfast_customers.sql` and click **Run**.
+
+**2. Load the kits** (same computer):
 
 ```bash
-git pull
-npm ci
 npm run db:seed:feisty -- --dry-run
+```
+
+```bash
 npm run db:seed:feisty
 ```
 
-The dry run only prints what would happen. The real run:
+The dry run only prints the plan. The real run removes Halden's 30 demo products (only rows marked as demo — never an order), adds the Safety kits category and the 3 kits, and gives the store Feisty™'s settings while it is still called "Halden" (keeping the shop address and logo). Running it again changes nothing; `--update` resets the 3 kits to the catalog's version, `--settings` re-applies Feisty™'s settings, `--keep-demo` leaves the demo products in.
 
-1. removes Halden's 30 demo products, 5 categories and 3 collections (only rows marked as demo — never an order, never anything made in the dashboard);
-2. adds the Safety kits category and the 3 kits;
-3. replaces the store settings with Feisty™'s **only while the store is still called "Halden"**, keeping the shop address and logo set in the dashboard.
+**3. Check it:**
 
-It is safe to run again: kits already in the store are left exactly as they are. `--update` puts the 3 kits back to the catalog's version, `--settings` applies Feisty™'s settings even when the store already has its own name, and `--keep-demo` leaves the demo products in. The shop shows the change within a minute.
+```bash
+npm run db:check
+```
 
-The script was tested against the real schema (all migrations, on an in-process Postgres) behind a stand-in for Supabase's API — dry run, real run, a second run, `--update`, and a URL clash — but not yet against the live Supabase project.
+**4. Leave public sign-ups off** (*Authentication → Sign In / Providers → Allow new users to sign up*: off). `npm run setup` turned it off; the store has no customer sign-in yet.
 
-## After loading — in the dashboard
+### What the database rules allow
 
-1. **Settings → Delivery: set the courier fee.** It is R0 for now because the live fee isn't known, so checkout and the WhatsApp order message show delivery as *Free*. Fix this before taking orders.
-2. **Settings → Store → Shop address:** the store's public address (for example `https://shop.winonathompson.com`).
-3. **Settings → Checkout and payment:** once Winona sends her bank details, add them and turn on *Bank transfer* (see below).
-4. **Settings → Contact and WhatsApp:** add the physical address once Winona confirms which version is right (conflict C3).
-5. **Settings → Pages:** the Shipping policy is in. Paste the Returns policy without its first line ("Here is the Returns and Refunds Policy with all citation brackets removed…", conflict C2), and the Privacy policy. Each policy box holds up to 5,000 characters; the live Returns (about 5,400) and Privacy (about 6,900) policies are longer, so they need shortening or a code change to raise the limit. Halden has no Terms page yet; the live Terms (about 15,800 characters) need one. Both are follow-ups.
-6. Optional: a logo (Settings → Store).
+Row-level security is on for every table:
 
-## Payments
+| Who | Can |
+| --- | --- |
+| Anyone (shoppers) | Read the store settings, visible categories and collections, and active products. Nothing else: no orders, no profiles, no writes. |
+| A signed-in customer | The same, plus **their own** profile (read, create, edit) and **their own** orders through `my_orders()` — which leaves out the seller's internal note and the order link's secret. Never anyone else's. |
+| An admin (`admin_users`) | Manage the catalog and settings, read and progress orders, read profiles. |
+| The website's server (secret key) | Create orders, record verified Payfast payments (`record_payfast_payment`), count rate limits. |
 
-### What Halden does today
+## Payfast
 
-Halden takes **no card payments**. It offers three ways to order, each switched on or off in Settings → Checkout and payment:
+How it works:
 
-| Method | What happens | Feisty™ now |
-| --- | --- | --- |
-| Order on WhatsApp | The order is written out as a WhatsApp message to the store; payment is arranged in the chat. It shows in Orders as a *WhatsApp handoff* until Winona marks it received. | **On** |
-| Bank transfer (EFT) | The order is placed on the site, then the shopper sees the bank details and reference; Winona marks it paid when the money arrives. | Off — needs Winona's bank details |
-| Pay on delivery | Cash to the driver. | Off — the courier only hands over to an adult with ID, and the live store took payment up front |
+1. At checkout the shopper picks **Pay by card or instant EFT**, ticks the 18+ box, and the order is saved (*Received*, unpaid).
+2. They go to Payfast's page with a signed form, and pay there. Cancelling brings them back to their order, where **Pay now with Payfast** lets them try again.
+3. Payfast sends its notification (ITN) to `https://<your-site>/api/payfast/notify`. The order is marked **paid only after all four checks pass**: the signature with the passphrase; the sender's address belongs to Payfast; `amount_gross` equals the order total; and Payfast's own validation service answers `VALID` for the same data. The database re-checks the amount and pays an order once. **The shopper's return to the site never marks anything paid.**
+4. In the dashboard the order shows *Paid*, with *"Paid with Payfast (payment …)"* in its history. Confirm and send it as usual.
 
-Stripe is not available for South African merchants, and Halden doesn't use it anyway. **Recommendation for launch:** WhatsApp plus bank transfer (EFT), then Payfast.
+Nothing needs setting in Payfast's dashboard for the notification address: the store sends it with each payment. **Do** make sure the passphrase in Payfast's integration settings is set and is exactly `PAYFAST_PASSPHRASE`.
 
-### Plan: Payfast
+**Test before going live:** with the sandbox merchant details and `PAYFAST_SANDBOX=true` (on a Deploy Preview, say): place an order, pay on the sandbox page, and check the order turns *Paid* within a minute. Then cancel one and check it stays unpaid. Netlify → *Logs → Functions* shows each notification's result as a `[payfast]` line (ids and reasons only, never a shopper's details).
 
-The live Shopify store already takes payment through Payfast (Terms: "Payment Gateway… currently Payfast"). Adding Payfast to this store is a separate piece of work. Nothing below is built yet. Check each step against Payfast's developer documentation (developers.payfast.co.za) when it is built.
+Before taking real payments, compare the list of Payfast's sending addresses in `src/server/payfast.ts` (`PAYFAST_RANGES`) with Payfast's current developer documentation. It couldn't be fetched while this was built. If Payfast sends from an address not on the list, the log says `rejected: not from Payfast (<address>)` and the order stays unpaid: add the address and redeploy.
 
-1. **Payfast account:** use Winona's existing merchant account. Ask Payfast to add the new shop address to it, and confirm that the account may still be used for pepper spray and tasers (their acceptable-use rules).
-2. **Settings:** a new checkout method, *Pay by card (Payfast)*, switched on in the dashboard like the others. Orders get a new payment method `payfast` (a small database migration: the `orders.payment_method` check gains `payfast`).
-3. **Checkout:** after the 18+ check and the order is saved (Received, unpaid), the shopper goes to Payfast's payment page with the order number and total, signed with the merchant passphrase. `return_url` goes back to the private order page; `cancel_url` goes back to the bag.
-4. **Payment notification (ITN):** a new route, `/api/payfast/notify`, that Payfast calls when a payment completes. It may only mark an order paid after it checks four things: the signature, that the request comes from Payfast, that the amount equals the order total, and Payfast's own confirmation of the notification. Then it records the payment on the order's history. The shopper's return to the site never counts as proof of payment.
-5. **Environment variables on Hostinger** (secret, never in GitHub): `PAYFAST_MERCHANT_ID`, `PAYFAST_MERCHANT_KEY`, `PAYFAST_PASSPHRASE`, and `PAYFAST_MODE` (`sandbox` or `live`).
-6. **Testing:** with a Payfast sandbox account first — a completed payment, a cancelled one, and a tampered amount that must be refused — then one real low-value payment.
+## Supabase keep-alive
 
-**Yoco** is the alternative: its Checkout API creates a hosted payment page from the server and confirms payments by webhook. The structure would be the same (steps 2–6), with Yoco's secret key in place of the Payfast keys. Payfast is the better first choice because the account already exists.
+Supabase pauses a free project after about a week without activity, which would take the shop offline. `netlify/functions/supabase-keepalive.mts` is a **Netlify scheduled function** that reads one row of the store's public settings **once a day** (03:17 UTC), using only the publishable key. It needs no setup beyond the environment variables above; its runs show under Netlify → *Logs → Functions*. If the project is ever paused anyway, restore it from the Supabase dashboard.
+
+## After the first deploy — in the dashboard
+
+Sign in at `https://<your-site>/admin` with the dashboard email and password from `npm run setup`.
+
+1. **Settings → Delivery: set the courier fee.** It is R0 until then, so checkout and the WhatsApp message say *Free*.
+2. **Settings → Store → Shop address:** the site's address (the `netlify.app` one, or Winona's domain once connected). Payfast's return and notification links use it.
+3. **Settings → Checkout and payment:** *Pay by card or instant EFT (Payfast)* is on. The panel says whether the server has the Payfast keys, and whether it is in sandbox mode.
+4. **Settings → Contact and WhatsApp:** the physical address, once Winona confirms which version is right.
+5. **Settings → Pages:** the Shipping policy is in. Paste the Returns policy without its first line ("Here is the Returns and Refunds Policy…"), and the Privacy policy. Each box holds up to 5,000 characters, and the live Returns (about 5,400) and Privacy (about 6,900) texts are longer, so they need shortening for now. A Terms page is a follow-up.
+
+## Security
+
+- **Secrets** live only in Netlify's environment and the local `.env.local` (ignored by git). Tests fail if a secret is read outside a server-only module, if browser code imports server code, or if a `NEXT_PUBLIC_` variable appears; `npm run privacy:check` scans the built files a browser receives.
+- **Headers** (`netlify.toml` and `next.config.mjs`): HSTS, `nosniff`, a strict referrer policy, no framing by other sites (none at all for `/admin`), and a content security policy limited to `base-uri`, `object-src` and `frame-ancestors`, so it can never block the pages or Payfast's form.
+- **Rate limits** are kept in the database, so they hold across Netlify's servers: sign-in (per address and per account), checkout, uploads and the setup form. Sign-in, setup and checkout also carry a **honeypot** field. The shop has no separate contact form — shoppers reach the store on WhatsApp or by email.
+- **18+** at checkout, checked on the server.
 
 ## Still waiting on Winona
 
 From the build brief (`backup/CLAUDE_CODE_BUILD_BRIEF.md`, section 15):
 
 - **Courier fee**, and the courier's name if it should be shown.
-- **Bank details** for bank transfer.
 - **O4:** what each *Gift colours* choice adds.
 - **C5:** the Feisty Edition's real "was" price, if any.
 - **C6:** "Boujee" or "Boojee".
 - **C1:** the Feisty™ phone and WhatsApp number (the store uses 083 740 6232, from the live WhatsApp widget).
 - **C3:** the physical address (the Terms and the Contact information page differ).
 - **C7:** the Product Disclaimer the Terms refer to.
+- Bank details, only if bank transfer should be offered too.
 
 ## Notes for developers
 
-- The Feisty™ catalog and settings live in `src/lib/feisty/` (tested in `feisty.test.ts`). The photos are in `public/feisty/`.
-- A brand-new **local** store (no Supabase, `npm run dev`) starts as Feisty™. Halden's 30-product sample store (`src/lib/demo/`) is still in the code because the end-to-end tests are written around it; they start it with `STORE_SEED=halden-demo`. Never set that on Hostinger.
-- `Settings → Demo content` in the dashboard still offers Halden's sample products. It is harmless (the kits are not demo content, so *Remove demo content* never removes them), but don't click *Add demo content* on the live store.
-- The 18+ rule is in `src/lib/domain/checkout.ts` (`adult`, `adult_required`), with the wording in all four shop languages in `src/lib/i18n/`.
+- Feisty™'s catalog and settings: `src/lib/feisty/`. Photos: `public/feisty/`. Payfast: `src/server/payfast.ts` and `src/app/api/payfast/notify/route.ts`. Database: `supabase/migrations/20261130000000_feisty_payfast_customers.sql`.
+- A brand-new **local** store (no Supabase, `npm run dev`) starts as Feisty™. Halden's 30-product sample store (`src/lib/demo/`) stays in the code for the end-to-end tests, which start it with `STORE_SEED=halden-demo`. Never set that on Netlify.
+- *Settings → Demo content* still offers Halden's sample products. *Remove demo content* never removes the kits; don't click *Add demo content* on the live store.
+- `npm run verify` before every merge: types, lint, unit and database tests, the privacy check and the build.

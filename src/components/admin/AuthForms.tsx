@@ -28,6 +28,7 @@ export function SignInForm({ autoFocus = true }: { autoFocus?: boolean }) {
       {state?.error && <Notice tone="danger">{state.error}</Notice>}
       <TextField label="Email" name="email" type="email" autoComplete="email" required autoFocus={autoFocus} />
       <TextField label="Password" name="password" type="password" autoComplete="current-password" required />
+      <Honeypot />
       <button type="submit" disabled={pending} className={buttonClass({ full: true, size: "lg" })}>
         {pending ? "Signing in…" : "Sign in"}
       </button>
@@ -60,9 +61,25 @@ export function OwnerSetupForm({ tokenRequired }: { tokenRequired: boolean }) {
           required
         />
       )}
+      <Honeypot />
       <button type="submit" disabled={pending} className={buttonClass({ full: true, size: "lg" })}>
         {pending ? "Creating…" : "Create owner account"}
       </button>
     </form>
+  );
+}
+
+/**
+ * Left empty by people; bots that fill every field give themselves away.
+ * Visually hidden in place, out of the tab order and away from autofill.
+ */
+function Honeypot() {
+  return (
+    <div aria-hidden="true" className="sr-only">
+      <label>
+        Website
+        <input name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </label>
+    </div>
   );
 }

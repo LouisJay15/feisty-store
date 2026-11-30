@@ -75,12 +75,26 @@ const credentialsSchema = z.object({
   password: z.string().min(1, "Enter your password").max(200),
 });
 
+/** A field people never see. Bots fill it in; they get the usual "no match". */
+function filledHoneypot(form: FormData): boolean {
+  const value = form.get("website");
+  return typeof value === "string" && value.trim() !== "";
+}
+
+const TOO_MANY = "Too many attempts. Wait a few minutes and try again.";
+
 export async function signInAction(_previous: unknown, form: FormData): Promise<{ error?: string }> {
   const parsed = credentialsSchema.safeParse({ email: form.get("email"), password: form.get("password") });
   if (!parsed.success) return { error: parsed.error.issues[0]?.message };
+  if (filledHoneypot(form)) return { error: "That email and password don't match." };
 
-  const limit = rateLimit(`signin:${await clientAddress()}`, 10, 15 * 60 * 1000);
-  if (!limit.ok) return { error: "Too many attempts. Wait a few minutes and try again." };
+  // Per address, and per account: guessing one account's password from many
+  // addresses is slowed down too.
+  const address = await clientAddress();
+  if (!(await rateLimit(`signin:${address}`, 10, 15 * 60 * 1000)).ok) return { error: TOO_MANY };
+  if (!(await rateLimit(`signin-account:${parsed.data.email.toLowerCase()}`, 20, 60 * 60 * 1000)).ok) {
+    return { error: TOO_MANY };
+  }
 
   const result = await getBackend().auth.signIn(parsed.data.email, parsed.data.password);
   if (!result.ok) {
@@ -125,6 +139,8 @@ const ownerSchema = z
   .refine((value) => value.password === value.confirm, { message: "The passwords don't match", path: ["confirm"] });
 
 export async function createOwnerAction(_previous: unknown, form: FormData): Promise<{ error?: string }> {
+  if (filledHoneypot(form)) return { error: "The setup token is not correct." };
+  if (!(await rateLimit(`setup:${await clientAddress()}`, 10, 15 * 60 * 1000)).ok) return { error: TOO_MANY };
   const backend = getBackend();
   const state = await backend.auth.setupState();
   if (state.kind !== "needs-owner") return { error: "This store already has an owner. Sign in instead." };

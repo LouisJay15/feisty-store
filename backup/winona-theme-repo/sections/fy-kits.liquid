@@ -1,0 +1,49 @@
+{%- assign s = section.settings -%}
+<section class="section pad {% render 'feisty-bg', bg: s.background %}"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}{% if s.background == 'blush' and s.purple_dots %} style="--pink:#7B1E8F"{% endif %}>
+  <div class="container stack" style="gap:40px">
+    {%- render 'feisty-head', eyebrow: s.eyebrow, heading: s.heading, lead: s.lead -%}
+    <div class="grid" style="--min:320px">
+      {%- assign shown = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- assign p = block.settings.product -%}
+        {%- if p == blank -%}{%- continue -%}{%- endif -%}
+        {%- if s.hide_current and product and p.id == product.id -%}{%- continue -%}{%- endif -%}
+        <div {{ block.shopify_attributes }} style="display:contents">{% render 'kit-card', product: p, description: block.settings.description, note: block.settings.note, dark: block.settings.dark, primary: block.settings.primary, d: shown %}</div>
+        {%- assign shown = shown | plus: 1 -%}
+      {%- endfor -%}
+      {%- if section.blocks.size == 0 and s.collection != blank -%}
+        {%- for p in s.collection.products limit: 6 -%}{% render 'kit-card', product: p, d: forloop.index0, dark: forloop.last %}{%- endfor -%}
+      {%- endif -%}
+    </div>
+    {%- if s.link_label != blank -%}<div><a class="link" href="{{ s.link_url | default: '/pages/feisty-whats-inside' }}">{{ s.link_label }}{% render 'arrow' %}</a></div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kits",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "default": "blush", "options": [ { "value": "none", "label": "Plum" }, { "value": "blush", "label": "Blush" }, { "value": "white", "label": "White" }, { "value": "deep", "label": "Deep plum" } ] },
+    { "type": "text", "id": "anchor", "label": "Section id (for #links)", "default": "kits" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Choose your kit" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Three kits. Pick how <em>prepared</em> you want to be." },
+    { "type": "textarea", "id": "lead", "label": "Intro" },
+    { "type": "checkbox", "id": "hide_current", "label": "On a product page, hide the kit being viewed", "default": true },
+    { "type": "checkbox", "id": "purple_dots", "label": "Purple accents on blush", "default": false },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Used only when no kits are added below." },
+    { "type": "text", "id": "link_label", "label": "Link under the kits" },
+    { "type": "url", "id": "link_url", "label": "Link URL" }
+  ],
+  "blocks": [
+    { "type": "kit", "name": "Kit", "settings": [
+      { "type": "product", "id": "product", "label": "Product" },
+      { "type": "textarea", "id": "description", "label": "Short description" },
+      { "type": "text", "id": "note", "label": "Small note" },
+      { "type": "checkbox", "id": "dark", "label": "Dark card", "default": false },
+      { "type": "checkbox", "id": "primary", "label": "Pink button", "default": false }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [ { "name": "Kits" } ]
+}
+{% endschema %}

@@ -1,0 +1,11 @@
+<section class="page-hero"><div class="container" style="grid-template-columns:1fr"><div class="copy">
+  {% render 'crumbs', current: page.title %}
+  <h1 class="h1" data-reveal style="--d:1;font-size:clamp(44px,5vw,74px)">{{ page.title }}</h1>
+</div></div></section>
+{%- if page.content != blank -%}
+<section class="section bg-white"><div class="container railed">{% render 'rail' %}<div class="content"><div class="narrow prose rte">{{ page.content }}</div></div></div></section>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Page content", "settings": [] }
+{% endschema %}

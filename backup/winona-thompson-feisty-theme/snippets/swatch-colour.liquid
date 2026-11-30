@@ -1,0 +1,18 @@
+{%- comment -%}
+  Prints the hex colour for a colour name, from Theme settings > Feisty > Colour swatches
+  (one "Name: #hex" per line). Unknown names print a neutral grey. Params: name
+{%- endcomment -%}
+{%- liquid
+  assign found = '#CCCCCC'
+  assign wanted = name | downcase | strip
+  assign rows = settings.swatch_map | newline_to_br | split: '<br />'
+  for row in rows
+    assign pair = row | split: ':'
+    assign key = pair[0] | downcase | strip
+    if key == wanted and pair[1] != blank
+      assign found = pair[1] | strip
+      break
+    endif
+  endfor
+  echo found
+-%}

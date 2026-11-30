@@ -1,0 +1,57 @@
+{%- comment -%}
+  A Feisty kit card, built from the real Shopify product so the price, sale badge and colours
+  always match checkout. Params: product, description, note, dark (bool), primary (bool), d (reveal delay)
+{%- endcomment -%}
+{%- liquid
+  assign name = product.title | split: ' (' | first
+  assign count = ''
+  if product.title contains '('
+    assign count = product.title | split: '(' | last | remove: ')' | downcase | strip
+  endif
+  assign colour_option = nil
+  for option in product.options_with_values
+    assign oname = option.name | downcase
+    if oname contains 'colour' or oname contains 'color'
+      unless oname contains 'gift'
+        assign colour_option = option
+        break
+      endunless
+    endif
+  endfor
+  if colour_option
+    assign colour_list = colour_option.values | join: ', '
+  endif
+  assign img_alt = product.featured_media.alt | default: name
+-%}
+<div class="kit-wrap" data-reveal style="--d:{{ d | default: 0 }}"><article class="kit-card{% if dark %} dark{% endif %}">
+  <a class="media" href="{{ product.url }}" aria-label="{{ name | escape }}: {{ 'feisty.view_details' | t }}">
+    {%- if count != blank -%}<span class="badge l">{{ count }}</span>{%- endif -%}
+    {%- if product.compare_at_price > product.price -%}<span class="badge r">{{ 'feisty.on_sale' | t }}</span>{%- endif -%}
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(min-width: 1000px) 33vw, (min-width: 700px) 50vw, 100vw', loading: 'lazy', alt: img_alt }}
+    {%- endif -%}
+  </a>
+  <div class="body">
+    <h3 class="h3" style="font-size:26px">{{ name }}</h3>
+    {%- if description != blank -%}<p>{{ description }}</p>{%- endif -%}
+    {%- if note != blank -%}<p class="small" style="color:inherit;opacity:.8">{{ note }}</p>{%- endif -%}
+    {%- if colour_option and colour_option.values.size > 1 -%}
+      <div class="swatches" role="img" aria-label="{{ 'feisty.available_in' | t: colours: colour_list }}">
+        {%- for value in colour_option.values -%}
+          <span class="swatch" style="background:{% render 'swatch-colour', name: value %}" title="{{ value | escape }}"></span>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    {% render 'price', product: product %}
+    <div class="buy-row" style="gap:10px">
+      {%- if product.has_only_default_variant and product.available -%}
+        <button class="btn {% if primary %}btn-primary{% else %}btn-dark{% endif %}" type="button" data-quick-add="{{ product.selected_or_first_available_variant.id }}">{{ 'feisty.add_to_cart' | t }}</button>
+      {%- elsif product.available -%}
+        <a class="btn {% if primary %}btn-primary{% else %}btn-dark{% endif %}" href="{{ product.url }}">{% if colour_option %}{{ 'feisty.choose_colour' | t }}{% else %}{{ 'feisty.choose_option' | t }}{% endif %}</a>
+      {%- else -%}
+        <span class="btn btn-dark" aria-disabled="true">{{ 'feisty.sold_out' | t }}</span>
+      {%- endif -%}
+      <a class="btn btn-ghost" href="{{ product.url }}">{{ 'feisty.details' | t }}</a>
+    </div>
+  </div>
+</article></div>

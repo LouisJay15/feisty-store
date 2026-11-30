@@ -1,0 +1,12 @@
+{
+  "layout": "feisty",
+  "sections": {
+    "fy_cart": {
+      "type": "fy-cart",
+      "settings": {}
+    }
+  },
+  "order": [
+    "fy_cart"
+  ]
+}

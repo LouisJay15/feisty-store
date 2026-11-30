@@ -1,0 +1,21 @@
+{%- comment -%}
+  Renders the flexible content blocks used by the split section.
+  Params: blocks, d (first reveal delay)
+{%- endcomment -%}
+{%- assign i = d | default: 2 -%}
+{%- for block in blocks -%}
+  {%- case block.type -%}
+    {%- when 'paragraph' -%}
+      <div class="body-l rte" data-reveal style="--d:{{ i }}" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+    {%- when 'list' -%}
+      {%- assign rows = block.settings.items | newline_to_br | split: '<br />' -%}
+      <div {{ block.shopify_attributes }}><ul class="checks">
+        {%- for row in rows -%}{%- assign t = row | strip -%}{%- if t != blank -%}<li data-reveal style="--d:{{ forloop.index0 | plus: i }}">{% render 'dots' %}<span>{{ t }}</span></li>{%- endif -%}{%- endfor -%}
+      </ul></div>
+    {%- when 'quote' -%}
+      <figure class="quote" data-reveal style="--d:{{ i }}" {{ block.shopify_attributes }}><blockquote>“{{ block.settings.quote }}”</blockquote>{%- if block.settings.cite != blank -%}<figcaption>{% render 'dots' %}<span>{{ block.settings.cite }}</span></figcaption>{%- endif -%}</figure>
+    {%- when 'link' -%}
+      <div data-reveal style="--d:{{ i }}" {{ block.shopify_attributes }}><a class="link" href="{{ block.settings.url | default: '#' }}">{{ block.settings.label }}{% render 'arrow' %}</a></div>
+  {%- endcase -%}
+  {%- assign i = i | plus: 1 -%}
+{%- endfor -%}

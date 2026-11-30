@@ -1,0 +1,22 @@
+{%- comment -%} The "Be prepared · Be confident · Be Feisty" band, with words editable as blocks. Decorative, so hidden from screen readers. {%- endcomment -%}
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {%- for i in (1..2) -%}
+      {%- for block in section.blocks -%}
+        <span class="marquee-item" {{ block.shopify_attributes }}>{{ block.settings.text }}<span class="dots" aria-hidden="true" style="color:var(--pink)"><i></i><i></i></span></span>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Feisty marquee",
+  "blocks": [{ "type": "word", "name": "Word", "settings": [{ "type": "inline_richtext", "id": "text", "label": "Text", "default": "Be prepared" }] }],
+  "max_blocks": 8,
+  "presets": [{ "name": "Feisty marquee", "blocks": [
+    { "type": "word", "settings": { "text": "Be prepared" } },
+    { "type": "word", "settings": { "text": "Be confident" } },
+    { "type": "word", "settings": { "text": "Be <em>Feisty</em>" } }
+  ] }]
+}
+{% endschema %}

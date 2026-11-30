@@ -1,0 +1,32 @@
+{%- comment -%}
+  Prints a contact link from Theme settings so numbers live in one place.
+  Params: type ('phone', 'whatsapp', 'email'), brand ('advice' or 'feisty')
+{%- endcomment -%}
+{%- liquid
+  if brand == 'feisty'
+    assign wa = settings.feisty_whatsapp | default: settings.advice_whatsapp
+    assign mail = settings.feisty_email | default: settings.advice_email
+  else
+    assign wa = settings.advice_whatsapp
+    assign mail = settings.advice_email
+  endif
+  assign wa = wa | remove: '+' | remove: ' ' | remove: '-'
+  case type
+    when 'whatsapp'
+      echo 'https://wa.me/' | append: wa
+    when 'phone'
+      if brand == 'feisty'
+        assign p = settings.feisty_phone | default: settings.advice_phone
+      else
+        assign p = settings.advice_phone
+      endif
+      assign p = p | remove: ' ' | remove: '-' | remove: '(' | remove: ')'
+      assign first = p | slice: 0
+      if first == '0'
+        assign p = p | slice: 1, 20 | prepend: '+27'
+      endif
+      echo 'tel:' | append: p
+    when 'email'
+      echo 'mailto:' | append: mail
+  endcase
+-%}

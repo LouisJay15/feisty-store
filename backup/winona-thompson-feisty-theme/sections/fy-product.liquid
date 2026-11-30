@@ -1,0 +1,109 @@
+{%- liquid
+  assign s = section.settings
+  assign current = product.selected_or_first_available_variant
+  assign name = product.title | split: ' (' | first
+  assign count = ''
+  if product.title contains '('
+    assign count = product.title | split: '(' | last | remove: ')' | downcase | strip
+  endif
+  assign start_media = current.featured_media | default: product.featured_media
+  assign label_rows = s.option_labels | newline_to_br | split: '<br />'
+  assign crumb_home = s.home_link | default: '/pages/feisty'
+  assign crumb_parent = s.parent_link | default: '/pages/feisty#kits'
+-%}
+<div class="container">
+  {% render 'crumbs', home_label: s.home_label, home_url: crumb_home, parent_label: s.parent_label, parent_url: crumb_parent, current: name, style: 'padding-top:28px;color:rgba(255,255,255,.7)' %}
+  <product-form class="product" data-section="{{ section.id }}">
+    <script type="application/json" data-product>{{ product | json }}</script>
+    <div class="gallery">
+      <div class="gallery-main">
+        {%- if start_media -%}{{ start_media | image_url: width: 1100 | image_tag: widths: '540, 720, 900, 1100', sizes: '(min-width: 900px) 55vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: name }}{%- endif -%}
+      </div>
+      {%- assign images = product.media | where: 'media_type', 'image' -%}
+      {%- if images.size > 1 -%}
+        <div class="thumbs" data-thumbs data-choice>
+          {%- for media in images limit: s.thumbs -%}
+            <button type="button" aria-pressed="{% if media.id == start_media.id %}true{% else %}false{% endif %}" data-media-id="{{ media.id }}" data-src="{{ media | image_url: width: 1100 }}" data-alt="{{ media.alt | default: name | escape }}" aria-label="{{ 'feisty.show_image' | t: n: forloop.index }}">{{ media | image_url: width: 300 | image_tag: loading: 'lazy', alt: '' }}</button>
+          {%- endfor -%}
+          {%- for media in images offset: s.thumbs -%}<span hidden data-media-id="{{ media.id }}" data-src="{{ media | image_url: width: 1100 }}"></span>{%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="buy">
+      {%- if s.eyebrow != blank -%}<div><div class="eyebrow">{% render 'dots' %}{{ s.eyebrow }}</div></div>{%- endif -%}
+      <h1 class="h1" style="font-size:clamp(44px,5vw,72px)">{{ name }}</h1>
+      {%- if count != blank or product.compare_at_price > product.price -%}
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          {%- if count != blank -%}<span class="badge l" style="position:static;background:#fff;color:var(--plum)">{{ count }}</span>{%- endif -%}
+          {%- if product.compare_at_price > product.price -%}<span class="badge r" style="position:static">{{ 'feisty.on_sale' | t }}</span>{%- endif -%}
+        </div>
+      {%- endif -%}
+      {% render 'price', variant: current %}
+      {%- if s.lead != blank -%}<p class="lead" style="color:rgba(255,255,255,.86)">{{ s.lead }}</p>{%- endif -%}
+      {%- form 'product', product, class: 'stack', style: 'gap:22px', novalidate: 'novalidate' -%}
+        <input type="hidden" name="id" value="{{ current.id }}">
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            {%- liquid
+              assign oname = option.name | downcase
+              assign is_colour = false
+              if oname contains 'colour' or oname contains 'color'
+                unless oname contains 'gift'
+                  assign is_colour = true
+                endunless
+              endif
+              assign shown_name = option.name
+              for row in label_rows
+                assign pair = row | split: ':'
+                assign from = pair[0] | strip
+                if from == option.name and pair[1] != blank
+                  assign shown_name = pair[1] | strip
+                endif
+              endfor
+            -%}
+            <div class="stack" style="gap:10px">
+              <span class="opt-label">{{ shown_name }}: <span data-option-label="{{ forloop.index0 }}" style="color:#fff;text-transform:none;letter-spacing:0">{{ option.selected_value }}</span></span>
+              {%- if is_colour -%}
+                <div class="swatches" data-choice data-option-index="{{ forloop.index0 }}" style="gap:12px">
+                  {%- for value in option.values -%}<button class="swatch" type="button" style="background:{% render 'swatch-colour', name: value %}" aria-pressed="{% if option.selected_value == value %}true{% else %}false{% endif %}" aria-label="{{ value | escape }}" data-value="{{ value | escape }}"></button>{%- endfor -%}
+                </div>
+              {%- else -%}
+                <div class="opts" data-choice data-option-index="{{ forloop.index0 }}">
+                  {%- for value in option.values -%}<button type="button" aria-pressed="{% if option.selected_value == value %}true{% else %}false{% endif %}" data-value="{{ value | escape }}">{{ value }}</button>{%- endfor -%}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        {%- endunless -%}
+        <div class="buy-row">
+          <div class="qty"><button type="button" data-qty-step="-1" aria-label="{{ 'cart.less' | t }}">−</button><input class="qty-value" name="quantity" value="1" inputmode="numeric" readonly aria-label="{{ 'cart.quantity' | t }}" data-qty-value><button type="button" data-qty-step="1" aria-label="{{ 'cart.more' | t }}">+</button></div>
+          <button class="btn btn-primary" type="submit" data-add-button{% unless current.available %} disabled{% endunless %}><span data-add-label>{% if current.available %}{{ 'feisty.add_to_cart' | t }}{% else %}{{ 'feisty.sold_out' | t }}{% endif %}</span>{% render 'arrow' %}</button>
+        </div>
+      {%- endform -%}
+      {%- if s.note != blank -%}<p class="small" style="color:rgba(255,255,255,.7)">{{ s.note }}</p>{%- endif -%}
+      {%- if s.show_description and product.description != blank -%}<details class="product-desc"><summary>{{ s.description_label }}</summary><div class="rte" style="padding-top:12px">{{ product.description }}</div></details>{%- endif -%}
+    </div>
+  </product-form>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org/","@type":"Product","name":{{ name | json }},"image":{% if product.featured_media %}{{ product.featured_media | image_url: width: 1200 | prepend: 'https:' | json }}{% else %}null{% endif %},"description":{{ product.description | strip_html | truncatewords: 60 | json }},"brand":{"@type":"Brand","name":"Feisty"},"offers":{"@type":"Offer","priceCurrency":{{ cart.currency.iso_code | json }},"price":{{ current.price | divided_by: 100.0 | json }},"availability":"https://schema.org/{% if current.available %}InStock{% else %}OutOfStock{% endif %}","url":{{ request.origin | append: product.url | json }}}}
+</script>
+
+{% schema %}
+{
+  "name": "Kit (product)",
+  "settings": [
+    { "type": "text", "id": "home_label", "label": "Breadcrumb home label", "default": "Feisty™" },
+    { "type": "url", "id": "home_link", "label": "Breadcrumb home link" },
+    { "type": "text", "id": "parent_label", "label": "Breadcrumb middle label", "default": "Kits" },
+    { "type": "url", "id": "parent_link", "label": "Breadcrumb middle link" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "textarea", "id": "lead", "label": "Short description" },
+    { "type": "textarea", "id": "option_labels", "label": "Rename option labels", "info": "One per line, Shopify name: label shown. For example Gifts Colours: Extra keychain", "default": "Feisty™ Colour: Colour\nGifts Colours: Option" },
+    { "type": "range", "id": "thumbs", "label": "Thumbnails shown", "min": 2, "max": 8, "step": 1, "default": 3 },
+    { "type": "text", "id": "note", "label": "Note under the button", "default": "Secure checkout. Delivery is calculated at checkout." },
+    { "type": "checkbox", "id": "show_description", "label": "Show the full product description", "default": false },
+    { "type": "text", "id": "description_label", "label": "Description label", "default": "Full product details" }
+  ]
+}
+{% endschema %}

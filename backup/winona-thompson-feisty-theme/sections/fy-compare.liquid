@@ -1,0 +1,61 @@
+{%- assign s = section.settings -%}
+<section class="section" style="padding-bottom:96px"><div class="container"><div class="compare-wrap" data-reveal>
+  <table class="compare">
+    <caption class="sr-only">{{ s.caption }}</caption>
+    <thead><tr><th scope="col">{{ s.first_col }}</th>
+      {%- for n in (1..3) -%}
+        {%- assign pk = 'product_' | append: n -%}{%- assign tk = 'title_' | append: n -%}
+        {%- assign p = s[pk] -%}
+        <th scope="col">{% if s[tk] != blank %}{{ s[tk] }}{% elsif p != blank %}{{ p.title | split: ' (' | first | remove: 'Feisty™ ' }}{% endif %}
+          {%- if p != blank -%}{%- assign count = '' -%}{%- if p.title contains '(' -%}{%- assign count = p.title | split: '(' | last | remove: ')' | downcase | strip | append: ' · ' -%}{%- endif -%}<small>{{ count }}{{ p.price | money_without_trailing_zeros }}</small>{%- endif -%}</th>
+      {%- endfor -%}
+    </tr></thead>
+    <tbody>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'group' -%}
+          <tr class="grp" {{ block.shopify_attributes }}><td colspan="4">{{ block.settings.label }}</td></tr>
+        {%- else -%}
+          <tr {{ block.shopify_attributes }}><th scope="row">{{ block.settings.item }}</th>
+            {%- for n in (1..3) -%}
+              {%- assign ck = 'col_' | append: n -%}
+              {%- assign raw = block.settings[ck] | strip -%}
+              {%- assign low = raw | downcase -%}
+              <td>
+                {%- if low == 'no' or low == '-' or low == '–' or raw == blank -%}<span class="no" aria-label="{{ 'feisty.not_included' | t }}">–</span>
+                {%- elsif low == 'yes' -%}<span class="yes" aria-label="{{ 'feisty.included' | t }}"><i></i><i></i></span>
+                {%- else -%}<span class="yes" aria-hidden="true"><i></i><i></i></span><small>{{ raw }}</small>
+                {%- endif -%}
+              </td>
+            {%- endfor -%}
+          </tr>
+        {%- endif -%}
+      {%- endfor -%}
+    </tbody>
+  </table>
+</div></div></section>
+
+{% schema %}
+{
+  "name": "Kit comparison",
+  "settings": [
+    { "type": "text", "id": "caption", "label": "Table description (for screen readers)", "default": "What’s in each Feisty kit" },
+    { "type": "text", "id": "first_col", "label": "First column heading", "default": "Item" },
+    { "type": "product", "id": "product_1", "label": "Kit 1" },
+    { "type": "text", "id": "title_1", "label": "Kit 1 column title", "info": "Defaults to the product name." },
+    { "type": "product", "id": "product_2", "label": "Kit 2" },
+    { "type": "text", "id": "title_2", "label": "Kit 2 column title" },
+    { "type": "product", "id": "product_3", "label": "Kit 3" },
+    { "type": "text", "id": "title_3", "label": "Kit 3 column title" }
+  ],
+  "blocks": [
+    { "type": "group", "name": "Group row", "settings": [ { "type": "text", "id": "label", "label": "Label", "default": "Group" } ] },
+    { "type": "row", "name": "Item row", "settings": [
+      { "type": "text", "id": "item", "label": "Item", "default": "Item" },
+      { "type": "text", "id": "col_1", "label": "Kit 1", "info": "yes, no, or a short note (counts as included)", "default": "yes" },
+      { "type": "text", "id": "col_2", "label": "Kit 2", "default": "yes" },
+      { "type": "text", "id": "col_3", "label": "Kit 3", "default": "yes" }
+    ] }
+  ],
+  "presets": [ { "name": "Kit comparison" } ]
+}
+{% endschema %}

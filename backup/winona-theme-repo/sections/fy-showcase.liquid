@@ -1,0 +1,49 @@
+{%- assign s = section.settings -%}
+{%- assign start = section.blocks | first -%}
+{%- assign start_index = 0 -%}
+{%- for block in section.blocks -%}{%- if block.settings.selected -%}{%- assign start = block -%}{%- assign start_index = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+<section class="section pad"><div class="container stack" style="gap:40px">
+  <image-switcher class="split">
+    <div class="stack" style="gap:24px">
+      {%- render 'feisty-head', eyebrow: s.eyebrow, heading: s.heading, lead: s.lead -%}
+      <div class="stack" data-reveal style="gap:12px;--d:3">
+        <span class="opt-label">{{ 'feisty.colour' | t }}: <span data-switch-label style="color:#fff">{{ start.settings.name }}</span></span>
+        <div class="swatches" data-choice style="gap:12px">
+          {%- for block in section.blocks -%}
+            {%- capture src -%}{%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 1040 }}{%- else -%}{{ block.settings.image_fallback | asset_url }}{%- endif -%}{%- endcapture -%}
+            <button class="swatch" type="button" style="background:{% if block.settings.hex != blank %}{{ block.settings.hex }}{% else %}{% render 'swatch-colour', name: block.settings.name %}{% endif %}" aria-pressed="{% if forloop.index0 == start_index %}true{% else %}false{% endif %}" aria-label="{{ block.settings.name | escape }}" data-name="{{ block.settings.name | escape }}" data-src="{{ src | strip }}" data-alt="{{ s.alt_prefix | escape }} {{ block.settings.name | downcase | escape }}" {{ block.shopify_attributes }}></button>
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- if s.link_label != blank -%}<div data-reveal style="--d:4"><a class="link" href="{{ s.link_url | default: '/pages/feisty-whats-inside' }}">{{ s.link_label }}{% render 'arrow' %}</a></div>{%- endif -%}
+    </div>
+    <div class="gallery-main" style="aspect-ratio:1/1;max-width:520px;justify-self:end;width:100%" data-reveal="scale">
+      {%- if start -%}{% render 'image', image: start.settings.image, fallback: start.settings.image_fallback, alt: s.alt_prefix, sizes: '(min-width: 860px) 520px, 100vw' %}{%- endif -%}
+    </div>
+  </image-switcher>
+</div></section>
+
+{% schema %}
+{
+  "name": "Colour showcase",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Meet FEISTY™" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "The keychain in <em>every</em> kit." },
+    { "type": "textarea", "id": "lead", "label": "Intro", "default": "Your FEISTY™ keychain comes in six colours. Pick one to see it." },
+    { "type": "text", "id": "alt_prefix", "label": "Image description prefix", "default": "FEISTY keychain in" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Compare all three kits" },
+    { "type": "url", "id": "link_url", "label": "Link URL" }
+  ],
+  "blocks": [
+    { "type": "colour", "name": "Colour", "settings": [
+      { "type": "text", "id": "name", "label": "Colour name", "default": "Pink" },
+      { "type": "color", "id": "hex", "label": "Swatch colour", "info": "Leave as is to use Theme settings > Feisty > Colour swatches." },
+      { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "text", "id": "image_fallback", "label": "Built-in photo file" },
+      { "type": "checkbox", "id": "selected", "label": "Selected first", "default": false }
+    ] }
+  ],
+  "max_blocks": 10,
+  "presets": [ { "name": "Colour showcase" } ]
+}
+{% endschema %}

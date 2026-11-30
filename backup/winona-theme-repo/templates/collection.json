@@ -1,0 +1,12 @@
+{
+  "layout": "feisty",
+  "sections": {
+    "fy_collection": {
+      "type": "fy-collection",
+      "settings": {}
+    }
+  },
+  "order": [
+    "fy_collection"
+  ]
+}

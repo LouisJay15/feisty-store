@@ -1,0 +1,7 @@
+{%- comment -%} "Topic · 5 November 2026 · 7 min read". Params: article, read_time (bool) {%- endcomment -%}
+{%- liquid
+  assign words = article.content | strip_html | split: ' ' | size
+  assign minutes = words | divided_by: 200 | at_least: 1
+  assign topic = article.tags | first
+-%}
+{%- if topic -%}{{ topic }} · {% endif -%}{{ article.published_at | date: '%-d %B %Y' }}{%- if read_time %} · {{ 'blog.read_time' | t: minutes: minutes }}{% endif -%}

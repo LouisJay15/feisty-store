@@ -1,0 +1,77 @@
+/* Winona Thompson + Feisty theme: motion (reveals, the thread, logo draw, marquee, page fades)
+   Built from the approved prototype. body.advice = quiet, body.feisty = loud. */
+
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out .28s ease both; }
+::view-transition-new(root) { animation: vt-in .42s ease both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
+
+
+/* ---------- motion ---------- */
+html.js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform 1s var(--ease-out); transition-delay: calc(var(--d, 0) * 90ms); }
+html.js [data-reveal="fade"] { transform: none; }
+html.js [data-reveal="scale"] { transform: scale(.96); }
+html.js [data-reveal].in { opacity: 1; transform: none; }
+html.js .rail .r-top, html.js .rail .r-fill { transform: scaleY(0); transition: transform 1.1s var(--ease-draw); }
+html.js .rail .r-fill { transition-duration: 1.8s; transition-delay: .55s; }
+html.js .rail .r-dot { transform: scale(0); transition: transform .45s cubic-bezier(.3,1.6,.5,1) .85s; }
+html.js .rail .r-dot + .r-dot { transition-delay: .97s; }
+html.js .rail .r-end { opacity: 0; transition: opacity .8s ease 1.6s; }
+html.js .in .rail .r-top, html.js .in .rail .r-fill { transform: scaleY(1); }
+html.js .in .rail .r-dot { transform: scale(1); }
+html.js .in .rail .r-end { opacity: 1; }
+html.js .reach-line { transform: scaleX(0); transform-origin: left; transition: transform 1.5s var(--ease-draw); }
+html.js .reach-line.in { transform: scaleX(1); }
+.reach-line { display: block; width: 100%; height: 8px; }
+.reach-line path { fill: currentColor; }
+html.js .mark-draw path { fill-opacity: 0; stroke: currentColor; stroke-width: 1.3px; vector-effect: non-scaling-stroke; stroke-dasharray: var(--len, 40000); stroke-dashoffset: var(--len, 40000); }
+html.js .mark-draw.in path { animation: mark-draw var(--draw, 2.8s) var(--ease-draw) forwards, mark-fill 1s ease calc(var(--draw, 2.8s) * .72) forwards; }
+@keyframes mark-draw { to { stroke-dashoffset: 0; } }
+@keyframes mark-fill { to { fill-opacity: 1; } }
+.mark-draw { display: block; height: auto; overflow: visible; }
+.mark-draw path { fill: currentColor; }
+.float { animation: float 9s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-14px); } }
+.marquee { overflow: hidden; border-block: 1px solid var(--line); }
+.marquee-track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+.marquee-item { display: flex; align-items: center; gap: 28px; padding: 22px 28px 22px 0; font-weight: 800; font-size: clamp(22px, 2.6vw, 34px); letter-spacing: -.02em; white-space: nowrap; }
+.marquee-item em { font-family: var(--serif); font-style: italic; font-weight: 500; color: var(--accent); }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html.js [data-reveal], html.js .rail .r-top, html.js .rail .r-fill, html.js .rail .r-dot, html.js .rail .r-end, html.js .reach-line { opacity: 1 !important; transform: none !important; transition: none !important; }
+  html.js .mark-draw path { animation: none !important; stroke-dashoffset: 0; fill-opacity: 1; }
+  .marquee-track, .float { animation: none !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+
+/* ---------- Shopify safety nets ----------
+   1. In the theme editor (html.design-mode) nothing is hidden, so sections never look empty while editing.
+   2. If theme.js is slow or blocked, the inline timer adds html.reveal-all and everything shows. */
+html.design-mode [data-reveal], html.reveal-all [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+html.design-mode .rail .r-top, html.design-mode .rail .r-fill, html.reveal-all .rail .r-top, html.reveal-all .rail .r-fill { transform: none !important; transition: none !important; }
+html.design-mode .rail .r-dot, html.reveal-all .rail .r-dot { transform: none !important; transition: none !important; }
+html.design-mode .rail .r-end, html.reveal-all .rail .r-end { opacity: 1 !important; transition: none !important; }
+html.design-mode .reach-line, html.reveal-all .reach-line { transform: none !important; transition: none !important; }
+html.design-mode .mark-draw path, html.reveal-all .mark-draw path { animation: none !important; stroke-dashoffset: 0 !important; fill-opacity: 1 !important; }
+html.design-mode .marquee-track { animation-duration: 60s; }
+
+/* ---------- React Bits effects, advice side (see effects.js) ---------- */
+/* Blur Text */
+.fx-blur .fx-word { display: inline-block; filter: blur(10px); opacity: 0; transform: translateY(-.22em); transition: filter .8s ease, opacity .8s ease, transform .9s var(--ease-out); transition-delay: calc(var(--i) * 70ms + 120ms); }
+.fx-blur.fx-go .fx-word { filter: none; opacity: 1; transform: none; }
+/* Count Up */
+.fx-count { font-variant-numeric: tabular-nums; }
+/* Spotlight Card */
+.fx-spot { isolation: isolate; overflow: hidden; }
+.fx-spot::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s ease; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(31, 59, 71, .10), transparent 55%); }
+.fx-spot.solid::after, .fx-spot.plum::after { background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .16), transparent 55%); }
+.fx-spot:hover::after { opacity: 1; }
+/* Scroll Reveal (words) */
+.fx-words .fx-sw { opacity: .18; transition: opacity .4s ease; }
+.fx-words .fx-sw.lit { opacity: 1; }
+html.design-mode .fx-blur .fx-word, html.reveal-all .fx-blur .fx-word { filter: none; opacity: 1; transform: none; }
+html.design-mode .fx-words .fx-sw { opacity: 1; }

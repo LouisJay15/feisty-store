@@ -1,0 +1,76 @@
+<footer class="site-footer"><div class="container">
+  <div class="footer-top">
+    <div class="footer-col">
+      <a class="footer-brand" href="{{ section.settings.home_link | default: '/pages/feisty' }}" style="gap:10px">{% render 'image', fallback: 'wt-mark-pink.svg', alt: '', style: 'height:46px' %}<span class="brand-feisty"><b>{{ section.settings.word }}</b></span></a>
+      {%- if section.settings.text != blank -%}<div style="max-width:300px" class="rte">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+    {%- for block in section.blocks -%}
+      <nav class="footer-col" aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
+        <h2 class="footer-h">{{ block.settings.heading }}</h2>
+        {%- render 'nav-links', menu: block.settings.menu, lines: block.settings.links -%}
+        {%- if block.settings.show_contact -%}
+          {%- if settings.feisty_email != blank -%}<a href="{% render 'contact-url', type: 'email', brand: 'feisty' %}">{{ settings.feisty_email }}</a>{%- endif -%}
+          {%- if settings.feisty_whatsapp != blank -%}<a href="{% render 'contact-url', type: 'whatsapp', brand: 'feisty' %}">WhatsApp</a>{%- endif -%}
+        {%- endif -%}
+      </nav>
+    {%- endfor -%}
+    <div class="footer-col">
+      {%- if section.settings.signup_heading != blank -%}
+        <h2 class="footer-h">{{ section.settings.signup_heading }}</h2>
+        {%- form 'customer', id: 'feisty-footer-signup', class: 'stack', style: 'gap:10px' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter, feisty">
+          {%- if form.posted_successfully? -%}
+            <p class="form-note ok" role="status">{{ section.settings.signup_done }}</p>
+          {%- else -%}
+            {%- if form.errors -%}<p class="form-note err" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+            <label class="sr-only" for="ft-email">{{ 'general.email' | t }}</label>
+            <div class="inline-form"><input class="input pill-input" id="ft-email" type="email" name="contact[email]" required placeholder="you@example.com" autocomplete="email" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.35);min-height:48px"><button class="btn btn-primary btn-sm" type="submit">{{ section.settings.signup_button }}</button></div>
+          {%- endif -%}
+        {%- endform -%}
+      {%- endif -%}
+      {%- if section.settings.show_sister -%}
+        <a class="sister" href="{{ routes.root_url }}" style="margin-top:14px"><span class="thumb">{% render 'image', fallback: 'wt-mark-ink.svg', alt: '' %}</span><span><strong>{{ section.settings.sister_title }}</strong>{{ section.settings.sister_text }}</span></a>
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="links">
+      {%- if shop.privacy_policy -%}<a href="{{ shop.privacy_policy.url }}">{{ 'general.privacy' | t }}</a>{%- endif -%}
+      {%- if shop.refund_policy -%}<a href="{{ shop.refund_policy.url }}">{{ 'general.refunds' | t }}</a>{%- endif -%}
+      {%- if shop.shipping_policy -%}<a href="{{ shop.shipping_policy.url }}">{{ 'general.shipping' | t }}</a>{%- endif -%}
+      {%- if shop.terms_of_service -%}<a href="{{ shop.terms_of_service.url }}">{{ 'general.terms' | t }}</a>{%- endif -%}
+    </div>
+    <span>&copy; {{ 'now' | date: '%Y' }} {{ section.settings.copyright }}</span>
+  </div>
+</div></footer>
+
+{% schema %}
+{
+  "name": "Footer (Feisty)",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "word", "label": "Brand word", "default": "FEISTY™" },
+    { "type": "url", "id": "home_link", "label": "Brand link" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Personal safety kits for women. Created by <a href=\"/pages/about\">Winona Thompson</a>.</p>" },
+    { "type": "text", "id": "signup_heading", "label": "Sign-up heading", "default": "Safety tips by email" },
+    { "type": "text", "id": "signup_button", "label": "Sign-up button", "default": "Sign up" },
+    { "type": "text", "id": "signup_done", "label": "Sign-up thank you", "default": "You’re signed up. Look out for your first tip." },
+    { "type": "checkbox", "id": "show_sister", "label": "Show the Winona Thompson card", "default": true },
+    { "type": "text", "id": "sister_title", "label": "Card title", "default": "Winona Thompson" },
+    { "type": "text", "id": "sister_text", "label": "Card text", "default": "Financial planning for women, families and business owners" },
+    { "type": "text", "id": "copyright", "label": "Copyright name", "default": "Feisty™ by Winona Thompson" }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Link column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "info": "Optional. If empty, the links below are used." },
+        { "type": "textarea", "id": "links", "label": "Links (Label | /url)" },
+        { "type": "checkbox", "id": "show_contact", "label": "Add Feisty email and WhatsApp", "default": false }
+      ]
+    }
+  ]
+}
+{% endschema %}

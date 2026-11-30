@@ -1,0 +1,32 @@
+{%- comment -%} Prints the effect names switched on in Theme settings > Effects, for html[data-fx]. {%- endcomment -%}
+{%- liquid
+  assign list = ''
+  if settings.fx_blur
+    assign list = list | append: ' blur'
+  endif
+  if settings.fx_count
+    assign list = list | append: ' count'
+  endif
+  if settings.fx_spot
+    assign list = list | append: ' spot'
+  endif
+  if settings.fx_words
+    assign list = list | append: ' words'
+  endif
+  if settings.fx_velocity
+    assign list = list | append: ' velocity'
+  endif
+  if settings.fx_spark
+    assign list = list | append: ' spark'
+  endif
+  if settings.fx_magnet
+    assign list = list | append: ' magnet'
+  endif
+  if settings.fx_tilt
+    assign list = list | append: ' tilt'
+  endif
+  if settings.fx_shine
+    assign list = list | append: ' shine'
+  endif
+  echo list | strip
+-%}

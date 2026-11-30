@@ -1,0 +1,83 @@
+{%- assign s = section.settings -%}
+<section class="section {% render 'section-bg', bg: s.background %}"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}>
+  <div class="container railed">{% render 'rail' %}<div class="content">
+    {%- if s.link_label != blank -%}
+      <div class="head-row">{%- render 'section-head', eyebrow: s.eyebrow, heading: s.heading, lead: s.lead -%}<div data-reveal style="--d:2"><a class="link" href="{{ s.link_url | default: '#' }}">{{ s.link_label }}{% render 'arrow' %}</a></div></div>
+    {%- else -%}
+      {%- render 'section-head', eyebrow: s.eyebrow, heading: s.heading, lead: s.lead -%}
+    {%- endif -%}
+    <div class="grid" style="--min:{{ s.min_width }}px">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- assign d = forloop.index0 -%}
+        {%- case block.type -%}
+          {%- when 'card' -%}
+            {%- assign dots_n = b.dots | default: forloop.index -%}
+            {%- if dots_n > 5 -%}{%- assign dots_n = 2 -%}{%- endif -%}
+            {%- assign cls = 'card' -%}
+            {%- if b.style != 'default' -%}{%- assign cls = cls | append: ' ' | append: b.style -%}{%- endif -%}
+            {%- if b.tall -%}{%- assign cls = cls | append: ' min' -%}{%- endif -%}
+            {%- if b.url != blank and b.link_label == blank -%}
+              <a class="{{ cls }}" href="{{ b.url }}" data-reveal style="--d:{{ d }}" {{ block.shopify_attributes }}>
+                {%- if b.small_label != blank -%}<div class="small">{{ b.small_label }}</div>{%- else -%}{% render 'dots', n: dots_n %}{%- endif -%}
+                <h3 class="h3">{{ b.title }}</h3>{%- if b.text != blank -%}<p>{{ b.text }}</p>{%- endif -%}
+                {%- if b.foot != blank -%}<span class="card-foot">{{ b.foot }}{% render 'arrow' %}</span>{%- endif -%}
+              </a>
+            {%- else -%}
+              <div class="{{ cls }}" data-reveal style="--d:{{ d }}" {{ block.shopify_attributes }}>
+                {%- if b.small_label != blank -%}{% render 'dots', n: dots_n %}<div class="small">{{ b.small_label }}</div>{%- else -%}{% render 'dots', n: dots_n %}{%- endif -%}
+                <h3 class="h3">{{ b.title }}</h3>{%- if b.text != blank -%}<p>{{ b.text }}</p>{%- endif -%}
+                {%- if b.url != blank and b.link_label != blank -%}<span class="card-foot"><a class="link" style="min-height:0;color:inherit" href="{{ b.url }}">{{ b.link_label }}{% render 'arrow' %}</a></span>{%- endif -%}
+              </div>
+            {%- endif -%}
+          {%- when 'quote' -%}
+            <figure class="card quote quote-card" data-reveal style="--d:{{ d }}" {{ block.shopify_attributes }}><blockquote>“{{ b.quote }}”</blockquote><figcaption>{% render 'dots' %}<span>{{ b.cite }}</span></figcaption></figure>
+          {%- when 'contact' -%}
+            {%- capture href -%}{% render 'contact-url', type: b.kind, brand: 'advice' %}{%- endcapture -%}
+            <a class="card contact-card" href="{{ href }}" data-reveal style="--d:{{ d }}" {{ block.shopify_attributes }}>{% render 'dots' %}<span class="stack"><strong>{{ b.title }}</strong><span class="small">{% case b.kind %}{% when 'phone' %}{{ settings.advice_phone }}{% when 'email' %}{{ settings.advice_email }}{% else %}{{ b.text }}{% endcase %}</span></span></a>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+    {%- if s.checks != blank -%}
+      {%- assign rows = s.checks | newline_to_br | split: '<br />' -%}
+      <div><ul class="checks">{%- for row in rows -%}{%- assign t = row | strip -%}{%- if t != blank -%}<li data-reveal style="--d:{{ forloop.index0 }}">{% render 'dots' %}<span>{{ t }}</span></li>{%- endif -%}{%- endfor -%}</ul></div>
+    {%- endif -%}
+  </div></div>
+</section>
+
+{% schema %}
+{
+  "name": "Cards",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "default": "none", "options": [ { "value": "none", "label": "Paper" }, { "value": "white", "label": "White" }, { "value": "mist", "label": "Mist" }, { "value": "sand", "label": "Sand" } ] },
+    { "type": "text", "id": "anchor", "label": "Section id (for #links)" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "lead", "label": "Intro" },
+    { "type": "text", "id": "link_label", "label": "Link beside the heading" },
+    { "type": "url", "id": "link_url", "label": "Link URL" },
+    { "type": "range", "id": "min_width", "label": "Smallest card width", "min": 200, "max": 360, "step": 20, "unit": "px", "default": 300 },
+    { "type": "textarea", "id": "checks", "label": "Dotted list under the cards (one per line)" }
+  ],
+  "blocks": [
+    { "type": "card", "name": "Card", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Card title" },
+      { "type": "textarea", "id": "text", "label": "Text" },
+      { "type": "text", "id": "small_label", "label": "Small label above the title" },
+      { "type": "url", "id": "url", "label": "Link" },
+      { "type": "text", "id": "foot", "label": "Footer text (whole card links)" },
+      { "type": "text", "id": "link_label", "label": "Footer link label (only the link is clickable)" },
+      { "type": "range", "id": "dots", "label": "Dots", "min": 1, "max": 5, "step": 1, "default": 2 },
+      { "type": "select", "id": "style", "label": "Style", "default": "default", "options": [ { "value": "default", "label": "Default" }, { "value": "solid", "label": "Solid harbour" }, { "value": "plum", "label": "Feisty plum" }, { "value": "dashed", "label": "Dashed (coming soon)" } ] },
+      { "type": "checkbox", "id": "tall", "label": "Taller card", "default": false }
+    ] },
+    { "type": "quote", "name": "Quote card", "settings": [ { "type": "textarea", "id": "quote", "label": "Quote" }, { "type": "text", "id": "cite", "label": "Name" } ] },
+    { "type": "contact", "name": "Contact card", "settings": [
+      { "type": "select", "id": "kind", "label": "Type", "default": "phone", "options": [ { "value": "phone", "label": "Call" }, { "value": "whatsapp", "label": "WhatsApp" }, { "value": "email", "label": "Email" } ] },
+      { "type": "text", "id": "title", "label": "Title", "default": "Call" },
+      { "type": "text", "id": "text", "label": "Text (WhatsApp only)", "default": "Usually the quickest reply" }
+    ] }
+  ],
+  "presets": [ { "name": "Cards" } ]
+}
+{% endschema %}

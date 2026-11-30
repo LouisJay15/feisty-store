@@ -1,0 +1,25 @@
+{%- assign s = section.settings -%}
+<section class="section {% render 'section-bg', bg: s.background %}">
+  {%- if s.watermark -%}<img class="watermark" src="{{ 'wt-mark-white.svg' | asset_url }}" alt="" width="830" height="1974" style="left:50%;top:-120px;height:900px;width:auto;opacity:.08;translate:-50% 0">{%- endif -%}
+  <div class="container railed">{% render 'rail' %}<div class="content">
+    <figure class="quote" style="max-width:{% if s.large %}900{% else %}860{% endif %}px" data-reveal>
+      <blockquote{% if s.scroll_words %} data-fx-words{% endif %} style="font-size:{% if s.large %}clamp(30px,3.4vw,48px);line-height:1.2{% else %}clamp(28px,3vw,40px){% endif %}">“{{ s.quote }}”</blockquote>
+      {%- if s.cite != blank -%}<figcaption{% if s.background == 'accent' %} style="color:rgba(255,255,255,.8)"{% endif %}>{% render 'dots' %}<span>{{ s.cite }}</span></figcaption>{%- endif -%}
+    </figure>
+  </div></div>
+</section>
+
+{% schema %}
+{
+  "name": "Big quote",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "default": "white", "options": [ { "value": "none", "label": "Paper" }, { "value": "white", "label": "White" }, { "value": "mist", "label": "Mist" }, { "value": "accent", "label": "Harbour (dark)" } ] },
+    { "type": "checkbox", "id": "watermark", "label": "Show large mark watermark", "default": false },
+    { "type": "checkbox", "id": "large", "label": "Larger text", "default": false },
+    { "type": "checkbox", "id": "scroll_words", "label": "Words light up as you scroll", "default": true, "info": "Needs Theme settings > Effects > Scroll Reveal." },
+    { "type": "textarea", "id": "quote", "label": "Quote", "default": "A client quote, approved by compliance." },
+    { "type": "text", "id": "cite", "label": "Name" }
+  ],
+  "presets": [ { "name": "Big quote" } ]
+}
+{% endschema %}

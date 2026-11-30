@@ -1,0 +1,13 @@
+{
+  "type": "header",
+  "name": "Header (advice)",
+  "sections": {
+    "header": {
+      "type": "wt-header",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

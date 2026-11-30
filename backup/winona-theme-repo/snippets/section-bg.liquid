@@ -1,0 +1,8 @@
+{%- comment -%} Prints the section classes for a background choice. Params: bg {%- endcomment -%}
+{%- case bg -%}
+  {%- when 'white' -%}bg-white
+  {%- when 'mist' -%}bg-mist
+  {%- when 'sand' -%}bg-sand
+  {%- when 'accent' -%}bg-accent on-dark clip
+  {%- when 'ink' -%}bg-ink on-dark clip
+{%- endcase -%}

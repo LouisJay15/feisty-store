@@ -1,0 +1,20 @@
+{%- assign s = section.settings -%}
+{%- assign rows = s.items | newline_to_br | split: '<br />' -%}
+<section class="section pad {% render 'feisty-bg', bg: s.background %}"{% if s.purple_dots %} style="--pink:#7B1E8F"{% endif %}><div class="container stack" style="gap:40px">
+  {%- render 'feisty-head', eyebrow: s.eyebrow, heading: s.heading -%}
+  <ul class="items">{%- for r in rows -%}{%- assign t = r | strip -%}{%- if t != blank -%}<li data-reveal style="--d:{{ forloop.index0 | modulo: 6 }}">{{ t }}</li>{%- endif -%}{%- endfor -%}</ul>
+</div></section>
+
+{% schema %}
+{
+  "name": "Kit contents",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "default": "blush", "options": [ { "value": "none", "label": "Plum" }, { "value": "blush", "label": "Blush" }, { "value": "white", "label": "White" } ] },
+    { "type": "checkbox", "id": "purple_dots", "label": "Purple dots", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Everything in the box" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Everything, <em>one</em> kit." },
+    { "type": "textarea", "id": "items", "label": "Items (one per line)" }
+  ],
+  "presets": [ { "name": "Kit contents" } ]
+}
+{% endschema %}

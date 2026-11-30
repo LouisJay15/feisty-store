@@ -1,0 +1,30 @@
+<header class="site-header"><div class="container header-inner">
+  <a class="brand" href="{{ section.settings.home_link | default: '/pages/feisty' }}">
+    {%- render 'image', image: section.settings.logo_mark, fallback: 'wt-mark-white.svg', alt: '', width: 19, height: 46, loading: 'eager' -%}
+    <span class="brand-feisty"><b>{{ section.settings.word }}</b>{% if section.settings.sub != blank %}<small>{{ section.settings.sub }}</small>{% endif %}</span>
+  </a>
+  <nav class="main-nav" id="site-nav" aria-label="{{ 'general.main_menu' | t }}">
+    {%- render 'nav-links', menu: section.settings.menu, lines: section.settings.nav_links -%}
+  </nav>
+  <div class="header-actions">
+    <a class="icon-btn" href="{{ routes.cart_url }}" data-open-cart><span class="visually-hidden">{{ 'cart.open' | t }}</span>{% render 'icon', name: 'cart' %}<span class="cart-count{% if cart.item_count > 0 %} show{% endif %}" aria-hidden="true">{{ cart.item_count }}</span></a>
+    {%- if section.settings.cta_label != blank -%}<a class="btn btn-primary btn-sm header-cta" href="{{ section.settings.cta_link | default: '/pages/feisty#kits' }}">{{ section.settings.cta_label }}</a>{%- endif -%}
+    <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="{{ 'general.open_menu' | t }}"><span class="bars"><span class="bar"></span><span class="bar"></span></span></button>
+  </div>
+</div></header>
+
+{% schema %}
+{
+  "name": "Header (Feisty)",
+  "settings": [
+    { "type": "text", "id": "word", "label": "Brand word", "default": "FEISTY™" },
+    { "type": "text", "id": "sub", "label": "Line under the brand", "default": "by Winona Thompson" },
+    { "type": "image_picker", "id": "logo_mark", "label": "Mark image", "info": "Leave empty to use the built-in white mark." },
+    { "type": "url", "id": "home_link", "label": "Brand link", "info": "Defaults to the Feisty page." },
+    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Optional. If empty, the links below are used." },
+    { "type": "textarea", "id": "nav_links", "label": "Links (one per line: Label | /url)", "default": "Shop the kits | /pages/feisty#kits\nWhat’s inside | /pages/feisty-whats-inside\nSafety tips | /pages/feisty-safety-tips\nOur story | /pages/feisty-our-story" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop now" },
+    { "type": "url", "id": "cta_link", "label": "Button link" }
+  ]
+}
+{% endschema %}

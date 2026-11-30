@@ -1,0 +1,30 @@
+<header class="site-header"><div class="container header-inner">
+  <a class="brand" href="{{ routes.root_url }}">
+    <span class="brand-word">{{ section.settings.word_left }}</span>
+    {%- render 'image', image: section.settings.logo_mark, fallback: 'wt-mark-ink.svg', alt: '', width: 23, height: 54, loading: 'eager' -%}
+    <span class="brand-word">{{ section.settings.word_right }}</span>
+  </a>
+  <nav class="main-nav" id="site-nav" aria-label="{{ 'general.main_menu' | t }}">
+    {%- render 'nav-links', menu: section.settings.menu, lines: section.settings.nav_links -%}
+  </nav>
+  <div class="header-actions">
+    {%- if section.settings.cta_label != blank -%}<a class="btn btn-primary btn-sm header-cta" href="{{ section.settings.cta_link | default: '/pages/contact' }}">{{ section.settings.cta_label }}</a>{%- endif -%}
+    <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="{{ 'general.open_menu' | t }}"><span class="bars"><span class="bar"></span><span class="bar"></span></span></button>
+  </div>
+</div></header>
+
+{% schema %}
+{
+  "name": "Header (advice)",
+  "class": "wt-header-section",
+  "settings": [
+    { "type": "text", "id": "word_left", "label": "Name before the mark", "default": "Winona" },
+    { "type": "text", "id": "word_right", "label": "Name after the mark", "default": "Thompson" },
+    { "type": "image_picker", "id": "logo_mark", "label": "Mark image", "info": "Leave empty to use the built-in mark." },
+    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Optional. If empty, the links below are used." },
+    { "type": "textarea", "id": "nav_links", "label": "Links (one per line: Label | /url)", "default": "Individuals & families | /pages/individuals\nBusiness | /pages/business\nAbout | /pages/about\nInsights | /blogs/news\nContact | /pages/contact" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Book a consultation" },
+    { "type": "url", "id": "cta_link", "label": "Button link" }
+  ]
+}
+{% endschema %}

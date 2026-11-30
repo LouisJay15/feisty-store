@@ -1,0 +1,33 @@
+{
+  "type": "footer",
+  "name": "Footer (advice)",
+  "sections": {
+    "footer": {
+      "type": "wt-footer",
+      "blocks": {
+        "col1": {
+          "type": "column",
+          "settings": {
+            "heading": "For you",
+            "links": "Financial planning | /pages/financial-planning\nWealth & investments | /pages/wealth-investment-management\nProtection & risk | /pages/protection-risk-management\nLegacy & estate | /pages/legacy-estate-planning"
+          }
+        },
+        "col2": {
+          "type": "column",
+          "settings": {
+            "heading": "For business",
+            "links": "Business assurance | /pages/business-assurance-solutions\nEmployee benefits | /pages/employee-benefit-solutions\nAll business solutions | /pages/business"
+          }
+        }
+      },
+      "block_order": [
+        "col1",
+        "col2"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

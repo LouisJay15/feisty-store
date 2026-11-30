@@ -1,0 +1,345 @@
+{
+  "sections": {
+    "wt_page_hero": {
+      "type": "wt-page-hero",
+      "settings": {
+        "parent_label": "Individuals & families",
+        "parent_link": "/pages/individuals",
+        "current_label": "Legacy & estate",
+        "eyebrow": "Legacy & estate planning",
+        "heading": "Protect your legacy for generations to come",
+        "lead": "<p>Estate planning is about more than deciding who inherits your assets. It’s about creating certainty, protecting your loved ones, preserving your wealth and making sure your wishes are carried out with care.</p><p>Winona helps individuals and families build legacy and estate plans that give future generations financial security and peace of mind.</p>",
+        "button_label": "Book a consultation",
+        "show_whatsapp": true,
+        "whatsapp_label": "Talk on WhatsApp",
+        "side": "mark"
+      }
+    },
+    "wt_split": {
+      "type": "wt-split",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "align_top": true,
+        "watermark": false,
+        "eyebrow": "Why estate planning matters",
+        "heading": "Without a plan, your family carries the uncertainty",
+        "lead": ""
+      },
+      "blocks": {
+        "paragraph_1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Many people spend a lifetime building wealth but never take the steps to protect it after they’re gone. Without proper planning, loved ones can face delays, legal complications and financial strain at an already difficult time. A well-structured estate plan makes sure:</p>"
+          }
+        },
+        "list_2": {
+          "type": "list",
+          "settings": {
+            "items": "Your assets go where you want them to\nYour family is financially protected\nYour estate is administered as efficiently as possible\nYour legacy keeps supporting the people and causes you care about"
+          }
+        },
+        "paragraph_3": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Estate planning isn’t just for the wealthy. It’s part of responsible planning for anyone who wants to give their family certainty.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "paragraph_1",
+        "list_2",
+        "paragraph_3"
+      ]
+    },
+    "wt_cards": {
+      "type": "wt-cards",
+      "settings": {
+        "background": "white",
+        "anchor": "",
+        "eyebrow": "What Winona offers",
+        "heading": "Legacy & estate planning services",
+        "lead": "",
+        "link_label": "",
+        "link_url": "",
+        "min_width": 300,
+        "checks": ""
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Estate planning",
+            "text": "A personalised estate plan that reflects your wishes while protecting your assets and beneficiaries.",
+            "dots": 1,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Will planning",
+            "text": "A valid, correctly signed and up-to-date Will is one of the most important documents you’ll ever prepare.",
+            "dots": 2,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "title": "Beneficiary reviews",
+            "text": "Life changes, and your nominations should too. Your risk and investment policy beneficiaries are reviewed so they match your intentions.",
+            "dots": 3,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "title": "Trust planning",
+            "text": "Where it makes sense, a trust can protect assets and provide for future generations. Find out whether one belongs in your plan.",
+            "dots": 4,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "title": "Estate liquidity planning",
+            "text": "Even well-structured estates can run short of cash. Spot shortfalls early and make sure your estate can meet its obligations.",
+            "dots": 5,
+            "style": "default",
+            "tall": false
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5"
+      ]
+    },
+    "wt_split_2": {
+      "type": "wt-split",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "align_top": true,
+        "watermark": false,
+        "eyebrow": "Built around you",
+        "heading": "Questions worth answering now",
+        "lead": ""
+      },
+      "blocks": {
+        "paragraph_1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Winona takes the time to understand your family, your finances and your wishes. Together you’ll answer questions like:</p>"
+          }
+        },
+        "list_2": {
+          "type": "list",
+          "settings": {
+            "items": "Will my family be financially secure?\nIs my Will still up to date?\nWill my estate have enough liquidity?\nAre my beneficiaries correctly nominated?\nHow can I transfer wealth as efficiently as possible?"
+          }
+        }
+      },
+      "block_order": [
+        "paragraph_1",
+        "list_2"
+      ]
+    },
+    "wt_steps": {
+      "type": "wt-steps",
+      "settings": {
+        "background": "mist",
+        "anchor": "",
+        "eyebrow": "How it works",
+        "heading": "What happens after you book",
+        "lead": ""
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "label": "Step 1",
+            "title": "Intro call",
+            "text": "A short call to understand what you need and whether Winona is the right fit."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "label": "Step 2",
+            "title": "Getting to know you",
+            "text": "Your goals, your family and everything you already have, looked at together."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "label": "Step 3",
+            "title": "Your plan",
+            "text": "A written plan with clear recommendations, explained in plain language."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "label": "Step 4",
+            "title": "Put it in place",
+            "text": "Winona handles the paperwork and sets everything up with you."
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "label": "Step 5",
+            "title": "Yearly review",
+            "text": "A check-in every year, and whenever life changes in a big way."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5"
+      ]
+    },
+    "wt_faq": {
+      "type": "wt-faq",
+      "settings": {
+        "background": "none",
+        "eyebrow": "Questions",
+        "heading": "Frequently asked questions"
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "When should I start estate planning?",
+            "answer": "<p>Now. Estate planning isn’t about age. It’s about your responsibility to protect your family, your assets and your wishes.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "How often should I update my Will?",
+            "answer": "<p>Whenever something significant changes: marriage, divorce, children or grandchildren, a change in finances or a major new asset.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Why do beneficiary nominations matter?",
+            "answer": "<p>Some financial products pay out according to your nominations rather than your Will. Keeping them current makes sure benefits reach the people you intend.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3"
+      ]
+    },
+    "wt_quote": {
+      "type": "wt-quote",
+      "settings": {
+        "background": "white",
+        "watermark": false,
+        "large": false,
+        "quote": "[A client quote about legacy and estate, approved by compliance.]",
+        "cite": "[First name], [client type]"
+      }
+    },
+    "wt_cards_2": {
+      "type": "wt-cards",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "eyebrow": "Related",
+        "heading": "Other ways Winona can help",
+        "lead": "",
+        "link_label": "",
+        "link_url": "",
+        "min_width": 300,
+        "checks": ""
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Financial planning",
+            "text": "One plan that brings your income, savings, investments, cover and estate together.",
+            "dots": 2,
+            "style": "default",
+            "tall": false,
+            "url": "/pages/financial-planning",
+            "foot": "Learn more"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Wealth & investments",
+            "text": "Local and offshore investing, wealth preservation and regular reviews.",
+            "dots": 2,
+            "style": "default",
+            "tall": false,
+            "url": "/pages/wealth-investment-management",
+            "foot": "Learn more"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "title": "Protection & risk",
+            "text": "Life, disability, dread disease, income and funeral cover, sized to your real needs.",
+            "dots": 2,
+            "style": "default",
+            "tall": false,
+            "url": "/pages/protection-risk-management",
+            "foot": "Learn more"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ]
+    },
+    "wt_cta": {
+      "type": "wt-cta",
+      "settings": {
+        "background": "none",
+        "eyebrow": "Ready when you are",
+        "heading": "Leave a legacy, not uncertainty",
+        "lead": "The greatest gift you can leave your loved ones is clarity, security and peace of mind.",
+        "contact_line": true,
+        "button_label": "Book a consultation",
+        "show_whatsapp": true,
+        "whatsapp_label": "Message on WhatsApp"
+      }
+    }
+  },
+  "order": [
+    "wt_page_hero",
+    "wt_split",
+    "wt_cards",
+    "wt_split_2",
+    "wt_steps",
+    "wt_faq",
+    "wt_quote",
+    "wt_cards_2",
+    "wt_cta"
+  ]
+}

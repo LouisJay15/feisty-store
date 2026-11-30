@@ -1,0 +1,13 @@
+{%- comment -%} Mobile action bar that slides up after scrolling. Params: brand ('advice' or 'feisty') {%- endcomment -%}
+{%- if brand == 'feisty' -%}
+  {%- assign label = settings.feisty_bar_label -%}
+  {%- assign link = settings.feisty_bar_link | default: '/pages/feisty#kits' -%}
+  {%- assign wa_label = 'general.whatsapp_feisty' | t -%}
+{%- else -%}
+  {%- assign label = settings.advice_bar_label -%}
+  {%- assign link = settings.advice_bar_link | default: '/pages/contact' -%}
+  {%- assign wa_label = 'general.whatsapp_advice' | t -%}
+{%- endif -%}
+{%- if label != blank -%}
+<div class="action-bar"><a class="btn btn-primary" href="{{ link }}">{{ label }}{% if brand == 'feisty' %}{% render 'arrow' %}{% endif %}</a><a class="round" href="{% render 'contact-url', type: 'whatsapp', brand: brand %}" aria-label="{{ wa_label }}">{% render 'icon', name: 'whatsapp' %}</a></div>
+{%- endif -%}

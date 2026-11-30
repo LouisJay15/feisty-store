@@ -1,0 +1,195 @@
+{
+  "layout": "feisty",
+  "sections": {
+    "fy_band": {
+      "type": "fy-band",
+      "settings": {
+        "background": "purple",
+        "as_page_title": true,
+        "side": "mark",
+        "side_first": false,
+        "mark_height": 620,
+        "eyebrow": "Our story",
+        "heading": "Made by a woman who <em>believes</em> in women.",
+        "heading_style": "",
+        "lead": "Feisty™ was born from Winona Thompson’s passion for helping women become stronger, more confident and more independent."
+      }
+    },
+    "fy_band_2": {
+      "type": "fy-band",
+      "settings": {
+        "background": "none",
+        "as_page_title": false,
+        "side": "none",
+        "side_first": true,
+        "mark_height": 560,
+        "eyebrow": "Why Feisty exists",
+        "heading": "Standing on your own feet, in <em>every</em> sense.",
+        "heading_style": "",
+        "lead": ""
+      },
+      "blocks": {
+        "paragraph_1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Winona’s vision is to empower women to stand confidently on their own feet: financially, emotionally and physically. She believes every woman deserves the knowledge, resources and confidence to create her own future, protect herself and never feel powerless.</p>"
+          }
+        },
+        "paragraph_2": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>That passion led to Feisty™, a range of thoughtfully designed personal safety kits that equip women with practical tools while encouraging a mindset of confidence and preparedness.</p>"
+          }
+        },
+        "paragraph_3": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>True empowerment comes from having both: the financial knowledge to make independent decisions, and the confidence and tools to protect yourself when it matters most.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "paragraph_1",
+        "paragraph_2",
+        "paragraph_3"
+      ]
+    },
+    "fy_groups": {
+      "type": "fy-groups",
+      "settings": {
+        "border": true,
+        "eyebrow": "What we stand for",
+        "heading": "Protect. Prepare. <em>Empower.</em>",
+        "lead": "",
+        "link_label": "",
+        "link_url": "",
+        "min_width": 260,
+        "big_titles": true
+      },
+      "blocks": {
+        "group_1": {
+          "type": "group",
+          "settings": {
+            "title": "Protect",
+            "text": "Practical tools within reach, so you can act when it matters.",
+            "hot": false
+          }
+        },
+        "group_2": {
+          "type": "group",
+          "settings": {
+            "title": "Prepare",
+            "text": "Simple habits and the right kit, so you feel ready wherever you go.",
+            "hot": false
+          }
+        },
+        "group_3": {
+          "type": "group",
+          "settings": {
+            "title": "Empower",
+            "text": "Confidence that carries into every part of your life, money included.",
+            "hot": true
+          }
+        }
+      },
+      "block_order": [
+        "group_1",
+        "group_2",
+        "group_3"
+      ]
+    },
+    "fy_band_3": {
+      "type": "fy-band",
+      "settings": {
+        "background": "blush",
+        "as_page_title": false,
+        "side": "arch",
+        "side_first": true,
+        "mark_height": 560,
+        "eyebrow": "Meet the founder",
+        "heading": "Winona <em>Thompson</em>",
+        "heading_style": "",
+        "lead": "For more than 20 years Winona has helped individuals, families and business owners make confident financial decisions. Through her advisory practice and Feisty™, she’s building a community where women are equipped to build wealth, embrace independence and live with confidence.",
+        "image_fallback": "winona-portrait.jpg",
+        "image_alt": "Winona Thompson"
+      },
+      "blocks": {
+        "quote_1": {
+          "type": "quote",
+          "settings": {
+            "quote": "Empowerment isn’t just about having money. It’s about having choices.",
+            "cite": "Winona Thompson"
+          }
+        },
+        "links_2": {
+          "type": "links",
+          "settings": {
+            "style": "dark",
+            "label_1": "Meet Winona, financial planner",
+            "url_1": "/pages/about"
+          }
+        }
+      },
+      "block_order": [
+        "quote_1",
+        "links_2"
+      ]
+    },
+    "fy_kits": {
+      "type": "fy-kits",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "eyebrow": "Start here",
+        "heading": "Pick your <em>kit</em>",
+        "lead": "",
+        "link_label": "",
+        "link_url": ""
+      },
+      "blocks": {
+        "kit_1": {
+          "type": "kit",
+          "settings": {
+            "product": "feisty-standard-box",
+            "description": "The everyday essentials. A practical start to the Feisty range.",
+            "note": "",
+            "dark": false,
+            "primary": false
+          }
+        },
+        "kit_2": {
+          "type": "kit",
+          "settings": {
+            "product": "feisty™-cam-box",
+            "description": "More safety essentials, plus fun and practical extras.",
+            "note": "Comes in purple, the GBV awareness colour.",
+            "dark": false,
+            "primary": false
+          }
+        },
+        "kit_3": {
+          "type": "kit",
+          "settings": {
+            "product": "feisty-boojee-box",
+            "description": "For the woman who wants it all: the most safety products, with stylish extras.",
+            "note": "",
+            "dark": true,
+            "primary": true
+          }
+        }
+      },
+      "block_order": [
+        "kit_1",
+        "kit_2",
+        "kit_3"
+      ]
+    }
+  },
+  "order": [
+    "fy_band",
+    "fy_band_2",
+    "fy_groups",
+    "fy_band_3",
+    "fy_kits"
+  ]
+}

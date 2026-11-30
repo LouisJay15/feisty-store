@@ -1,0 +1,195 @@
+{
+  "sections": {
+    "wt_page_hero": {
+      "type": "wt-page-hero",
+      "settings": {
+        "parent_label": "",
+        "parent_link": "",
+        "current_label": "About",
+        "eyebrow": "About Winona Thompson",
+        "heading": "Empowering women to build secure, independent futures.",
+        "lead": "<p>For more than 20 years, Winona has helped individuals, families and business owners make confident financial decisions through expert advice, strategic planning and trusted relationships.</p>",
+        "button_label": "Book a consultation",
+        "show_whatsapp": true,
+        "whatsapp_label": "Talk on WhatsApp",
+        "side": "image",
+        "image_fallback": "winona-portrait.jpg",
+        "image_alt": "Winona Thompson"
+      }
+    },
+    "wt_split": {
+      "type": "wt-split",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "align_top": true,
+        "watermark": false,
+        "eyebrow": "Her story",
+        "heading": "Financial independence is only part of the journey",
+        "lead": ""
+      },
+      "blocks": {
+        "paragraph_1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>With a Postgraduate Diploma in Financial Planning Law (NQF8) and decades of industry experience, Winona believes financial advice should give people more than wealth. It should give them confidence, freedom and peace of mind.</p>"
+          }
+        },
+        "paragraph_2": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Her vision is clear: to empower women to stand confidently on their own feet, financially, emotionally and physically. Every woman deserves the knowledge, resources and confidence to create her own future, protect herself and never feel powerless.</p>"
+          }
+        },
+        "paragraph_3": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Whether she’s helping clients plan for retirement, protect their families, grow their investments or prepare their estate, her approach stays the same: honest advice, practical strategies and long-term partnerships built on trust.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "paragraph_1",
+        "paragraph_2",
+        "paragraph_3"
+      ]
+    },
+    "wt_cards": {
+      "type": "wt-cards",
+      "settings": {
+        "background": "white",
+        "anchor": "",
+        "eyebrow": "Two kinds of confidence",
+        "heading": "True empowerment comes from having both",
+        "lead": "",
+        "link_label": "",
+        "link_url": "",
+        "min_width": 340,
+        "checks": ""
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "The financial knowledge to make independent decisions",
+            "text": "That’s the advisory practice: planning, protection, investments and estate planning for individuals, families and businesses.",
+            "dots": 1,
+            "style": "default",
+            "tall": false,
+            "url": "/pages/individuals",
+            "link_label": "Explore the services"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "The confidence and tools to protect yourself",
+            "text": "That’s Feisty™: thoughtfully designed personal safety kits that equip women with practical tools and a mindset of preparedness.",
+            "dots": 2,
+            "style": "default",
+            "tall": false,
+            "url": "/pages/feisty",
+            "link_label": "Visit Feisty™"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2"
+      ]
+    },
+    "wt_cards_2": {
+      "type": "wt-cards",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "eyebrow": "How Winona works",
+        "heading": "Why clients choose Winona",
+        "lead": "",
+        "link_label": "",
+        "link_url": "",
+        "min_width": 240,
+        "checks": "[Professional body membership]\nAuthorised representative, FSP [number]\n[Media, talks or awards, if any]"
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "20+ years of experience",
+            "text": "Extensive experience in financial services and financial planning.",
+            "dots": 1,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Qualified professional",
+            "text": "Postgraduate Diploma in Financial Planning Law (NQF8).",
+            "dots": 2,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "title": "Personalised solutions",
+            "text": "Recommendations built around your needs and objectives.",
+            "dots": 3,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "title": "People-focused",
+            "text": "The people behind the policies are never forgotten.",
+            "dots": 4,
+            "style": "default",
+            "tall": false
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4"
+      ]
+    },
+    "wt_quote": {
+      "type": "wt-quote",
+      "settings": {
+        "background": "accent",
+        "watermark": true,
+        "large": true,
+        "quote": "Empowerment isn’t just about having money. It’s about having choices. It’s about having confidence. It’s about knowing you can stand on your own.",
+        "cite": "Winona Thompson"
+      }
+    },
+    "wt_cta": {
+      "type": "wt-cta",
+      "settings": {
+        "background": "none",
+        "eyebrow": "Ready when you are",
+        "heading": "Let’s start with a conversation.",
+        "lead": "Tell Winona where you are and where you want to be.",
+        "contact_line": true,
+        "button_label": "Book a consultation",
+        "show_whatsapp": true,
+        "whatsapp_label": "Message on WhatsApp"
+      }
+    }
+  },
+  "order": [
+    "wt_page_hero",
+    "wt_split",
+    "wt_cards",
+    "wt_cards_2",
+    "wt_quote",
+    "wt_cta"
+  ]
+}

@@ -1,0 +1,11 @@
+{%- comment -%} Params: product or variant (uses its price and compare_at_price), big (bool) {%- endcomment -%}
+{%- liquid
+  if variant
+    assign p = variant.price
+    assign c = variant.compare_at_price
+  else
+    assign p = product.price
+    assign c = product.compare_at_price
+  endif
+-%}
+<div class="price"><b data-price>{{ p | money_without_trailing_zeros }}</b><s data-compare{% unless c > p %} hidden{% endunless %}>{% if c > p %}{{ c | money_without_trailing_zeros }}{% endif %}</s></div>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }}</title>
+    {%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    {{ content_for_header }}
+    {%- if request.page_type == 'index' -%}{% render 'feisty-organization-jsonld' %}{%- endif -%}
+    <script src="{{ 'feisty-bits.js' | asset_url }}" defer></script>
+  </head>
+  <body>
+    {{ content_for_layout }}
+  </body>
+</html>

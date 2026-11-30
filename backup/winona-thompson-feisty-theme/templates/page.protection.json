@@ -1,0 +1,356 @@
+{
+  "sections": {
+    "wt_page_hero": {
+      "type": "wt-page-hero",
+      "settings": {
+        "parent_label": "Individuals & families",
+        "parent_link": "/pages/individuals",
+        "current_label": "Protection & risk",
+        "eyebrow": "Protection & risk management",
+        "heading": "Protect the people and future that matter most",
+        "lead": "<p>Building wealth is only one part of a sound financial strategy. Protecting your income, your family and your future matters just as much.</p><p>Life is unpredictable, but the right protection means unexpected events don’t undo the security you’ve worked so hard to build. Winona helps individuals, families and business owners put the right long-term cover in place.</p>",
+        "button_label": "Book a consultation",
+        "show_whatsapp": true,
+        "whatsapp_label": "Talk on WhatsApp",
+        "side": "mark"
+      }
+    },
+    "wt_split": {
+      "type": "wt-split",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "align_top": true,
+        "watermark": false,
+        "eyebrow": "Why protection matters",
+        "heading": "Your income is your most valuable asset",
+        "lead": ""
+      },
+      "blocks": {
+        "paragraph_1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Many people insure their cars and homes but overlook their most valuable asset: their ability to earn an income. An unexpected illness, disability or death can put enormous financial pressure on the people left behind.</p>"
+          }
+        },
+        "paragraph_2": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>A carefully planned protection strategy provides security when it’s needed most, so your family can focus on what truly matters. It isn’t about expecting the worst. It’s about being prepared.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "paragraph_1",
+        "paragraph_2"
+      ]
+    },
+    "wt_cards": {
+      "type": "wt-cards",
+      "settings": {
+        "background": "white",
+        "anchor": "",
+        "eyebrow": "What Winona offers",
+        "heading": "Protection solutions",
+        "lead": "",
+        "link_label": "",
+        "link_url": "",
+        "min_width": 300,
+        "checks": ""
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Life cover",
+            "text": "Financial security for your loved ones if the unexpected happens. It can settle debt, ease estate duty costs, replace lost income and secure your family’s future.",
+            "dots": 1,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Disability cover",
+            "text": "Your earning ability is one of your greatest assets. Support if illness or injury stops you working, so you can keep up your lifestyle and commitments.",
+            "dots": 2,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "title": "Dread disease cover",
+            "text": "A lump sum to help with medical expenses, lifestyle adjustments and other costs that come with a critical illness.",
+            "dots": 3,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "title": "Income protection",
+            "text": "A regular income if illness or injury stops you from earning, so your family and goals stay on track.",
+            "dots": 4,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "title": "Retrenchment income protection",
+            "text": "Temporary support after unexpected job loss, while you focus on finding new work.",
+            "dots": 5,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_6": {
+          "type": "card",
+          "settings": {
+            "title": "Funeral cover",
+            "text": "Takes care of funeral arrangements and eases the immediate financial burden, so family can focus on each other.",
+            "dots": 5,
+            "style": "default",
+            "tall": false
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5",
+        "card_6"
+      ]
+    },
+    "wt_split_2": {
+      "type": "wt-split",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "align_top": true,
+        "watermark": false,
+        "eyebrow": "Built around you",
+        "heading": "Protection that fits your life",
+        "lead": ""
+      },
+      "blocks": {
+        "paragraph_1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>There’s no one-size-fits-all approach. Winona takes the time to understand your:</p>"
+          }
+        },
+        "list_2": {
+          "type": "list",
+          "settings": {
+            "items": "Financial commitments\nFamily responsibilities\nIncome and lifestyle\nExisting cover\nFuture goals\nLong-term financial plan"
+          }
+        },
+        "paragraph_3": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Then she builds a protection strategy that fits your overall plan, without paying for benefits you don’t need.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "paragraph_1",
+        "list_2",
+        "paragraph_3"
+      ]
+    },
+    "wt_steps": {
+      "type": "wt-steps",
+      "settings": {
+        "background": "mist",
+        "anchor": "",
+        "eyebrow": "How it works",
+        "heading": "What happens after you book",
+        "lead": ""
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "label": "Step 1",
+            "title": "Intro call",
+            "text": "A short call to understand what you need and whether Winona is the right fit."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "label": "Step 2",
+            "title": "Getting to know you",
+            "text": "Your goals, your family and everything you already have, looked at together."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "label": "Step 3",
+            "title": "Your plan",
+            "text": "A written plan with clear recommendations, explained in plain language."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "label": "Step 4",
+            "title": "Put it in place",
+            "text": "Winona handles the paperwork and sets everything up with you."
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "label": "Step 5",
+            "title": "Yearly review",
+            "text": "A check-in every year, and whenever life changes in a big way."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5"
+      ]
+    },
+    "wt_faq": {
+      "type": "wt-faq",
+      "settings": {
+        "background": "none",
+        "eyebrow": "Questions",
+        "heading": "Frequently asked questions"
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "How much life cover do I need?",
+            "answer": "<p>It depends on your income, debt, financial obligations and the needs of your dependants. Winona assesses your circumstances and recommends a level of cover that matches your goals.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Why is income protection important?",
+            "answer": "<p>Your ability to earn is one of your greatest assets. Income protection helps you keep meeting your commitments if illness or injury stops you working.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "How often should my cover be reviewed?",
+            "answer": "<p>Your needs change throughout life. Review your cover every year, or after big events like marriage, a new baby, buying a home or changing jobs.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3"
+      ]
+    },
+    "wt_quote": {
+      "type": "wt-quote",
+      "settings": {
+        "background": "white",
+        "watermark": false,
+        "large": false,
+        "quote": "[A client quote about protection and risk, approved by compliance.]",
+        "cite": "[First name], [client type]"
+      }
+    },
+    "wt_cards_2": {
+      "type": "wt-cards",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "eyebrow": "Related",
+        "heading": "Other ways Winona can help",
+        "lead": "",
+        "link_label": "",
+        "link_url": "",
+        "min_width": 300,
+        "checks": ""
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Financial planning",
+            "text": "One plan that brings your income, savings, investments, cover and estate together.",
+            "dots": 2,
+            "style": "default",
+            "tall": false,
+            "url": "/pages/financial-planning",
+            "foot": "Learn more"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Wealth & investments",
+            "text": "Local and offshore investing, wealth preservation and regular reviews.",
+            "dots": 2,
+            "style": "default",
+            "tall": false,
+            "url": "/pages/wealth-investment-management",
+            "foot": "Learn more"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "title": "Legacy & estate",
+            "text": "Wills, trusts, beneficiary reviews and estate liquidity, planned with care.",
+            "dots": 2,
+            "style": "default",
+            "tall": false,
+            "url": "/pages/legacy-estate-planning",
+            "foot": "Learn more"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ]
+    },
+    "wt_cta": {
+      "type": "wt-cta",
+      "settings": {
+        "background": "none",
+        "eyebrow": "Ready when you are",
+        "heading": "Protect your financial future",
+        "lead": "Book a consultation to review your current cover and make sure you, your family and your future are protected.",
+        "contact_line": true,
+        "button_label": "Book a consultation",
+        "show_whatsapp": true,
+        "whatsapp_label": "Message on WhatsApp"
+      }
+    }
+  },
+  "order": [
+    "wt_page_hero",
+    "wt_split",
+    "wt_cards",
+    "wt_split_2",
+    "wt_steps",
+    "wt_faq",
+    "wt_quote",
+    "wt_cards_2",
+    "wt_cta"
+  ]
+}

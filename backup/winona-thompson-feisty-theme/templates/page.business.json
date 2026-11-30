@@ -1,0 +1,200 @@
+{
+  "sections": {
+    "wt_page_hero": {
+      "type": "wt-page-hero",
+      "settings": {
+        "parent_label": "",
+        "parent_link": "",
+        "current_label": "Business",
+        "eyebrow": "For business owners",
+        "heading": "Protect your business and the people who make it work.",
+        "lead": "<p>Growth matters, but so does protecting what you’ve built. Winona helps owners safeguard the business, protect key people and look after their teams.</p>",
+        "button_label": "Book a consultation",
+        "show_whatsapp": true,
+        "whatsapp_label": "Talk on WhatsApp",
+        "side": "mark"
+      }
+    },
+    "wt_split": {
+      "type": "wt-split",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "align_top": true,
+        "watermark": false,
+        "eyebrow": "Why it matters",
+        "heading": "Plan for resilience, not just growth",
+        "lead": "Effective business planning isn’t about preparing for failure. It’s about making sure the business can keep thriving whatever happens."
+      },
+      "blocks": {
+        "list_1": {
+          "type": "list",
+          "settings": {
+            "items": "Safeguard business continuity\nProtect shareholders and partners\nSecure the future of employees and their families\nReduce financial uncertainty\nSupport succession planning\nPreserve the long-term value of the business"
+          }
+        }
+      },
+      "block_order": [
+        "list_1"
+      ]
+    },
+    "wt_cards": {
+      "type": "wt-cards",
+      "settings": {
+        "background": "white",
+        "anchor": "",
+        "eyebrow": "Services",
+        "heading": "How Winona helps",
+        "lead": "",
+        "link_label": "",
+        "link_url": "",
+        "min_width": 340,
+        "checks": ""
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Business assurance",
+            "text": "Key person cover, buy and sell agreements, contingent liability and loan protection.",
+            "dots": 1,
+            "style": "default",
+            "tall": true,
+            "url": "/pages/business-assurance-solutions",
+            "foot": "See what’s included"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Employee benefit solutions",
+            "text": "Group retirement, life, disability and income protection for your team.",
+            "dots": 2,
+            "style": "default",
+            "tall": true,
+            "url": "/pages/employee-benefit-solutions",
+            "foot": "See what’s included"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2"
+      ]
+    },
+    "wt_steps": {
+      "type": "wt-steps",
+      "settings": {
+        "background": "mist",
+        "anchor": "",
+        "eyebrow": "How it works",
+        "heading": "One clear step at a time",
+        "lead": ""
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "label": "Step 1",
+            "title": "Intro call",
+            "text": "A short call to understand what you need and whether Winona is the right fit."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "label": "Step 2",
+            "title": "Getting to know you",
+            "text": "Your goals, your family and everything you already have, looked at together."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "label": "Step 3",
+            "title": "Your plan",
+            "text": "A written plan with clear recommendations, explained in plain language."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "label": "Step 4",
+            "title": "Put it in place",
+            "text": "Winona handles the paperwork and sets everything up with you."
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "label": "Step 5",
+            "title": "Yearly review",
+            "text": "A check-in every year, and whenever life changes in a big way."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5"
+      ]
+    },
+    "wt_cards_2": {
+      "type": "wt-cards",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "eyebrow": "Client stories",
+        "heading": "In their words",
+        "lead": "",
+        "link_label": "",
+        "link_url": "",
+        "min_width": 300,
+        "checks": ""
+      },
+      "blocks": {
+        "quote_1": {
+          "type": "quote",
+          "settings": {
+            "quote": "[Short quote from a client about what changed for them. Approved by compliance.]",
+            "cite": "[First name], [business owner]"
+          }
+        },
+        "quote_2": {
+          "type": "quote",
+          "settings": {
+            "quote": "[Short quote from a client about what changed for them. Approved by compliance.]",
+            "cite": "[First name], [HR manager]"
+          }
+        }
+      },
+      "block_order": [
+        "quote_1",
+        "quote_2"
+      ]
+    },
+    "wt_cta": {
+      "type": "wt-cta",
+      "settings": {
+        "background": "none",
+        "eyebrow": "Ready when you are",
+        "heading": "Let’s talk about what you need.",
+        "lead": "Your first step is one conversation.",
+        "contact_line": true,
+        "button_label": "Book a consultation",
+        "show_whatsapp": true,
+        "whatsapp_label": "Message on WhatsApp"
+      }
+    }
+  },
+  "order": [
+    "wt_page_hero",
+    "wt_split",
+    "wt_cards",
+    "wt_steps",
+    "wt_cards_2",
+    "wt_cta"
+  ]
+}

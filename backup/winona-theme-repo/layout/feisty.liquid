@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="no-js{% if request.design_mode %} design-mode{% endif %}" data-fx="{% render 'fx-list' %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2A0D33">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {%- if settings.feisty_favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.feisty_favicon | image_url: width: 64, height: 64 }}">
+  {%- else -%}
+    <link rel="icon" type="image/svg+xml" href="{{ 'wt-mark-pink.svg' | asset_url }}">
+  {%- endif -%}
+  {% render 'head-common' %}
+  {{ 'feisty.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'cart.js' | asset_url }}" defer></script>
+  <script src="{{ 'product.js' | asset_url }}" defer></script>
+  <script>
+    window.WT_CART = {
+      moneyFormat: {{ shop.money_format | json }},
+      cartUrl: {{ routes.cart_url | json }},
+      strings: {
+        empty: {{ 'cart.empty' | t | json }},
+        remove: {{ 'cart.remove' | t | json }},
+        less: {{ 'cart.less' | t | json }},
+        more: {{ 'cart.more' | t | json }},
+        add: {{ 'feisty.add_to_cart' | t | json }},
+        soldOut: {{ 'feisty.sold_out' | t | json }},
+        unavailable: {{ 'feisty.unavailable' | t | json }},
+        error: {{ 'cart.error' | t | json }},
+        ageRequired: {{ 'cart.age_required' | t | json }}
+      }
+    };
+  </script>
+  <title>{{ page_title }}{% if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif %}{% unless page_title contains 'Feisty' %} | Feisty™{% endunless %}</title>
+  {%- assign description = page_description | default: settings.meta_feisty -%}
+  {%- if description != blank -%}<meta name="description" content="{{ description | escape }}">{%- endif -%}
+  {% render 'meta-tags' %}
+  {{ content_for_header }}
+</head>
+<body class="feisty template-{{ template.name | handleize }}">
+  <a class="skip" href="#main">{{ 'general.skip' | t }}</a>
+  {% sections 'feisty-header-group' %}
+  <main id="main" role="main">
+    {{ content_for_layout }}
+  </main>
+  {% sections 'feisty-footer-group' %}
+  {% render 'cart-drawer' %}
+  {%- unless template.name == 'cart' -%}{% render 'action-bar', brand: 'feisty' %}{%- endunless -%}
+</body>
+</html>

@@ -1,0 +1,230 @@
+{
+  "layout": "feisty",
+  "sections": {
+    "fy_page_hero": {
+      "type": "fy-page-hero",
+      "settings": {
+        "eyebrow": "Be aware. Be prepared. Be confident.",
+        "heading": "10 safety tips for <em>everyday</em> confidence.",
+        "lead": "Personal safety is about awareness, preparation and confidence. These ten tips help you stay alert, plan ahead and feel in control, whether you’re walking to your car, travelling for work, studying late or out with friends.",
+        "max_width": 820,
+        "bottom": 56,
+        "clip": true
+      }
+    },
+    "fy_marquee": {
+      "type": "fy-marquee",
+      "settings": {
+        "words": "Be prepared\nBe confident\nBe Feisty\nProtect\nPrepare\nEmpower"
+      }
+    },
+    "fy_tips": {
+      "type": "fy-tips",
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "link_label": "",
+        "link_url": "",
+        "limit": 10
+      },
+      "blocks": {
+        "tip_1": {
+          "type": "tip",
+          "settings": {
+            "title": "Be aware of your surroundings",
+            "text": "Stay alert, especially in unfamiliar places. Keep your phone down and be present.",
+            "feature": true
+          }
+        },
+        "tip_2": {
+          "type": "tip",
+          "settings": {
+            "title": "Trust your instincts",
+            "text": "If something feels wrong, it probably is. Remove yourself from the situation.",
+            "feature": false
+          }
+        },
+        "tip_3": {
+          "type": "tip",
+          "settings": {
+            "title": "Plan your route",
+            "text": "Know where you’re going before you leave, and let someone know which way you’re heading.",
+            "feature": false
+          }
+        },
+        "tip_4": {
+          "type": "tip",
+          "settings": {
+            "title": "Keep your phone ready",
+            "text": "Keep it charged, with important numbers easy to reach. Share your location with someone you trust.",
+            "feature": false
+          }
+        },
+        "tip_5": {
+          "type": "tip",
+          "settings": {
+            "title": "Travel smart",
+            "text": "Use well-lit, busy routes. Avoid isolated areas, especially at night. Use reputable transport services.",
+            "feature": false
+          }
+        },
+        "tip_6": {
+          "type": "tip",
+          "settings": {
+            "title": "Set boundaries",
+            "text": "Be confident saying no. You don’t owe anyone your time, attention or personal space.",
+            "feature": false
+          }
+        },
+        "tip_7": {
+          "type": "tip",
+          "settings": {
+            "title": "Learn basic self-defence",
+            "text": "Simple techniques can give you the confidence and time to get to safety.",
+            "feature": true
+          }
+        },
+        "tip_8": {
+          "type": "tip",
+          "settings": {
+            "title": "Keep essential safety tools",
+            "text": "Carry a personal safety kit with tools like a personal alarm, whistle or other legal self-defence devices.",
+            "feature": false
+          }
+        },
+        "tip_9": {
+          "type": "tip",
+          "settings": {
+            "title": "Stay connected",
+            "text": "Keep in touch with family or friends. Share your location and let someone know when you arrive safely.",
+            "feature": false
+          }
+        },
+        "tip_10": {
+          "type": "tip",
+          "settings": {
+            "title": "Look out for other women",
+            "text": "Support and empower each other. A safer world is built when women look out for women.",
+            "feature": false
+          }
+        }
+      },
+      "block_order": [
+        "tip_1",
+        "tip_2",
+        "tip_3",
+        "tip_4",
+        "tip_5",
+        "tip_6",
+        "tip_7",
+        "tip_8",
+        "tip_9",
+        "tip_10"
+      ]
+    },
+    "fy_steps": {
+      "type": "fy-steps",
+      "settings": {
+        "background": "white",
+        "watermark": false,
+        "eyebrow": "Included in every kit",
+        "heading": "How to use a personal <em>safety alarm</em>",
+        "lead": "One pull of the pin sets off a loud 130dB siren to attract attention and deter an attacker. Keep it on your car keys or handbag strap so it’s ready the moment you need it.",
+        "image_fallback": "alarm-guide.jpg",
+        "image_alt": "How to use the personal safety alarm, in four steps"
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Pull out the pin",
+            "text": "Hold the alarm in one hand and pull out the pin firmly."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "The siren sounds",
+            "text": "A loud 130dB siren draws attention and deters danger, buying you precious seconds."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Switch it off",
+            "text": "Push the pin back in until it clicks."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Use the light",
+            "text": "Press the button for a bright LED light in low light or at night."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ]
+    },
+    "fy_kits": {
+      "type": "fy-kits",
+      "settings": {
+        "background": "blush",
+        "anchor": "",
+        "eyebrow": "Carry the essentials",
+        "heading": "Pick your <em>kit</em>",
+        "lead": "",
+        "link_label": "",
+        "link_url": ""
+      },
+      "blocks": {
+        "kit_1": {
+          "type": "kit",
+          "settings": {
+            "product": "feisty-standard-box",
+            "description": "The everyday essentials. A practical start to the Feisty range.",
+            "note": "",
+            "dark": false,
+            "primary": false
+          }
+        },
+        "kit_2": {
+          "type": "kit",
+          "settings": {
+            "product": "feisty™-cam-box",
+            "description": "More safety essentials, plus fun and practical extras.",
+            "note": "Comes in purple, the GBV awareness colour.",
+            "dark": false,
+            "primary": false
+          }
+        },
+        "kit_3": {
+          "type": "kit",
+          "settings": {
+            "product": "feisty-boojee-box",
+            "description": "For the woman who wants it all: the most safety products, with stylish extras.",
+            "note": "",
+            "dark": true,
+            "primary": true
+          }
+        }
+      },
+      "block_order": [
+        "kit_1",
+        "kit_2",
+        "kit_3"
+      ]
+    }
+  },
+  "order": [
+    "fy_page_hero",
+    "fy_marquee",
+    "fy_tips",
+    "fy_steps",
+    "fy_kits"
+  ]
+}

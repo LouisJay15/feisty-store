@@ -1,0 +1,25 @@
+{%- assign s = section.settings -%}
+<section class="page-hero"><div class="container"><div class="copy">
+  {% render 'crumbs', parent_label: blog.title, parent_url: blog.url, current: article.title %}
+  {%- assign topic = article.tags | first -%}
+  {%- render 'eyebrow', text: topic, d: 1 -%}
+  <h1 class="h1" data-reveal style="--d:2;font-size:clamp(40px,4.6vw,66px)">{{ article.title }}</h1>
+  <div class="article-meta" data-reveal style="--d:3"><span>{{ s.byline }}</span><span>{{ article.published_at | date: '%-d %B %Y' }}</span>{%- assign words = article.content | strip_html | split: ' ' | size -%}{%- assign minutes = words | divided_by: 200 | at_least: 1 -%}<span>{{ 'blog.read_time' | t: minutes: minutes }}</span></div>
+</div><div class="side">{% render 'mark', draw: 2.6 %}</div></div></section>
+<section class="section bg-white"><div class="container railed">{% render 'rail' %}<div class="content"><article class="narrow prose rte">{{ article.content }}</article>
+  {%- if s.note != blank -%}<div class="narrow small rte">{{ s.note }}</div>{%- endif -%}
+</div></div></section>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":{{ article.title | json }},"datePublished":{{ article.published_at | date: '%Y-%m-%d' | json }},"dateModified":{{ article.updated_at | default: article.published_at | date: '%Y-%m-%d' | json }},"author":{"@type":"Person","name":"Winona Thompson","url":{{ request.origin | append: '/pages/about' | json }}},"publisher":{"@type":"Organization","name":{{ shop.name | json }}},"mainEntityOfPage":{{ request.origin | append: article.url | json }}{% if article.image %},"image":{{ article.image | image_url: width: 1200 | prepend: 'https:' | json }}{% endif %}}
+</script>
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": [
+    { "type": "text", "id": "byline", "label": "Byline", "default": "By Winona Thompson" },
+    { "type": "richtext", "id": "note", "label": "Note under every article", "default": "<p>This article is general information, not financial advice. Speak to Winona about your own situation.</p>" }
+  ]
+}
+{% endschema %}

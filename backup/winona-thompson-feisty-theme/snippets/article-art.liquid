@@ -1,0 +1,14 @@
+{%- comment -%}
+  The picture area of an article card: the article's own image if it has one,
+  otherwise a mark on a coloured tile, cycling sand, mist and harbour. Params: article, index, height
+{%- endcomment -%}
+{%- assign m = index | modulo: 3 -%}
+{%- if article.image -%}
+  <div class="media clip" style="height:{{ height }}px;position:relative">{{ article.image | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(min-width: 900px) 33vw, 100vw', loading: 'lazy', alt: article.title, style: 'height:100%;object-fit:cover' }}</div>
+{%- elsif m == 0 -%}
+  <div class="media clip" style="height:{{ height }}px;position:relative;background:var(--sand)"><img class="art" src="{{ 'wt-mark-sand.svg' | asset_url }}" alt="" width="830" height="1974" loading="lazy" style="position:absolute;right:26px;top:-40px;height:{{ height | plus: 100 }}px;width:auto"></div>
+{%- elsif m == 1 -%}
+  <div class="media clip" style="height:{{ height }}px;position:relative;background:var(--mist)"><img class="art" src="{{ 'wt-mark-ink.svg' | asset_url }}" alt="" width="830" height="1974" loading="lazy" style="position:absolute;right:26px;top:-40px;height:{{ height | plus: 100 }}px;width:auto;opacity:.16"></div>
+{%- else -%}
+  <div class="media clip" style="height:{{ height }}px;position:relative;background:var(--harbour)"><img class="art" src="{{ 'wt-mark-white.svg' | asset_url }}" alt="" width="830" height="1974" loading="lazy" style="position:absolute;right:-30px;bottom:-170px;height:{{ height | plus: 210 }}px;width:auto;opacity:.3"></div>
+{%- endif -%}

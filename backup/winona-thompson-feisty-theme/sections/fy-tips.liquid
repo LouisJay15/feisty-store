@@ -1,0 +1,29 @@
+{%- assign s = section.settings -%}
+<section class="section pad"><div class="container stack" style="gap:40px">
+  {%- if s.link_label != blank -%}
+    <div class="head-row">{%- render 'feisty-head', eyebrow: s.eyebrow, heading: s.heading -%}<div data-reveal style="--d:2"><a class="link" href="{{ s.link_url | default: '/pages/feisty-safety-tips' }}">{{ s.link_label }}{% render 'arrow' %}</a></div></div>
+  {%- else -%}
+    {%- render 'feisty-head', eyebrow: s.eyebrow, heading: s.heading -%}
+  {%- endif -%}
+  <div class="grid" style="--min:240px">
+    {%- for block in section.blocks limit: s.limit -%}
+      <div class="tip{% if block.settings.feature %} feature{% endif %}" data-reveal style="--d:{{ forloop.index0 | modulo: 4 }}" {{ block.shopify_attributes }}><div class="num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</div><h3 class="h3" style="font-size:21px">{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div>
+    {%- endfor -%}
+  </div>
+</div></section>
+
+{% schema %}
+{
+  "name": "Tips",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "link_label", "label": "Link beside the heading" },
+    { "type": "url", "id": "link_url", "label": "Link URL" },
+    { "type": "range", "id": "limit", "label": "Tips to show", "min": 1, "max": 12, "step": 1, "default": 10 }
+  ],
+  "blocks": [ { "type": "tip", "name": "Tip", "settings": [ { "type": "text", "id": "title", "label": "Title", "default": "Tip" }, { "type": "textarea", "id": "text", "label": "Text" }, { "type": "checkbox", "id": "feature", "label": "Pink highlight", "default": false } ] } ],
+  "max_blocks": 12,
+  "presets": [ { "name": "Tips" } ]
+}
+{% endschema %}

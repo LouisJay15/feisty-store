@@ -1,0 +1,4 @@
+{%- comment -%} Params: text, d (reveal delay index), n (dots) {%- endcomment -%}
+{%- if text != blank -%}
+<div data-reveal style="--d:{{ d | default: 0 }}"><div class="eyebrow">{% render 'dots', n: n %}{{ text }}</div></div>
+{%- endif -%}

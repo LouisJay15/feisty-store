@@ -1,0 +1,18 @@
+{%- assign s = section.settings -%}
+<section class="hero"><div class="container"><div class="copy stack" style="gap:24px;padding-block:72px 40px;max-width:820px">
+  {%- if s.eyebrow != blank -%}<div data-reveal><div class="eyebrow">{% render 'dots' %}{{ s.eyebrow }}</div></div>{%- endif -%}
+  <h1 class="h1" data-reveal style="--d:1;font-size:clamp(48px,6.4vw,96px)">{{ collection.title }}</h1>
+  {%- if collection.description != blank -%}<div class="lead rte" data-reveal style="--d:2;color:rgba(255,255,255,.86)">{{ collection.description }}</div>{%- endif -%}
+</div></div></section>
+<section class="section pad bg-blush on-light"><div class="container">
+  {%- paginate collection.products by 24 -%}
+    <div class="grid" style="--min:320px">
+      {%- for p in collection.products -%}{% render 'kit-card', product: p, d: forloop.index0, dark: forloop.last, primary: forloop.last %}{%- endfor -%}
+    </div>
+    {%- if paginate.pages > 1 -%}<nav class="btn-row" style="margin-top:32px">{{ paginate | default_pagination }}</nav>{%- endif -%}
+  {%- endpaginate -%}
+</div></section>
+
+{% schema %}
+{ "name": "Collection", "settings": [ { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Personal safety kits for women" } ] }
+{% endschema %}

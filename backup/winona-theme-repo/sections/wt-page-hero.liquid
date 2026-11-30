@@ -1,0 +1,49 @@
+{%- liquid
+  assign current = section.settings.current_label
+  if current == blank
+    assign current = page.title | default: page_title
+  endif
+  assign side = section.settings.side
+-%}
+<section class="page-hero"><div class="container"{% if side == 'none' %} style="grid-template-columns:1fr"{% endif %}>
+  <div class="copy">
+    {%- if section.settings.show_crumbs -%}{% render 'crumbs', parent_label: section.settings.parent_label, parent_url: section.settings.parent_link, current: current %}{%- endif -%}
+    {%- render 'eyebrow', text: section.settings.eyebrow, d: 1 -%}
+    <h1 class="h1" data-reveal style="--d:2;font-size:clamp(44px,5vw,74px)">{{ section.settings.heading | default: current }}</h1>
+    {%- if section.settings.lead != blank -%}<div class="lead rte" data-reveal style="--d:3">{{ section.settings.lead }}</div>{%- endif -%}
+    {%- if section.settings.button_label != blank or section.settings.show_whatsapp -%}
+      <div class="btn-row" data-reveal style="--d:4">
+        {%- if section.settings.button_label != blank -%}<a class="btn btn-primary" href="{{ section.settings.button_link | default: '/pages/contact' }}">{{ section.settings.button_label }}</a>{%- endif -%}
+        {%- if section.settings.show_whatsapp -%}<a class="link" href="{% render 'contact-url', type: 'whatsapp', brand: 'advice' %}">{{ section.settings.whatsapp_label }}{% render 'arrow' %}</a>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+  {%- case side -%}
+    {%- when 'mark' -%}<div class="side">{% render 'mark', draw: 2.6 %}</div>
+    {%- when 'image' -%}<div class="side" style="height:auto;display:block"><div class="arch" style="width:100%">{% render 'image', image: section.settings.image, fallback: section.settings.image_fallback, alt: section.settings.image_alt, priority: true, sizes: '260px' %}</div></div>
+  {%- endcase -%}
+</div></section>
+
+{% schema %}
+{
+  "name": "Page hero",
+  "settings": [
+    { "type": "checkbox", "id": "show_crumbs", "label": "Show breadcrumbs", "default": true },
+    { "type": "text", "id": "parent_label", "label": "Breadcrumb parent label" },
+    { "type": "url", "id": "parent_link", "label": "Breadcrumb parent link" },
+    { "type": "text", "id": "current_label", "label": "Breadcrumb current label", "info": "Defaults to the page title." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Defaults to the page title." },
+    { "type": "richtext", "id": "lead", "label": "Intro" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Book a consultation" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "checkbox", "id": "show_whatsapp", "label": "Show WhatsApp link", "default": true },
+    { "type": "text", "id": "whatsapp_label", "label": "WhatsApp link label", "default": "Talk on WhatsApp" },
+    { "type": "select", "id": "side", "label": "Right-hand side", "default": "mark", "options": [ { "value": "mark", "label": "Drawn mark" }, { "value": "image", "label": "Portrait" }, { "value": "none", "label": "Nothing" } ] },
+    { "type": "image_picker", "id": "image", "label": "Portrait" },
+    { "type": "text", "id": "image_fallback", "label": "Built-in portrait file", "default": "winona-portrait.jpg" },
+    { "type": "text", "id": "image_alt", "label": "Portrait description", "default": "Winona Thompson" }
+  ],
+  "presets": [ { "name": "Page hero" } ]
+}
+{% endschema %}

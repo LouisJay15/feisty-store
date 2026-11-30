@@ -1,0 +1,15 @@
+{%- for block in blocks -%}
+  {%- case block.type -%}
+    {%- when 'paragraph' -%}<div class="body-l rte" data-reveal style="--d:{{ forloop.index | plus: 2 }}" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+    {%- when 'quote' -%}<figure class="quote" data-reveal style="--d:{{ forloop.index | plus: 2 }}" {{ block.shopify_attributes }}><blockquote>“{{ block.settings.quote }}”</blockquote>{%- if block.settings.cite != blank -%}<figcaption>{% render 'dots' %}<span>{{ block.settings.cite }}</span></figcaption>{%- endif -%}</figure>
+    {%- when 'links' -%}
+      <div class="btn-row" data-reveal style="--d:{{ forloop.index | plus: 2 }}" {{ block.shopify_attributes }}>
+        {%- for n in (1..2) -%}
+          {%- assign lk = 'label_' | append: n -%}{%- assign uk = 'url_' | append: n -%}
+          {%- if block.settings[lk] != blank -%}
+            <a class="{% if block.settings.style == 'link' %}link{% else %}btn btn-{{ block.settings.style }}{% endif %}" href="{{ block.settings[uk] | default: '#' }}">{{ block.settings[lk] }}{% render 'arrow' %}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+  {%- endcase -%}
+{%- endfor -%}

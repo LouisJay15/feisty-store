@@ -1,0 +1,54 @@
+{%- assign s = section.settings -%}
+{%- liquid
+  assign tag = 'h2'
+  if s.as_page_title
+    assign tag = 'h1'
+  endif
+  assign side_html = ''
+-%}
+{%- capture side_html -%}
+  {%- case s.side -%}
+    {%- when 'mark' -%}<div style="display:flex;justify-content:center">{%- capture mstyle -%}height:{{ s.mark_height }}px;width:auto;color:#fff{%- endcapture -%}{% render 'mark', draw: 3, style: mstyle %}</div>
+    {%- when 'arch' -%}<div class="arch" style="width:100%;max-width:400px;justify-self:center" data-reveal="scale">{% render 'image', image: s.image, fallback: s.image_fallback, alt: s.image_alt, sizes: '400px' %}</div>
+  {%- endcase -%}
+{%- endcapture -%}
+<section class="{% if s.as_page_title %}hero{% else %}section pad{% endif %} {% render 'feisty-bg', bg: s.background %}{% if s.background == 'purple' %} clip{% endif %}"><div class="container {% if s.side == 'none' %}stack{% else %}split{% endif %}"{% if s.as_page_title %} style="padding-block:56px 72px"{% elsif s.side == 'none' %} style="gap:40px"{% endif %}>
+  {%- if s.side != 'none' and s.side_first -%}{{ side_html }}{%- endif -%}
+  {%- if s.side == 'none' -%}<div class="split top">{%- endif -%}
+  <div class="stack" style="gap:22px;{% if s.side != 'none' %}max-width:620px{% endif %}">
+    {%- render 'feisty-head', eyebrow: s.eyebrow, heading: s.heading, lead: s.lead, tag: tag, heading_style: s.heading_style -%}
+    {%- if s.side != 'none' -%}{%- render 'feisty-blocks', blocks: section.blocks -%}{%- endif -%}
+  </div>
+  {%- if s.side == 'none' -%}<div class="stack" style="gap:18px">{%- render 'feisty-blocks', blocks: section.blocks -%}</div></div>{%- endif -%}
+  {%- if s.side != 'none' and s.side_first == false -%}{{ side_html }}{%- endif -%}
+</div></section>
+
+{% schema %}
+{
+  "name": "Story band",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "default": "purple", "options": [ { "value": "none", "label": "Plum" }, { "value": "purple", "label": "Purple" }, { "value": "blush", "label": "Blush" }, { "value": "deep", "label": "Deep plum" } ] },
+    { "type": "checkbox", "id": "as_page_title", "label": "Use as the page’s main heading", "default": false },
+    { "type": "select", "id": "side", "label": "Beside the text", "default": "mark", "options": [ { "value": "mark", "label": "Drawn mark" }, { "value": "arch", "label": "Arched photo" }, { "value": "none", "label": "Nothing (text in two columns)" } ] },
+    { "type": "checkbox", "id": "side_first", "label": "Mark or photo on the left", "default": true },
+    { "type": "range", "id": "mark_height", "label": "Mark height", "min": 300, "max": 700, "step": 20, "unit": "px", "default": 560 },
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "text", "id": "image_fallback", "label": "Built-in photo file", "default": "winona-portrait.jpg" },
+    { "type": "text", "id": "image_alt", "label": "Photo description", "default": "Winona Thompson" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "heading_style", "label": "Heading style (advanced)", "info": "CSS, for example font-size:clamp(48px,6.4vw,96px)" },
+    { "type": "textarea", "id": "lead", "label": "Intro" }
+  ],
+  "blocks": [
+    { "type": "paragraph", "name": "Paragraph", "settings": [ { "type": "richtext", "id": "text", "label": "Text" } ] },
+    { "type": "quote", "name": "Quote", "settings": [ { "type": "textarea", "id": "quote", "label": "Quote" }, { "type": "text", "id": "cite", "label": "Name" } ] },
+    { "type": "links", "name": "Links", "settings": [
+      { "type": "text", "id": "label_1", "label": "First link label" }, { "type": "url", "id": "url_1", "label": "First link" },
+      { "type": "text", "id": "label_2", "label": "Second link label" }, { "type": "url", "id": "url_2", "label": "Second link" },
+      { "type": "select", "id": "style", "label": "Style", "default": "link", "options": [ { "value": "link", "label": "Text links" }, { "value": "dark", "label": "Dark button" }, { "value": "primary", "label": "Pink button" } ] }
+    ] }
+  ],
+  "presets": [ { "name": "Story band" } ]
+}
+{% endschema %}

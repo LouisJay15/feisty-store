@@ -1,0 +1,339 @@
+{
+  "layout": "feisty",
+  "sections": {
+    "fy_page_hero": {
+      "type": "fy-page-hero",
+      "settings": {
+        "eyebrow": "What’s inside",
+        "heading": "Every item, <em>kit by kit.</em>",
+        "lead": "Compare all three kits side by side. Each one is organised into four groups: for your car keys, for your preparedness, for your back-up, plus freebies. [Grouping below is by type until Winona confirms which items sit in which group.]",
+        "max_width": 760,
+        "bottom": 40,
+        "clip": false
+      }
+    },
+    "fy_compare": {
+      "type": "fy-compare",
+      "settings": {
+        "product_1": "feisty-standard-box",
+        "title_1": "Feisty Edition",
+        "product_2": "feisty™-cam-box",
+        "title_2": "Cam Edition",
+        "product_3": "feisty-boojee-box",
+        "title_3": "Boujee Edition"
+      },
+      "blocks": {
+        "group_1": {
+          "type": "group",
+          "settings": {
+            "label": "Safety tools"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "item": "FEISTY™ keychain",
+            "col_1": "yes",
+            "col_2": "yes",
+            "col_3": "yes"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "item": "Personal alarm",
+            "col_1": "Safety alarm",
+            "col_2": "Safety alarm",
+            "col_3": "Rechargeable alarm"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "item": "Seatbelt cutter",
+            "col_1": "2-in-1 cutter and window breaker",
+            "col_2": "2-in-1 cutter and window breaker",
+            "col_3": "2-in-1 seatbelt cutter"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "item": "Touchless door opener and stylus",
+            "col_1": "yes",
+            "col_2": "yes",
+            "col_3": "yes"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "item": "Whistle",
+            "col_1": "yes",
+            "col_2": "yes",
+            "col_3": "Flat and round whistles"
+          }
+        },
+        "row_7": {
+          "type": "row",
+          "settings": {
+            "item": "Pepper spray (60ml)",
+            "col_1": "no",
+            "col_2": "yes",
+            "col_3": "yes"
+          }
+        },
+        "row_8": {
+          "type": "row",
+          "settings": {
+            "item": "Diamante self-defence taser",
+            "col_1": "no",
+            "col_2": "yes",
+            "col_3": "yes"
+          }
+        },
+        "group_9": {
+          "type": "group",
+          "settings": {
+            "label": "Everyday extras"
+          }
+        },
+        "row_10": {
+          "type": "row",
+          "settings": {
+            "item": "Bag or sleeve",
+            "col_1": "Custom-made bag",
+            "col_2": "Custom sleeve",
+            "col_3": "Custom sleeve"
+          }
+        },
+        "row_11": {
+          "type": "row",
+          "settings": {
+            "item": "Pom-pom",
+            "col_1": "yes",
+            "col_2": "yes",
+            "col_3": "Heart pom-pom"
+          }
+        },
+        "row_12": {
+          "type": "row",
+          "settings": {
+            "item": "Key or bag chain",
+            "col_1": "Extra key chain",
+            "col_2": "Bling key chain",
+            "col_3": "Cherry bag chain"
+          }
+        },
+        "row_13": {
+          "type": "row",
+          "settings": {
+            "item": "Lip balm holder",
+            "col_1": "yes",
+            "col_2": "yes",
+            "col_3": "yes"
+          }
+        },
+        "row_14": {
+          "type": "row",
+          "settings": {
+            "item": "Lip balm",
+            "col_1": "no",
+            "col_2": "yes",
+            "col_3": "yes"
+          }
+        },
+        "row_15": {
+          "type": "row",
+          "settings": {
+            "item": "Can opener",
+            "col_1": "yes",
+            "col_2": "yes",
+            "col_3": "yes"
+          }
+        },
+        "row_16": {
+          "type": "row",
+          "settings": {
+            "item": "Medicine holder",
+            "col_1": "yes",
+            "col_2": "Medicine bottle",
+            "col_3": "Blingy and standard holders"
+          }
+        },
+        "row_17": {
+          "type": "row",
+          "settings": {
+            "item": "Sanitiser bottle",
+            "col_1": "yes",
+            "col_2": "yes",
+            "col_3": "yes"
+          }
+        },
+        "row_18": {
+          "type": "row",
+          "settings": {
+            "item": "Plushie bunny",
+            "col_1": "no",
+            "col_2": "yes",
+            "col_3": "yes"
+          }
+        },
+        "row_19": {
+          "type": "row",
+          "settings": {
+            "item": "Phone strap",
+            "col_1": "no",
+            "col_2": "yes",
+            "col_3": "Bling phone strap"
+          }
+        },
+        "row_20": {
+          "type": "row",
+          "settings": {
+            "item": "Hair accessories",
+            "col_1": "no",
+            "col_2": "yes",
+            "col_3": "yes"
+          }
+        },
+        "row_21": {
+          "type": "row",
+          "settings": {
+            "item": "Macaroon pen",
+            "col_1": "no",
+            "col_2": "yes",
+            "col_3": "yes"
+          }
+        },
+        "row_22": {
+          "type": "row",
+          "settings": {
+            "item": "Fidget",
+            "col_1": "no",
+            "col_2": "no",
+            "col_3": "yes"
+          }
+        },
+        "row_23": {
+          "type": "row",
+          "settings": {
+            "item": "Handbag holder",
+            "col_1": "no",
+            "col_2": "no",
+            "col_3": "yes"
+          }
+        },
+        "row_24": {
+          "type": "row",
+          "settings": {
+            "item": "Glam pen, glam item, mirror and pouch",
+            "col_1": "no",
+            "col_2": "no",
+            "col_3": "yes"
+          }
+        },
+        "row_25": {
+          "type": "row",
+          "settings": {
+            "item": "Freebies",
+            "col_1": "yes",
+            "col_2": "yes",
+            "col_3": "Extra glam items and freebies"
+          }
+        },
+        "row_26": {
+          "type": "row",
+          "settings": {
+            "item": "",
+            "col_1": "yes",
+            "col_2": "yes",
+            "col_3": "yes"
+          }
+        }
+      },
+      "block_order": [
+        "group_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6",
+        "row_7",
+        "row_8",
+        "group_9",
+        "row_10",
+        "row_11",
+        "row_12",
+        "row_13",
+        "row_14",
+        "row_15",
+        "row_16",
+        "row_17",
+        "row_18",
+        "row_19",
+        "row_20",
+        "row_21",
+        "row_22",
+        "row_23",
+        "row_24",
+        "row_25",
+        "row_26"
+      ]
+    },
+    "fy_kits": {
+      "type": "fy-kits",
+      "settings": {
+        "background": "blush",
+        "anchor": "",
+        "eyebrow": "Ready to choose?",
+        "heading": "Pick your <em>kit</em>",
+        "lead": "",
+        "link_label": "",
+        "link_url": ""
+      },
+      "blocks": {
+        "kit_1": {
+          "type": "kit",
+          "settings": {
+            "product": "feisty-standard-box",
+            "description": "The everyday essentials. A practical start to the Feisty range.",
+            "note": "",
+            "dark": false,
+            "primary": false
+          }
+        },
+        "kit_2": {
+          "type": "kit",
+          "settings": {
+            "product": "feisty™-cam-box",
+            "description": "More safety essentials, plus fun and practical extras.",
+            "note": "Comes in purple, the GBV awareness colour.",
+            "dark": false,
+            "primary": false
+          }
+        },
+        "kit_3": {
+          "type": "kit",
+          "settings": {
+            "product": "feisty-boojee-box",
+            "description": "For the woman who wants it all: the most safety products, with stylish extras.",
+            "note": "",
+            "dark": true,
+            "primary": true
+          }
+        }
+      },
+      "block_order": [
+        "kit_1",
+        "kit_2",
+        "kit_3"
+      ]
+    }
+  },
+  "order": [
+    "fy_page_hero",
+    "fy_compare",
+    "fy_kits"
+  ]
+}

@@ -1,0 +1,23 @@
+{%- assign s = section.settings -%}
+<section class="section band-pink bg-pink clip" style="padding:88px 0">
+  {%- if s.watermark -%}<img class="watermark" src="{{ 'wt-mark-purple.svg' | asset_url }}" alt="" width="830" height="1974" style="right:6%;top:-260px;height:900px;width:auto" data-parallax="0.06">{%- endif -%}
+  <div class="container stack" style="gap:20px;position:relative">
+    <h2 class="h2" data-reveal style="max-width:760px;font-size:clamp(40px,5vw,74px)">{{ s.heading }}</h2>
+    {%- if s.lead != blank -%}<p class="lead" data-reveal style="--d:1;color:var(--plum);max-width:520px">{{ s.lead }}</p>{%- endif -%}
+    {%- if s.button_label != blank -%}<div data-reveal style="--d:2"><a class="btn btn-dark" href="{{ s.button_link | default: '#kits' }}">{{ s.button_label }}{% render 'arrow' %}</a></div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Pink band",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "A gift that says <em>“I’ve got you.”</em>" },
+    { "type": "textarea", "id": "lead", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the kits" },
+    { "type": "text", "id": "button_link", "label": "Button link (URL or #section-id)", "default": "#kits" },
+    { "type": "checkbox", "id": "watermark", "label": "Show large mark watermark", "default": true }
+  ],
+  "presets": [ { "name": "Pink band" } ]
+}
+{% endschema %}

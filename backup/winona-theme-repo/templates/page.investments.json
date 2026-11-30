@@ -1,0 +1,335 @@
+{
+  "sections": {
+    "wt_page_hero": {
+      "type": "wt-page-hero",
+      "settings": {
+        "parent_label": "Individuals & families",
+        "parent_link": "/pages/individuals",
+        "current_label": "Wealth & investments",
+        "eyebrow": "Wealth & investment management",
+        "heading": "Grow, preserve and protect your wealth",
+        "lead": "<p>Building wealth is a journey, not a once-off decision. Whether you’re investing for retirement, creating financial freedom or leaving a legacy, a well-planned strategy helps you reach your long-term goals with confidence.</p><p>Winona provides personalised wealth and investment solutions aligned with your objectives, your risk profile and your stage of life.</p>",
+        "button_label": "Book a consultation",
+        "show_whatsapp": true,
+        "whatsapp_label": "Talk on WhatsApp",
+        "side": "mark"
+      }
+    },
+    "wt_split": {
+      "type": "wt-split",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "align_top": true,
+        "watermark": false,
+        "eyebrow": "Disciplined strategy",
+        "heading": "Investing with purpose",
+        "lead": ""
+      },
+      "blocks": {
+        "paragraph_1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Successful investing isn’t about chasing the highest returns or reacting to headlines. It’s about a disciplined strategy that reflects your goals and adapts as your life changes.</p>"
+          }
+        },
+        "paragraph_2": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Whether you’re saving for retirement, building generational wealth or diversifying your portfolio, decisions are based on sound financial principles rather than short-term market moves.</p>"
+          }
+        },
+        "quote_3": {
+          "type": "quote",
+          "settings": {
+            "quote": "My goal is to help you invest with confidence, knowing your money is working towards the future you envision.",
+            "cite": "Winona Thompson"
+          }
+        }
+      },
+      "block_order": [
+        "paragraph_1",
+        "paragraph_2",
+        "quote_3"
+      ]
+    },
+    "wt_cards": {
+      "type": "wt-cards",
+      "settings": {
+        "background": "white",
+        "anchor": "",
+        "eyebrow": "What Winona offers",
+        "heading": "What’s included",
+        "lead": "",
+        "link_label": "",
+        "link_url": "",
+        "min_width": 240,
+        "checks": ""
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Personal investment planning",
+            "text": "Every investor has different goals. Personalised strategies balance growth opportunities with the right level of risk for you.",
+            "dots": 1,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Local and offshore investments",
+            "text": "Diversification matters for long-term wealth. Guidance on both local and offshore opportunities for a well-balanced portfolio.",
+            "dots": 2,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "title": "Wealth preservation",
+            "text": "Building wealth is only half of it. Your investments are structured to protect what you’ve built and support your long-term wellbeing.",
+            "dots": 3,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "title": "Investment reviews",
+            "text": "Goals and markets change. Regular reviews keep your portfolio aligned with your objectives and your overall plan.",
+            "dots": 4,
+            "style": "default",
+            "tall": false
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4"
+      ]
+    },
+    "wt_split_2": {
+      "type": "wt-split",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "align_top": true,
+        "watermark": false,
+        "eyebrow": "Built around you",
+        "heading": "A personalised investment strategy",
+        "lead": ""
+      },
+      "blocks": {
+        "paragraph_1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>No two investors are the same. Before recommending anything, Winona takes the time to understand:</p>"
+          }
+        },
+        "list_2": {
+          "type": "list",
+          "settings": {
+            "items": "Your financial goals\nYour investment timeframe\nYour tolerance for risk\nYour current financial position\nYour future income needs\nYour retirement objectives"
+          }
+        }
+      },
+      "block_order": [
+        "paragraph_1",
+        "list_2"
+      ]
+    },
+    "wt_steps": {
+      "type": "wt-steps",
+      "settings": {
+        "background": "mist",
+        "anchor": "",
+        "eyebrow": "How it works",
+        "heading": "What happens after you book",
+        "lead": ""
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "label": "Step 1",
+            "title": "Intro call",
+            "text": "A short call to understand what you need and whether Winona is the right fit."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "label": "Step 2",
+            "title": "Getting to know you",
+            "text": "Your goals, your family and everything you already have, looked at together."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "label": "Step 3",
+            "title": "Your plan",
+            "text": "A written plan with clear recommendations, explained in plain language."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "label": "Step 4",
+            "title": "Put it in place",
+            "text": "Winona handles the paperwork and sets everything up with you."
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "label": "Step 5",
+            "title": "Yearly review",
+            "text": "A check-in every year, and whenever life changes in a big way."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5"
+      ]
+    },
+    "wt_faq": {
+      "type": "wt-faq",
+      "settings": {
+        "background": "none",
+        "eyebrow": "Questions",
+        "heading": "Frequently asked questions"
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "When should I start investing?",
+            "answer": "<p>As early as possible. Even modest, regular investments can grow significantly over time through compound growth.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Should I invest locally or offshore?",
+            "answer": "<p>It depends on your goals, risk profile and overall plan. A diversified portfolio may include both, to balance opportunity and risk.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "How often should my portfolio be reviewed?",
+            "answer": "<p>At least once a year, or whenever something significant changes in your life, so it stays aligned with your goals.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3"
+      ]
+    },
+    "wt_quote": {
+      "type": "wt-quote",
+      "settings": {
+        "background": "white",
+        "watermark": false,
+        "large": false,
+        "quote": "[A client quote about wealth and investments, approved by compliance.]",
+        "cite": "[First name], [client type]"
+      }
+    },
+    "wt_cards_2": {
+      "type": "wt-cards",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "eyebrow": "Related",
+        "heading": "Other ways Winona can help",
+        "lead": "",
+        "link_label": "",
+        "link_url": "",
+        "min_width": 300,
+        "checks": ""
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Financial planning",
+            "text": "One plan that brings your income, savings, investments, cover and estate together.",
+            "dots": 2,
+            "style": "default",
+            "tall": false,
+            "url": "/pages/financial-planning",
+            "foot": "Learn more"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Protection & risk",
+            "text": "Life, disability, dread disease, income and funeral cover, sized to your real needs.",
+            "dots": 2,
+            "style": "default",
+            "tall": false,
+            "url": "/pages/protection-risk-management",
+            "foot": "Learn more"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "title": "Legacy & estate",
+            "text": "Wills, trusts, beneficiary reviews and estate liquidity, planned with care.",
+            "dots": 2,
+            "style": "default",
+            "tall": false,
+            "url": "/pages/legacy-estate-planning",
+            "foot": "Learn more"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ]
+    },
+    "wt_cta": {
+      "type": "wt-cta",
+      "settings": {
+        "background": "none",
+        "eyebrow": "Ready when you are",
+        "heading": "Build lasting wealth with confidence",
+        "lead": "A good investment strategy is about more than growing your money. It’s about financial freedom and long-term security.",
+        "contact_line": true,
+        "button_label": "Book a consultation",
+        "show_whatsapp": true,
+        "whatsapp_label": "Message on WhatsApp"
+      }
+    }
+  },
+  "order": [
+    "wt_page_hero",
+    "wt_split",
+    "wt_cards",
+    "wt_split_2",
+    "wt_steps",
+    "wt_faq",
+    "wt_quote",
+    "wt_cards_2",
+    "wt_cta"
+  ]
+}

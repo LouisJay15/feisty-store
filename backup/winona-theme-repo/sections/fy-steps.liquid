@@ -1,0 +1,47 @@
+{%- assign s = section.settings -%}
+{%- liquid
+  assign has_image = false
+  if s.image != blank or s.image_fallback != blank
+    assign has_image = true
+  endif
+  assign line_colour = 'var(--plum)'
+  if s.background == 'none'
+    assign line_colour = 'var(--pink)'
+  endif
+-%}
+<section class="section pad {% render 'feisty-bg', bg: s.background %}{% if s.watermark %} clip{% endif %}">
+  {%- if s.watermark -%}<img class="watermark" src="{{ 'wt-mark-purple.svg' | asset_url }}" alt="" width="830" height="1974" style="right:40px;top:-120px;height:920px;width:auto;opacity:.08" data-parallax="-0.05">{%- endif -%}
+  <div class="container {% if has_image %}split{% else %}stack{% endif %}" style="position:relative;{% unless has_image %}gap:40px{% endunless %}">
+    <div class="stack" style="gap:36px">
+      {%- render 'feisty-head', eyebrow: s.eyebrow, heading: s.heading, lead: s.lead -%}
+      <div class="stack" style="gap:24px">
+        {%- render 'reach-line', color: line_colour -%}
+        <div class="steps" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">
+          {%- for block in section.blocks -%}
+            <div class="step" data-reveal style="--d:{{ forloop.index }}" {{ block.shopify_attributes }}><div class="num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</div><h3 class="h3" style="font-size:21px">{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+    {%- if has_image -%}<div class="media" style="aspect-ratio:1/1;border-radius:24px" data-reveal="scale">{% render 'image', image: s.image, fallback: s.image_fallback, alt: s.image_alt, sizes: '(min-width: 860px) 50vw, 100vw' %}</div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Numbered steps",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "default": "white", "options": [ { "value": "none", "label": "Plum" }, { "value": "white", "label": "White" }, { "value": "blush", "label": "Blush" } ] },
+    { "type": "checkbox", "id": "watermark", "label": "Show large mark watermark", "default": false },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Included in every kit" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "lead", "label": "Intro" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Optional." },
+    { "type": "text", "id": "image_fallback", "label": "Built-in image file" },
+    { "type": "text", "id": "image_alt", "label": "Image description" }
+  ],
+  "blocks": [ { "type": "step", "name": "Step", "settings": [ { "type": "text", "id": "title", "label": "Title", "default": "Step" }, { "type": "textarea", "id": "text", "label": "Text" } ] } ],
+  "max_blocks": 6,
+  "presets": [ { "name": "Numbered steps" } ]
+}
+{% endschema %}

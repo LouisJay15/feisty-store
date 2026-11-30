@@ -1,0 +1,32 @@
+{%- assign s = section.settings -%}
+<section class="section {% render 'section-bg', bg: s.background %}"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}>
+  <div class="container railed">{% render 'rail' %}<div class="content">
+    {%- render 'section-head', eyebrow: s.eyebrow, heading: s.heading, lead: s.lead -%}
+    <div class="stack" style="gap:24px">
+      {%- render 'reach-line' -%}
+      <div class="steps">
+        {%- for block in section.blocks -%}
+          <div class="step" data-reveal style="--d:{{ forloop.index }}" {{ block.shopify_attributes }}>{% render 'dots', n: forloop.index %}<div class="label">{% if block.settings.label != blank %}{{ block.settings.label }}{% else %}{{ 'general.step' | t: n: forloop.index }}{% endif %}</div><h3 class="h3" style="font-size:25px">{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div></div>
+</section>
+
+{% schema %}
+{
+  "name": "Steps",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "default": "mist", "options": [ { "value": "none", "label": "Paper" }, { "value": "white", "label": "White" }, { "value": "mist", "label": "Mist" }, { "value": "sand", "label": "Sand" } ] },
+    { "type": "text", "id": "anchor", "label": "Section id (for #links)" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How it works" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "One clear step at a time" },
+    { "type": "textarea", "id": "lead", "label": "Intro" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Step", "settings": [ { "type": "text", "id": "label", "label": "Label", "info": "Defaults to Step 1, Step 2 and so on." }, { "type": "text", "id": "title", "label": "Title", "default": "Step" }, { "type": "textarea", "id": "text", "label": "Text" } ] }
+  ],
+  "max_blocks": 5,
+  "presets": [ { "name": "Steps" } ]
+}
+{% endschema %}

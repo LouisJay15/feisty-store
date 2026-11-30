@@ -1,0 +1,63 @@
+{%- comment -%} Classic customer account pages, kept simple. Most stores now use Shopify's new customer accounts, which do not use these. {%- endcomment -%}
+<section class="section bg-white"><div class="container railed">{% render 'rail' %}<div class="content"><div class="narrow stack" style="gap:20px">
+{%- case template.name -%}
+  {%- when 'login' -%}
+    <h1 class="h2">{{ 'customer.login' | t }}</h1>
+    {%- form 'customer_login', class: 'stack', style: 'gap:14px' -%}
+      {{ form.errors | default_errors }}
+      <div class="field"><label for="l-email">{{ 'contact.email' | t }}</label><input class="input" id="l-email" type="email" name="customer[email]" autocomplete="email" required></div>
+      <div class="field"><label for="l-pass">{{ 'customer.password' | t }}</label><input class="input" id="l-pass" type="password" name="customer[password]" autocomplete="current-password" required></div>
+      <div class="btn-row"><button class="btn btn-primary" type="submit">{{ 'customer.sign_in' | t }}</button><a class="link" href="{{ routes.account_register_url }}">{{ 'customer.register' | t }}</a></div>
+    {%- endform -%}
+    {%- form 'recover_customer_password', class: 'stack', style: 'gap:14px' -%}
+      {{ form.errors | default_errors }}
+      {%- if form.posted_successfully? -%}<p class="form-note ok">{{ 'customer.reset_sent' | t }}</p>{%- endif -%}
+      <div class="field"><label for="r-email">{{ 'customer.forgot' | t }}</label><input class="input" id="r-email" type="email" name="email" autocomplete="email"></div>
+      <div><button class="btn btn-ghost" type="submit">{{ 'customer.reset' | t }}</button></div>
+    {%- endform -%}
+  {%- when 'register' -%}
+    <h1 class="h2">{{ 'customer.register' | t }}</h1>
+    {%- form 'create_customer', class: 'stack', style: 'gap:14px' -%}
+      {{ form.errors | default_errors }}
+      <div class="field"><label for="c-first">{{ 'customer.first_name' | t }}</label><input class="input" id="c-first" name="customer[first_name]" autocomplete="given-name"></div>
+      <div class="field"><label for="c-last">{{ 'customer.last_name' | t }}</label><input class="input" id="c-last" name="customer[last_name]" autocomplete="family-name"></div>
+      <div class="field"><label for="c-email">{{ 'contact.email' | t }}</label><input class="input" id="c-email" type="email" name="customer[email]" autocomplete="email" required></div>
+      <div class="field"><label for="c-pass">{{ 'customer.password' | t }}</label><input class="input" id="c-pass" type="password" name="customer[password]" autocomplete="new-password" required></div>
+      <div><button class="btn btn-primary" type="submit">{{ 'customer.create' | t }}</button></div>
+    {%- endform -%}
+  {%- when 'account' -%}
+    <h1 class="h2">{{ 'customer.account' | t }}</h1>
+    <p>{{ customer.name }} · {{ customer.email }}</p>
+    {%- for order in customer.orders -%}<a class="card" href="{{ order.customer_url }}"><strong>{{ order.name }}</strong><span class="small">{{ order.created_at | date: '%-d %B %Y' }} · {{ order.total_price | money }}</span></a>{%- else -%}<p class="small">{{ 'customer.no_orders' | t }}</p>{%- endfor -%}
+    <div class="btn-row"><a class="link" href="{{ routes.account_addresses_url }}">{{ 'customer.addresses' | t }}</a><a class="link" href="{{ routes.account_logout_url }}">{{ 'customer.log_out' | t }}</a></div>
+  {%- when 'order' -%}
+    <h1 class="h2">{{ order.name }}</h1>
+    {%- for line in order.line_items -%}<p>{{ line.title }} × {{ line.quantity }} · {{ line.final_line_price | money }}</p>{%- endfor -%}
+    <p><strong>{{ 'cart.subtotal' | t }}: {{ order.total_price | money }}</strong></p>
+    <a class="link" href="{{ routes.account_url }}">{{ 'customer.account' | t }}</a>
+  {%- when 'addresses' -%}
+    <h1 class="h2">{{ 'customer.addresses' | t }}</h1>
+    {%- for address in customer.addresses -%}<div class="card">{{ address | format_address }}</div>{%- endfor -%}
+    <a class="link" href="{{ routes.account_url }}">{{ 'customer.account' | t }}</a>
+  {%- when 'activate_account' -%}
+    <h1 class="h2">{{ 'customer.activate' | t }}</h1>
+    {%- form 'activate_customer_password', class: 'stack', style: 'gap:14px' -%}
+      {{ form.errors | default_errors }}
+      <div class="field"><label for="a-pass">{{ 'customer.password' | t }}</label><input class="input" id="a-pass" type="password" name="customer[password]" autocomplete="new-password"></div>
+      <div class="field"><label for="a-conf">{{ 'customer.password_confirm' | t }}</label><input class="input" id="a-conf" type="password" name="customer[password_confirmation]" autocomplete="new-password"></div>
+      <div><button class="btn btn-primary" type="submit">{{ 'customer.activate' | t }}</button></div>
+    {%- endform -%}
+  {%- when 'reset_password' -%}
+    <h1 class="h2">{{ 'customer.reset' | t }}</h1>
+    {%- form 'reset_customer_password', class: 'stack', style: 'gap:14px' -%}
+      {{ form.errors | default_errors }}
+      <div class="field"><label for="p-pass">{{ 'customer.password' | t }}</label><input class="input" id="p-pass" type="password" name="customer[password]" autocomplete="new-password"></div>
+      <div class="field"><label for="p-conf">{{ 'customer.password_confirm' | t }}</label><input class="input" id="p-conf" type="password" name="customer[password_confirmation]" autocomplete="new-password"></div>
+      <div><button class="btn btn-primary" type="submit">{{ 'customer.reset' | t }}</button></div>
+    {%- endform -%}
+{%- endcase -%}
+</div></div></div></section>
+
+{% schema %}
+{ "name": "Customer account", "settings": [] }
+{% endschema %}

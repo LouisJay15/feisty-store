@@ -1,0 +1,344 @@
+{
+  "sections": {
+    "wt_hero": {
+      "type": "wt-hero",
+      "settings": {
+        "eyebrow": "Financial planning · Individuals, families and business owners",
+        "heading": "Clear advice for every stage of your financial life.",
+        "lead": "Retirement, family protection, investments and estate planning, brought together in one plan you understand and can act on.",
+        "button_label": "Book a consultation",
+        "button_link": "/pages/contact",
+        "link_label": "See how it works",
+        "link_url": "#how",
+        "image_fallback": "winona-portrait.jpg",
+        "image_alt": "Winona Thompson"
+      },
+      "blocks": {
+        "trust_1": {
+          "type": "trust",
+          "settings": {
+            "text": "20+ years in financial services"
+          }
+        },
+        "trust_2": {
+          "type": "trust",
+          "settings": {
+            "text": "Postgraduate Diploma in Financial Planning Law"
+          }
+        },
+        "trust_3": {
+          "type": "trust",
+          "settings": {
+            "text": "Authorised representative, FSP [number]"
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3"
+      ]
+    },
+    "wt_cards": {
+      "type": "wt-cards",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "eyebrow": "Where to start",
+        "heading": "What’s on your mind?",
+        "lead": "Pick what sounds most like you. Each route shows how Winona helps and what happens next.",
+        "link_label": "",
+        "link_url": "",
+        "min_width": 300,
+        "checks": ""
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "I want to retire comfortably",
+            "text": "How much you’ll need, where the gaps are and a plan to close them.",
+            "dots": 2,
+            "style": "default",
+            "tall": true,
+            "url": "/pages/financial-planning",
+            "foot": "See how Winona helps"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "I need to protect my family",
+            "text": "Life, disability and income cover, so the people you love are looked after.",
+            "dots": 2,
+            "style": "default",
+            "tall": true,
+            "url": "/pages/protection-risk-management",
+            "foot": "See how Winona helps"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "title": "I want my money to grow",
+            "text": "Local and offshore investing with a disciplined, long-term strategy.",
+            "dots": 2,
+            "style": "default",
+            "tall": true,
+            "url": "/pages/wealth-investment-management",
+            "foot": "See how Winona helps"
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "title": "I want my estate in order",
+            "text": "Your Will, beneficiaries and estate liquidity, so your wishes are carried out.",
+            "dots": 2,
+            "style": "default",
+            "tall": true,
+            "url": "/pages/legacy-estate-planning",
+            "foot": "See how Winona helps"
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "title": "I run a business",
+            "text": "Protect the business you’ve built and look after the people who make it work.",
+            "dots": 2,
+            "style": "default",
+            "tall": true,
+            "url": "/pages/business",
+            "foot": "See how Winona helps"
+          }
+        },
+        "card_6": {
+          "type": "card",
+          "settings": {
+            "title": "I’m not sure where to start",
+            "text": "A full financial plan that brings everything together, starting with one conversation.",
+            "dots": 2,
+            "style": "solid",
+            "tall": true,
+            "url": "/pages/contact",
+            "foot": "Book a consultation"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5",
+        "card_6"
+      ]
+    },
+    "wt_steps": {
+      "type": "wt-steps",
+      "settings": {
+        "background": "white",
+        "anchor": "how",
+        "eyebrow": "How it works",
+        "heading": "One clear step at a time",
+        "lead": "No jargon and no pressure. You always know what happens next. [Winona to confirm her steps]"
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "label": "Step 1",
+            "title": "Intro call",
+            "text": "A short call to understand what you need and whether Winona is the right fit."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "label": "Step 2",
+            "title": "Getting to know you",
+            "text": "Your goals, your family and everything you already have, looked at together."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "label": "Step 3",
+            "title": "Your plan",
+            "text": "A written plan with clear recommendations, explained in plain language."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "label": "Step 4",
+            "title": "Put it in place",
+            "text": "Winona handles the paperwork and sets everything up with you."
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "label": "Step 5",
+            "title": "Yearly review",
+            "text": "A check-in every year, and whenever life changes in a big way."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5"
+      ]
+    },
+    "wt_split": {
+      "type": "wt-split",
+      "settings": {
+        "background": "accent",
+        "anchor": "",
+        "align_top": false,
+        "watermark": true,
+        "image_fallback": "winona-portrait.jpg",
+        "image_alt": "Winona Thompson",
+        "eyebrow": "About Winona",
+        "heading": "Hi, I’m Winona."
+      },
+      "blocks": {
+        "paragraph_1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>For more than 20 years I’ve helped individuals, families and business owners make confident decisions about their money, and stayed with them as their lives changed.</p>"
+          }
+        },
+        "paragraph_2": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>I believe every woman deserves the knowledge and confidence to stand on her own feet. That belief is also why I started Feisty™, my personal safety range for women.</p>"
+          }
+        },
+        "list_3": {
+          "type": "list",
+          "settings": {
+            "items": "Postgraduate Diploma in Financial Planning Law (NQF8)\n[Professional body membership]\nAuthorised representative, FSP [number]"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Read Winona’s story",
+            "url": "/pages/about"
+          }
+        }
+      },
+      "block_order": [
+        "paragraph_1",
+        "paragraph_2",
+        "list_3",
+        "link_4"
+      ]
+    },
+    "wt_cards_2": {
+      "type": "wt-cards",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "eyebrow": "Client stories",
+        "heading": "In their words",
+        "lead": "",
+        "link_label": "",
+        "link_url": "",
+        "min_width": 300,
+        "checks": ""
+      },
+      "blocks": {
+        "quote_1": {
+          "type": "quote",
+          "settings": {
+            "quote": "[Short quote from a client about what changed for them. Approved by compliance.]",
+            "cite": "[First name], [retirement planning client]"
+          }
+        },
+        "quote_2": {
+          "type": "quote",
+          "settings": {
+            "quote": "[Short quote from a client about what changed for them. Approved by compliance.]",
+            "cite": "[First name], [family protection client]"
+          }
+        },
+        "quote_3": {
+          "type": "quote",
+          "settings": {
+            "quote": "[Short quote from a client about what changed for them. Approved by compliance.]",
+            "cite": "[First name], [business owner]"
+          }
+        }
+      },
+      "block_order": [
+        "quote_1",
+        "quote_2",
+        "quote_3"
+      ]
+    },
+    "wt_insights": {
+      "type": "wt-insights",
+      "settings": {
+        "background": "none",
+        "eyebrow": "Insights",
+        "heading": "Straight answers about money",
+        "link_label": "All articles",
+        "count": 2
+      },
+      "blocks": {
+        "soon_1": {
+          "type": "soon",
+          "settings": {
+            "label": "Women & money · Coming soon",
+            "title": "[Next article: why women need a plan of their own]"
+          }
+        }
+      },
+      "block_order": [
+        "soon_1"
+      ]
+    },
+    "wt_newsletter": {
+      "type": "wt-newsletter",
+      "settings": {
+        "background": "mist",
+        "eyebrow": "Free guide",
+        "heading": "Are you on track to retire?",
+        "lead": "Get the retirement readiness checklist: a short list of questions to see where you stand and what to ask next. [Checklist to write]",
+        "button": "Send me the checklist",
+        "small": "<p>We’ll email the checklist and an occasional update. Unsubscribe any time. <a href=\"/pages/disclosures#privacy\">Privacy policy</a></p>",
+        "done": "Thanks. The checklist is on its way.",
+        "tags": "newsletter, retirement-checklist"
+      }
+    },
+    "wt_cta": {
+      "type": "wt-cta",
+      "settings": {
+        "background": "none",
+        "eyebrow": "Ready when you are",
+        "heading": "Let’s talk about your plan.",
+        "lead": "Your first step is one conversation.",
+        "contact_line": true,
+        "button_label": "Book a consultation",
+        "show_whatsapp": true,
+        "whatsapp_label": "Message on WhatsApp"
+      }
+    }
+  },
+  "order": [
+    "wt_hero",
+    "wt_cards",
+    "wt_steps",
+    "wt_split",
+    "wt_cards_2",
+    "wt_insights",
+    "wt_newsletter",
+    "wt_cta"
+  ]
+}

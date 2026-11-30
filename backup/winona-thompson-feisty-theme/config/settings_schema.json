@@ -1,0 +1,243 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Winona Thompson + Feisty",
+    "theme_version": "1.0.0",
+    "theme_author": "NovelTech",
+    "theme_documentation_url": "https://github.com/",
+    "theme_support_url": "https://noveltech.co.za"
+  },
+  {
+    "name": "Contact details",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Winona Thompson (advice)"
+      },
+      {
+        "type": "text",
+        "id": "advice_phone",
+        "label": "Phone",
+        "default": "083 200 2648",
+        "info": "Shown on the site and used for call links."
+      },
+      {
+        "type": "text",
+        "id": "advice_whatsapp",
+        "label": "WhatsApp number (international, digits only)",
+        "default": "27832002648"
+      },
+      {
+        "type": "text",
+        "id": "advice_email",
+        "label": "Email",
+        "default": "winona@winonathompson.com"
+      },
+      {
+        "type": "text",
+        "id": "area_served",
+        "label": "Area served",
+        "info": "For example: Johannesburg, in person or online. Leave empty to hide."
+      },
+      {
+        "type": "header",
+        "content": "Feisty"
+      },
+      {
+        "type": "text",
+        "id": "feisty_phone",
+        "label": "Phone",
+        "default": "083 740 6232"
+      },
+      {
+        "type": "text",
+        "id": "feisty_whatsapp",
+        "label": "WhatsApp number (international, digits only)",
+        "default": "27837406232"
+      },
+      {
+        "type": "text",
+        "id": "feisty_email",
+        "label": "Email",
+        "default": "info@winonathompson.com"
+      }
+    ]
+  },
+  {
+    "name": "Compliance",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Wording here must come from Winona’s FSP compliance team before the site goes live."
+      },
+      {
+        "type": "richtext",
+        "id": "fsp_line",
+        "label": "Footer disclosure line",
+        "default": "<p>Winona Thompson is an authorised representative of [FSP name], an authorised financial services provider (FSP [number]). [Exact wording to be supplied by compliance.]</p>"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "consent_text",
+        "label": "Consent line on contact forms",
+        "default": "I agree that Winona may use these details to contact me about my enquiry. <a href=\"/pages/disclosures#privacy\">Privacy policy</a>"
+      }
+    ]
+  },
+  {
+    "name": "Feisty shop",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "swatch_map",
+        "label": "Colour swatches (Name: #hex, one per line)",
+        "default": "Teal: #1E9A9A\nBlue: #2F6FDB\nPink: #F06BAA\nBlack: #17191A\nRed: #D7263D\nShocking Green: #39D353\nPurple: #7B1E8F\nWhite: #FFFFFF"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "age_text",
+        "label": "18+ declaration at checkout",
+        "info": "Required, unticked box before checkout. Wording from the Waldeck terms; Waldeck should confirm it.",
+        "default": "I confirm that I am 18 (eighteen) years or older and lawfully entitled to possess these Products. I have read and accept the <a href=\"/policies/terms-of-service\">General Terms and Conditions</a> (including the Returns Policy and the Privacy Policy) and the Warning, Disclaimer, Limitation of Liability and Indemnity, including the provisions in bold that limit Winona Thompson Dot Com (Pty) Limited’s liability, place risk and responsibility on me and require me to indemnify Winona Thompson Dot Com (Pty) Limited."
+      },
+      {
+        "type": "text",
+        "id": "delivery_note",
+        "label": "Delivery note in the cart",
+        "default": "Delivery is worked out at checkout. We deliver to physical addresses in South Africa only."
+      },
+      {
+        "type": "image_picker",
+        "id": "feisty_favicon",
+        "label": "Feisty favicon"
+      }
+    ]
+  },
+  {
+    "name": "Mobile action bar",
+    "settings": [
+      {
+        "type": "text",
+        "id": "advice_bar_label",
+        "label": "Advice button",
+        "default": "Book a consultation"
+      },
+      {
+        "type": "url",
+        "id": "advice_bar_link",
+        "label": "Advice button link"
+      },
+      {
+        "type": "text",
+        "id": "feisty_bar_label",
+        "label": "Feisty button",
+        "default": "Choose your kit"
+      },
+      {
+        "type": "text",
+        "id": "feisty_bar_link",
+        "label": "Feisty button link",
+        "default": "/pages/feisty#kits"
+      }
+    ]
+  },
+  {
+    "name": "Effects",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Effects inspired by React Bits, rebuilt without React. They switch off for visitors who prefer reduced motion."
+      },
+      {
+        "type": "header",
+        "content": "Winona Thompson (advice)"
+      },
+      {
+        "type": "checkbox",
+        "id": "fx_blur",
+        "label": "Blur Text: page headings sharpen word by word",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "fx_count",
+        "label": "Count Up: “20+ years” counts up",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "fx_spot",
+        "label": "Spotlight Card: soft light follows the cursor on cards",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "fx_words",
+        "label": "Scroll Reveal: big quotes light up as you scroll",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Feisty"
+      },
+      {
+        "type": "checkbox",
+        "id": "fx_velocity",
+        "label": "Scroll Velocity: moving words react to scrolling",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "fx_spark",
+        "label": "Click Spark: pink sparks on buttons and swatches",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "fx_magnet",
+        "label": "Magnet: pink buttons lean towards the cursor",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "fx_tilt",
+        "label": "Tilted Card: kit cards tilt under the cursor",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "fx_shine",
+        "label": "Shine on “On sale” badges",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Brand and sharing",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon (advice)"
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Default social sharing image"
+      },
+      {
+        "type": "textarea",
+        "id": "meta_advice",
+        "label": "Fallback page description (advice)",
+        "info": "Used when a page has no SEO description in Shopify. Aim for 120 to 155 characters.",
+        "default": "Financial planning for individuals, families and business owners: retirement, protection, investments and estate planning with Winona Thompson."
+      },
+      {
+        "type": "textarea",
+        "id": "meta_feisty",
+        "label": "Fallback page description (Feisty)",
+        "default": "Feisty™ personal safety kits for women: three ready-to-go kits with practical safety essentials for your keys, your bag and your car."
+      }
+    ]
+  }
+]

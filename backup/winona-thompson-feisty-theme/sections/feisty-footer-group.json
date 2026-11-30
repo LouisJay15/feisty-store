@@ -1,0 +1,34 @@
+{
+  "type": "custom.feisty_footer",
+  "name": "Footer (Feisty)",
+  "sections": {
+    "footer": {
+      "type": "fy-footer",
+      "blocks": {
+        "shop": {
+          "type": "column",
+          "settings": {
+            "heading": "Shop",
+            "links": "Feisty Edition | /products/feisty-standard-box\nCam Edition | /products/feisty™-cam-box\nBoujee Edition | /products/feisty-boojee-box\nCompare kits | /pages/feisty-whats-inside"
+          }
+        },
+        "help": {
+          "type": "column",
+          "settings": {
+            "heading": "Help",
+            "links": "Delivery and returns | /policies/refund-policy\nSafety tips | /pages/feisty-safety-tips",
+            "show_contact": true
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "help"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

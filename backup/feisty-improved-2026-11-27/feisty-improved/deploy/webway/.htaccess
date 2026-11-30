@@ -1,0 +1,62 @@
+# winonathompson.com (advice site) on Webway. Prepared 28 Nov 2026 (SAST).
+# Webway's help centre: cPanel (Apache) and DirectAdmin (OpenLiteSpeed) both read the
+# RewriteRule lines below. The Header/Expires blocks work on Apache (cPanel) only.
+# OpenLiteSpeed ignores them in .htaccess; see the brief, section 5, for the fallback.
+# Test on the temporary URL before DNS moves. A typo here gives a 500 error: rename the file to .htaccess.old to undo.
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /index.html
+
+RewriteEngine On
+
+# 1. HTTPS + bare domain (only switch on once the free SSL certificate is live)
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://winonathompson.com%{REQUEST_URI} [L,R=301]
+
+# 2. Old Shopify advice pages -> new pages (1:1, every URL in the live sitemaps on 27 Nov 2026)
+RewriteRule ^pages/about/?$                          /about.html [L,R=301,NC]
+RewriteRule ^pages/contact/?$                        /contact.html [L,R=301,NC]
+RewriteRule ^pages/services/?$                       /services.html [L,R=301,NC]
+RewriteRule ^pages/financial-planning/?$             /financial-planning.html [L,R=301,NC]
+RewriteRule ^pages/wealth-investment-management/?$   /investments.html [L,R=301,NC]
+RewriteRule ^pages/protection-risk-management/?$     /protection.html [L,R=301,NC]
+RewriteRule ^pages/legacy-estate-planning/?$         /estate-planning.html [L,R=301,NC]
+RewriteRule ^pages/business-assurance-solutions/?$   /business-assurance.html [L,R=301,NC]
+RewriteRule ^pages/employee-benefit-solutions/?$     /employee-benefits.html [L,R=301,NC]
+RewriteRule ^pages/thank-you/?$                      /thank-you.html [L,R=301,NC]
+RewriteRule ^blogs/news/five-financial-planning-mistakes-to-avoid/?$      /article-planning-mistakes.html [L,R=301,NC]
+RewriteRule ^blogs/news/six-financial-mistakes-to-avoid-in-retirement/?$  /article-retirement-mistakes.html [L,R=301,NC]
+RewriteRule ^blogs/news(-1)?(/.*)?$                  /insights.html [L,R=301,NC]
+
+# 3. Old Shopify shop URLs -> the shop on shop.winonathompson.com
+RewriteRule ^pages/feisty/?$                         https://shop.winonathompson.com/ [L,R=301,NC]
+RewriteRule ^products/feisty-standard-box/?$         https://shop.winonathompson.com/products/feisty-edition [L,R=301,NC]
+RewriteRule ^products/feisty-boojee-box/?$           https://shop.winonathompson.com/products/feisty-boojee-edition [L,R=301,NC]
+# the old Cam handle contains the trademark sign (UTF-8 E2 84 A2); match it loosely
+RewriteRule ^products/feisty.{1,12}cam-box/?$        https://shop.winonathompson.com/products/feisty-cam-edition [L,R=301,NC]
+RewriteRule ^products/(.*)$                          https://shop.winonathompson.com/products/$1 [L,R=301,NE]
+RewriteRule ^collections/(.*)$                       https://shop.winonathompson.com/collections/$1 [L,R=301,NE]
+RewriteRule ^policies/(.*)$                          https://shop.winonathompson.com/policies/$1 [L,R=301,NE]
+RewriteRule ^(cart|checkout|checkouts|account|orders|search)(/.*)?$  https://shop.winonathompson.com/$1$2 [L,R=301,NE]
+# NOTE: the Boojee/Boujee handle waits on Winona (conflict C6). Change "feisty-boojee-edition" above if she picks Boujee.
+
+# 4. Security headers and caching (Apache/cPanel only)
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://script.google.com"
+  <FilesMatch "\.(css|js|jpg|jpeg|png|webp|avif|svg|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json
+</IfModule>

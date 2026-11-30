@@ -1,0 +1,33 @@
+{%- assign s = section.settings -%}
+<section class="section pad {% render 'feisty-bg', bg: s.background %}"{% if s.border %} style="border-top:1px solid rgba(255,255,255,.12)"{% endif %}><div class="container stack" style="gap:40px">
+  {%- if s.link_label != blank -%}
+    <div class="head-row">{%- render 'feisty-head', eyebrow: s.eyebrow, heading: s.heading, lead: s.lead -%}<div data-reveal style="--d:2"><a class="link" href="{{ s.link_url | default: '/pages/feisty-whats-inside' }}">{{ s.link_label }}{% render 'arrow' %}</a></div></div>
+  {%- else -%}
+    {%- render 'feisty-head', eyebrow: s.eyebrow, heading: s.heading, lead: s.lead -%}
+  {%- endif -%}
+  <div class="grid" style="--min:{{ s.min_width }}px">
+    {%- for block in section.blocks -%}
+      <div class="group-card{% if block.settings.hot %} hot{% endif %}" data-reveal style="--d:{{ forloop.index0 }}" {{ block.shopify_attributes }}>{% render 'dots', n: forloop.index %}<h3 class="h3"{% if s.big_titles %} style="font-size:30px"{% endif %}>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div>
+    {%- endfor -%}
+  </div>
+</div></section>
+
+{% schema %}
+{
+  "name": "Groups",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "default": "none", "options": [ { "value": "none", "label": "Plum" }, { "value": "deep", "label": "Deep plum" } ] },
+    { "type": "checkbox", "id": "border", "label": "Line above", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "lead", "label": "Intro" },
+    { "type": "text", "id": "link_label", "label": "Link beside the heading" },
+    { "type": "url", "id": "link_url", "label": "Link URL" },
+    { "type": "range", "id": "min_width", "label": "Smallest card width", "min": 200, "max": 320, "step": 20, "unit": "px", "default": 240 },
+    { "type": "checkbox", "id": "big_titles", "label": "Large card titles", "default": false }
+  ],
+  "blocks": [ { "type": "group", "name": "Group", "settings": [ { "type": "text", "id": "title", "label": "Title", "default": "Group" }, { "type": "textarea", "id": "text", "label": "Text" }, { "type": "checkbox", "id": "hot", "label": "Pink highlight", "default": false } ] } ],
+  "max_blocks": 6,
+  "presets": [ { "name": "Groups" } ]
+}
+{% endschema %}

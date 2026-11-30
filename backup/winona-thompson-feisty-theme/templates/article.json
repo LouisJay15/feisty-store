@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main_article": {
+      "type": "main-article",
+      "settings": {}
+    },
+    "wt_related": {
+      "type": "wt-related",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main_article",
+    "wt_related"
+  ]
+}

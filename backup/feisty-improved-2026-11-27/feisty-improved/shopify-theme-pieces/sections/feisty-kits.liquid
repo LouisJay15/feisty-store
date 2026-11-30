@@ -1,0 +1,63 @@
+{%- comment -%}
+  Feisty kit grid. Same markup and classes as the prototype's kit cards, but driven by real
+  Shopify products so prices, sale prices, stock and images come from the admin.
+  Editable in the theme editor: eyebrow, heading, intro, collection, number of kits.
+{%- endcomment -%}
+<section class="section pad bg-blush on-light" id="kits">
+  <div class="container stack" style="gap:40px">
+    <div class="head">
+      {%- if section.settings.eyebrow != blank -%}
+        <div class="eyebrow"><span class="dots" aria-hidden="true"><i></i><i></i></span>{{ section.settings.eyebrow | escape }}</div>
+      {%- endif -%}
+      <h2 class="h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.intro != blank -%}<div class="lead">{{ section.settings.intro }}</div>{%- endif -%}
+    </div>
+    <div class="grid" style="--min:320px">
+      {%- for product in section.settings.collection.products limit: section.settings.limit -%}
+        {%- assign variant = product.selected_or_first_available_variant -%}
+        <article class="kit-card">
+          <a class="media" href="{{ product.url }}">
+            {%- if product.compare_at_price > product.price -%}<span class="badge r">{{ 'products.product.on_sale' | t }}</span>{%- endif -%}
+            {%- if product.featured_image -%}
+              {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 100vw', widths: '360, 540, 720, 900', alt: product.featured_image.alt | default: product.title }}
+            {%- endif -%}
+          </a>
+          <div class="body">
+            <h3 class="h3" style="font-size:26px">{{ product.title | escape }}</h3>
+            {%- if product.description != blank -%}<p>{{ product.description | strip_html | truncatewords: 22 }}</p>{%- endif -%}
+            <div class="price">
+              <b>{{ product.price | money }}</b>
+              {%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money }}</s>{%- endif -%}
+            </div>
+            <div class="buy-row" style="gap:10px">
+              {%- form 'product', product -%}
+                <input type="hidden" name="id" value="{{ variant.id }}">
+                <button class="btn btn-dark js-add-to-cart" type="submit" name="add" {% unless variant.available %}disabled{% endunless %}>
+                  {%- if variant.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+                </button>
+              {%- endform -%}
+              <a class="btn btn-ghost" href="{{ product.url }}">{{ 'products.product.details' | t }}</a>
+            </div>
+          </div>
+        </article>
+      {%- else -%}
+        <p>{{ 'products.product.no_kits' | t }}</p>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Feisty kits",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Choose your kit" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Three kits. Pick how <em>prepared</em> you want to be." },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "collection", "id": "collection", "label": "Kits collection" },
+    { "type": "range", "id": "limit", "label": "Kits to show", "min": 1, "max": 6, "step": 1, "default": 3 }
+  ],
+  "presets": [{ "name": "Feisty kits" }]
+}
+{% endschema %}

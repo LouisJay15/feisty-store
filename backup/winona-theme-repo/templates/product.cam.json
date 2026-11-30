@@ -1,0 +1,114 @@
+{
+  "layout": "feisty",
+  "sections": {
+    "fy_product": {
+      "type": "fy-product",
+      "settings": {
+        "eyebrow": "Personal safety with a little Feisty flair",
+        "lead": "More safety essentials, plus fun and practical extras."
+      }
+    },
+    "fy_kit_items": {
+      "type": "fy-kit-items",
+      "settings": {
+        "background": "blush",
+        "purple_dots": true,
+        "eyebrow": "Everything in the box",
+        "heading": "20 things, <em>one</em> kit.",
+        "items": "Custom sleeve\nFEISTY™ keychain\nPlushie bunny\nSafety alarm\nPom-pom\nPhone strap\nLip balm holder\nLip balm\nBling key chain\n2-in-1 seatbelt cutter and window breaker\nTouchless door opener and stylus\nCan opener\nMedicine bottle\nWhistle\nSanitiser bottle\nHair accessory\nMacaroon pen\nDiamante self-defence taser\nPepper spray (60ml)\nPlus freebies"
+      }
+    },
+    "fy_steps": {
+      "type": "fy-steps",
+      "settings": {
+        "background": "none",
+        "watermark": false,
+        "eyebrow": "Included in every kit",
+        "heading": "How to use your <em>alarm</em>",
+        "lead": "",
+        "image_fallback": "",
+        "image_alt": ""
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Pull out the pin",
+            "text": "Hold the alarm in one hand and pull out the pin firmly."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "The siren sounds",
+            "text": "A loud 130dB siren draws attention and deters danger, buying you precious seconds."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Switch it off",
+            "text": "Push the pin back in until it clicks."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Use the light",
+            "text": "Press the button for a bright LED light in low light or at night."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ]
+    },
+    "fy_kits": {
+      "type": "fy-kits",
+      "settings": {
+        "background": "blush",
+        "anchor": "",
+        "eyebrow": "Not quite right?",
+        "heading": "The other <em>kits</em>",
+        "lead": "",
+        "link_label": "Compare all three kits, item by item",
+        "link_url": "/pages/feisty-whats-inside"
+      },
+      "blocks": {
+        "kit_1": {
+          "type": "kit",
+          "settings": {
+            "product": "feisty-standard-box",
+            "description": "The everyday essentials. A practical start to the Feisty range.",
+            "note": "",
+            "dark": false,
+            "primary": false
+          }
+        },
+        "kit_2": {
+          "type": "kit",
+          "settings": {
+            "product": "feisty-boojee-box",
+            "description": "For the woman who wants it all: the most safety products, with stylish extras.",
+            "note": "",
+            "dark": true,
+            "primary": true
+          }
+        }
+      },
+      "block_order": [
+        "kit_1",
+        "kit_2"
+      ]
+    }
+  },
+  "order": [
+    "fy_product",
+    "fy_kit_items",
+    "fy_steps",
+    "fy_kits"
+  ]
+}

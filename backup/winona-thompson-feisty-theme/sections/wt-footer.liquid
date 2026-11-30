@@ -1,0 +1,61 @@
+<footer class="site-footer"><div class="container">
+  <div class="footer-top">
+    <div class="footer-col">
+      <a class="footer-brand" href="{{ routes.root_url }}"><span class="brand-word">{{ section.settings.word_left }}</span>{% render 'image', fallback: 'wt-mark-white.svg', alt: '' %}<span class="brand-word">{{ section.settings.word_right }}</span></a>
+      {%- if section.settings.tagline != blank -%}<p style="max-width:280px">{{ section.settings.tagline }}</p>{%- endif -%}
+    </div>
+    {%- for block in section.blocks -%}
+      <nav class="footer-col" aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
+        <h2 class="footer-h">{{ block.settings.heading }}</h2>
+        {%- render 'nav-links', menu: block.settings.menu, lines: block.settings.links -%}
+      </nav>
+    {%- endfor -%}
+    <div class="footer-col">
+      <h2 class="footer-h">{{ 'general.contact' | t }}</h2>
+      {%- if settings.advice_phone != blank -%}<a href="{% render 'contact-url', type: 'phone', brand: 'advice' %}">{{ settings.advice_phone }}</a>{%- endif -%}
+      {%- if settings.advice_whatsapp != blank -%}<a href="{% render 'contact-url', type: 'whatsapp', brand: 'advice' %}">WhatsApp</a>{%- endif -%}
+      {%- if settings.advice_email != blank -%}<a href="{% render 'contact-url', type: 'email', brand: 'advice' %}">{{ settings.advice_email }}</a>{%- endif -%}
+      {%- if settings.area_served != blank -%}<span>{{ settings.area_served }}</span>{%- endif -%}
+    </div>
+    {%- if section.settings.show_sister -%}
+      <a class="sister" href="{{ section.settings.sister_link | default: '/pages/feisty' }}"><span class="thumb">{% render 'image', fallback: 'wt-mark-pink.svg', alt: '' %}</span><span><strong>{{ section.settings.sister_title }}</strong>{{ section.settings.sister_text }}</span></a>
+    {%- endif -%}
+  </div>
+  <div class="footer-bottom">
+    <div style="max-width:640px" class="rte">{{ settings.fsp_line }}</div>
+    <div class="links">
+      {%- render 'nav-links', menu: section.settings.legal_menu, lines: section.settings.legal_links -%}
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ section.settings.copyright }}</span>
+    </div>
+  </div>
+</div></footer>
+
+{% schema %}
+{
+  "name": "Footer (advice)",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "word_left", "label": "Name before the mark", "default": "Winona" },
+    { "type": "text", "id": "word_right", "label": "Name after the mark", "default": "Thompson" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Financial planning for individuals, families and business owners." },
+    { "type": "checkbox", "id": "show_sister", "label": "Show the Feisty card", "default": true },
+    { "type": "text", "id": "sister_title", "label": "Feisty card title", "default": "Feisty™" },
+    { "type": "text", "id": "sister_text", "label": "Feisty card text", "default": "Winona’s personal safety range for women" },
+    { "type": "url", "id": "sister_link", "label": "Feisty card link" },
+    { "type": "link_list", "id": "legal_menu", "label": "Bottom links menu", "info": "Optional. If empty, the links below are used." },
+    { "type": "textarea", "id": "legal_links", "label": "Bottom links (Label | /url)", "default": "Disclosures | /pages/disclosures\nComplaints | /pages/disclosures#complaints\nPrivacy | /pages/disclosures#privacy" },
+    { "type": "text", "id": "copyright", "label": "Copyright name", "default": "Winona Thompson" }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Link column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Links" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "info": "Optional. If empty, the links below are used." },
+        { "type": "textarea", "id": "links", "label": "Links (Label | /url)" }
+      ]
+    }
+  ]
+}
+{% endschema %}

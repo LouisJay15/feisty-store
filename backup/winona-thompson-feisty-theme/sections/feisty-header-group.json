@@ -1,0 +1,13 @@
+{
+  "type": "custom.feisty_header",
+  "name": "Header (Feisty)",
+  "sections": {
+    "header": {
+      "type": "fy-header",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

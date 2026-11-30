@@ -1,0 +1,21 @@
+{%- assign s = section.settings -%}
+<section class="hero{% if s.clip %} clip{% endif %}"><div class="container"><div class="copy stack" style="gap:24px;padding-block:72px {{ s.bottom }}px;max-width:{{ s.max_width }}px;position:relative">
+  {%- if s.eyebrow != blank -%}<div data-reveal style="--d:0"><div class="eyebrow">{% render 'dots' %}{{ s.eyebrow }}</div></div>{%- endif -%}
+  <h1 class="h1" data-reveal style="--d:1;font-size:clamp(48px,6.4vw,96px)">{{ s.heading | default: page.title }}</h1>
+  {%- if s.lead != blank -%}<p class="lead" data-reveal style="--d:2;color:rgba(255,255,255,.86)">{{ s.lead }}</p>{%- endif -%}
+</div></div></section>
+
+{% schema %}
+{
+  "name": "Feisty page heading",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Defaults to the page title." },
+    { "type": "textarea", "id": "lead", "label": "Intro" },
+    { "type": "range", "id": "max_width", "label": "Text width", "min": 600, "max": 1000, "step": 20, "unit": "px", "default": 820 },
+    { "type": "range", "id": "bottom", "label": "Space below", "min": 24, "max": 96, "step": 8, "unit": "px", "default": 56 },
+    { "type": "checkbox", "id": "clip", "label": "Clip overflow", "default": true }
+  ],
+  "presets": [ { "name": "Feisty page heading" } ]
+}
+{% endschema %}

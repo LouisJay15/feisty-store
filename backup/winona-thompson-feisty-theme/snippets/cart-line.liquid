@@ -1,0 +1,10 @@
+{%- comment -%} One line in the cart drawer or cart page. Mirrors the markup cart.js renders. Params: item {%- endcomment -%}
+<div class="line" data-key="{{ item.key }}" data-qty="{{ item.quantity }}">
+  {%- if item.image -%}{{ item.image | image_url: width: 160 | image_tag: width: 64, height: 64, loading: 'lazy', alt: '' }}{%- else -%}<span></span>{%- endif -%}
+  <div>
+    <a href="{{ item.url }}" style="text-decoration:none"><strong>{{ item.product.title | split: ' (' | first }}</strong></a>
+    {%- unless item.product.has_only_default_variant -%}<small>{{ item.variant.options | join: ' · ' }}</small>{%- endunless -%}
+    <span class="line-qty"><button type="button" data-step="-1" aria-label="{{ 'cart.less' | t }}">&minus;</button><span>{{ item.quantity }}</span><button type="button" data-step="1" aria-label="{{ 'cart.more' | t }}">+</button></span>
+  </div>
+  <div style="text-align:right"><b>{{ item.final_line_price | money_without_trailing_zeros }}</b><br><button type="button" class="line-remove" data-remove>{{ 'cart.remove' | t }}</button></div>
+</div>

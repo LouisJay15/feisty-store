@@ -1,0 +1,56 @@
+Winona Thompson Dot Com (Pty) Limited is the responsible party for the personal information processed through the Website (www.winonathompson.com) and in connection with your orders. We are committed to processing your personal information lawfully, fairly, and transparently, in accordance with the Protection of Personal Information Act 4 of 2013 (POPIA).
+This Privacy Policy explains what personal information we collect, why we collect it, with whom we share it, how we protect it, and the rights you have. It forms part of our General Terms and Conditions.
+Information Officer Contact:
+Name: Winona Thompson
+Email: info@winonathompson.com
+Telephone: 083 200 2648
+1. Personal Information We Collect
+We collect only personal information that is adequate, relevant, and not excessive for the operational purposes set out below:
+Identity & Contact Information: Your name, email address, telephone number, and delivery and billing addresses.
+Age & Identity Verification Information: Your date of birth and, where verification is required, your identity number or a copy of your identity document. We use this solely to verify that you are 18 (eighteen) years or older and that the person receiving the Products is the purchaser or another adult.
+Transaction Information: The Products you buy, order history, amounts paid, payment references, and delivery records. We do not collect or store your full card details, which are processed directly by our Payment Gateway (Payfast).
+Account Information: Your login details and preferences.
+Communications: Correspondence with us, including complaints and return requests.
+Technical Information: Your IP address, browser type, device information, and information about how you use the Website, collected through cookies and similar technologies.
+Special Personal Information & Children:
+We do not intentionally collect special personal information (such as health, religion, or criminal behavior) and request that you do not provide it.
+The Website and Products are strictly for persons aged 18 or older. We do not knowingly collect personal information from children. If we discover we have collected information from a child, it will be deleted immediately unless retention is required by law.
+2. How We Collect Personal Information
+We collect personal information directly from you when you create an account, place an order, contact us, or navigate the Website. We may also receive information from:
+Payment Gateway (Payfast): Payment confirmations and fraud alerts.
+Couriers: Delivery confirmations and recipient identity/age verification outcomes.
+Verification Services: Fraud-prevention or identity verification service providers, where permitted by law.
+3. Lawful Grounds & Purposes for Processing
+In accordance with section 11 of POPIA, we process your information for the following specific purposes:
+Contract Performance: To conclude and fulfill orders, process payments, deliver Products, handle returns and warranty claims, and send order status updates.
+Age & Legal Compliance Verification: To verify your age/identity and prevent sales to minors or persons not legally entitled to possess self-defence products.
+Fraud Prevention & Security: To detect, prevent, and report payment fraud, security threats, or misuse of our Website.
+Legal Obligations: To comply with South African tax, consumer protection, and statutory record-keeping requirements.
+Website Optimization: To operate, secure, and improve Website performance and user experience.
+Direct Marketing: To send promotional communications strictly in accordance with direct marketing laws (see Section 4 below).
+Note: If required personal information is withheld, we will be unable to process or fulfill your order.
+4. Direct Marketing
+We will only send you direct marketing via electronic communications (email, SMS, WhatsApp) if you have explicitly opted in, or if you are an existing customer receiving information about our own similar products (and were given an opportunity to object at the time of collection).
+Every marketing message includes an easy, fee-free unsubscribe link. You may opt out at any time.
+5. Sharing Your Information
+We do not sell your personal information. We share it strictly on a need-to-know basis with:
+Payment Gateway (Payfast): To process transactions and prevent payment fraud.
+Couriers & Logistics Partners: To deliver orders, collect returns, and perform adult identity/age checks upon handover.
+Service Providers: Technical partners offering hosting, cloud storage, IT support, and email delivery platforms (under strict operator agreements bound by POPIA sections 20 and 21).
+Professional Advisers: Legal counsel, auditors, and insurers.
+Regulatory & Law Enforcement Authorities: The South African Police Service (SAPS), Information Regulator, National Consumer Commission (NCC), or South African Revenue Service (SARS) where required or permitted by law.
+6. Cross-Border Data Transfers
+Certain cloud software or web hosting providers may store data outside South Africa. We ensure all cross-border transfers comply with section 72 of POPIA, verifying that recipients are bound by adequate privacy laws, binding corporate rules, or agreements offering substantially similar protection.
+7. Data Security & Retention
+Security Measures: We implement reasonable technical and organizational precautions, including TLS (SSL) site-wide encryption, PCI DSS-compliant payment processing, strict access controls, and secure deletion protocols for identity verification documents.
+Data Breach Notification: In the event of a suspected security compromise, we will notify the Information Regulator and affected individuals as soon as reasonably possible in accordance with section 22 of POPIA.
+Retention Periods: Transaction and tax records are retained for at least 5 (five) years as required by law. Identity verification documents are deleted once verification is complete and any related query or dispute is resolved.
+8. Cookies
+We use essential cookies required for basic core site functionality (such as shopping cart persistence and secure checkout) alongside analytics cookies to understand website usage. Non-essential cookies can be managed or disabled through your browser settings or our cookie banner.
+9. Your Statutory Rights
+Subject to POPIA and the Promotion of Access to Information Act 2 of 2000 (PAIA), you have the right to:
+Request confirmation of whether we hold personal data about you and request access to those records.
+Request the correction, destruction, or deletion of inaccurate, irrelevant, excessive, or unlawfully held information.
+Object on reasonable grounds to data processing based on legitimate interests, or object to direct marketing at any time.
+Withdraw consent previously given for data processing.
+Lodge a complaint with the Information Regulator (https://inforegulator.org.za).

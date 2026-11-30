@@ -1,0 +1,29 @@
+{
+  "sections": {
+    "main_blog": {
+      "type": "main-blog",
+      "settings": {
+        "eyebrow": "Insights",
+        "heading": "Straight answers about money.",
+        "lead": "Practical articles on retirement, protection, investing and estate planning, written for real life."
+      }
+    },
+    "wt_newsletter": {
+      "type": "wt-newsletter",
+      "settings": {
+        "background": "mist",
+        "eyebrow": "Newsletter",
+        "heading": "One useful email a month",
+        "lead": "New articles, deadlines worth knowing about and the odd practical tip. No spam.",
+        "button": "Subscribe",
+        "small": "",
+        "done": "You’re subscribed.",
+        "tags": "newsletter"
+      }
+    }
+  },
+  "order": [
+    "main_blog",
+    "wt_newsletter"
+  ]
+}

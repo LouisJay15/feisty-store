@@ -1,0 +1,20 @@
+{%- comment -%}
+  Prints <a> links from a Shopify menu if one is chosen, otherwise from a text list
+  with one "Label | /url" per line. Params: menu (link list), lines (text), current_class
+{%- endcomment -%}
+{%- if menu != blank and menu.links.size > 0 -%}
+  {%- for link in menu.links -%}
+    <a href="{{ link.url }}"{% if link.current or link.child_active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+  {%- endfor -%}
+{%- elsif lines != blank -%}
+  {%- assign rows = lines | newline_to_br | split: '<br />' -%}
+  {%- for row in rows -%}
+    {%- assign parts = row | split: '|' -%}
+    {%- assign label = parts[0] | strip -%}
+    {%- assign url = parts[1] | strip -%}
+    {%- if label != blank -%}
+      {%- assign base = url | split: '#' | first -%}
+      <a href="{{ url }}"{% if base != blank and base != '/' and request.path == base %} aria-current="page"{% endif %}>{{ label }}</a>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

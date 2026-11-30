@@ -1,0 +1,7 @@
+node_modules/
+tests/node_modules
+tests/test-results/
+test-results/
+playwright-report/
+.DS_Store
+*.zip

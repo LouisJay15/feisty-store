@@ -1,0 +1,14 @@
+{%- assign words = section.settings.words | newline_to_br | split: '<br />' -%}
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  {%- for pass in (1..2) -%}
+    {%- for w in words -%}{%- assign ww = w | strip -%}{%- if ww != blank -%}<span class="marquee-item">{{ ww | replace: 'Feisty', '<em>Feisty</em>' }}{% render 'dots', style: 'color:var(--pink)' %}</span>{%- endif -%}{%- endfor -%}
+  {%- endfor -%}
+</div></div>
+
+{% schema %}
+{
+  "name": "Moving words",
+  "settings": [ { "type": "textarea", "id": "words", "label": "Words (one per line)", "default": "Be prepared\nBe confident\nBe Feisty\nProtect\nPrepare\nEmpower" } ],
+  "presets": [ { "name": "Moving words" } ]
+}
+{% endschema %}

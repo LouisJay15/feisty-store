@@ -1,0 +1,301 @@
+{
+  "sections": {
+    "wt_page_hero": {
+      "type": "wt-page-hero",
+      "settings": {
+        "parent_label": "Business",
+        "parent_link": "/pages/business",
+        "current_label": "Employee benefits",
+        "eyebrow": "Employee benefit solutions",
+        "heading": "Invest in your people. Strengthen your business.",
+        "lead": "<p>Your employees are one of your most valuable assets. A well-structured benefits programme helps you protect your people, attract talent and build a team that feels valued and financially secure.</p><p>Winona designs employee benefit solutions that support your people’s financial wellbeing and the long-term success of the business.</p>",
+        "button_label": "Book a consultation",
+        "show_whatsapp": true,
+        "whatsapp_label": "Talk on WhatsApp",
+        "side": "mark"
+      }
+    },
+    "wt_split": {
+      "type": "wt-split",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "align_top": true,
+        "watermark": false,
+        "eyebrow": "More than a salary",
+        "heading": "What benefits do for your business",
+        "lead": ""
+      },
+      "blocks": {
+        "paragraph_1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Today’s employees look beyond the monthly salary. Retirement provision and protection for themselves and their families play a big part in how they feel about an employer. Structured benefits can help you:</p>"
+          }
+        },
+        "list_2": {
+          "type": "list",
+          "settings": {
+            "items": "Build a stronger employee value proposition\nEncourage long-term financial planning\nCreate a workplace where people feel valued\nAttract and keep talented people\nSupport employees’ financial wellbeing\nGive employees and their families more security"
+          }
+        }
+      },
+      "block_order": [
+        "paragraph_1",
+        "list_2"
+      ]
+    },
+    "wt_cards": {
+      "type": "wt-cards",
+      "settings": {
+        "background": "white",
+        "anchor": "",
+        "eyebrow": "What Winona offers",
+        "heading": "Employee benefit solutions",
+        "lead": "",
+        "link_label": "",
+        "link_url": "",
+        "min_width": 240,
+        "checks": ""
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Group retirement benefits",
+            "text": "Help employees build long-term retirement savings as part of a broader benefits offering.",
+            "dots": 1,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Group life cover",
+            "text": "Financial protection for employees’ families if the unexpected happens, and more peace of mind at work.",
+            "dots": 2,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "title": "Group disability benefits",
+            "text": "Support when an employee can’t work because of a qualifying illness or disability.",
+            "dots": 3,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "title": "Group income protection",
+            "text": "Continued income for qualifying employees during long periods away from work.",
+            "dots": 4,
+            "style": "default",
+            "tall": false
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4"
+      ]
+    },
+    "wt_split_2": {
+      "type": "wt-split",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "align_top": true,
+        "watermark": false,
+        "eyebrow": "Built around you",
+        "heading": "No one-size-fits-all solution",
+        "lead": ""
+      },
+      "blocks": {
+        "paragraph_1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>The right structure depends on your workforce, its make-up, your objectives and what you already have in place. Winona works with you to understand these first, so the result is practical, sustainable and valued by your people.</p>"
+          }
+        },
+        "list_2": {
+          "type": "list",
+          "settings": {
+            "items": "20+ years in financial services\nPostgraduate Diploma in Financial Planning Law (NQF8)\nRecommendations built around your organisation\nA people-first approach, so the people behind the policies are never forgotten"
+          }
+        }
+      },
+      "block_order": [
+        "paragraph_1",
+        "list_2"
+      ]
+    },
+    "wt_steps": {
+      "type": "wt-steps",
+      "settings": {
+        "background": "mist",
+        "anchor": "",
+        "eyebrow": "How it works",
+        "heading": "What happens after you book",
+        "lead": ""
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "label": "Step 1",
+            "title": "Intro call",
+            "text": "A short call to understand what you need and whether Winona is the right fit."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "label": "Step 2",
+            "title": "Getting to know you",
+            "text": "Your goals, your family and everything you already have, looked at together."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "label": "Step 3",
+            "title": "Your plan",
+            "text": "A written plan with clear recommendations, explained in plain language."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "label": "Step 4",
+            "title": "Put it in place",
+            "text": "Winona handles the paperwork and sets everything up with you."
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "label": "Step 5",
+            "title": "Yearly review",
+            "text": "A check-in every year, and whenever life changes in a big way."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5"
+      ]
+    },
+    "wt_faq": {
+      "type": "wt-faq",
+      "settings": {
+        "background": "none",
+        "eyebrow": "Questions",
+        "heading": "Frequently asked questions"
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "What are employee benefits?",
+            "answer": "<p>Financial benefits an employer provides on top of salary. Depending on the structure, these can include retirement benefits and risk benefits such as life, disability and income protection.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Are employee benefits only for large companies?",
+            "answer": "<p>No. Solutions can be structured for organisations of different types and sizes.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Can our existing programme be reviewed?",
+            "answer": "<p>Yes. Existing benefits can be reviewed to see whether they still meet the needs of the business and its people.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3"
+      ]
+    },
+    "wt_quote": {
+      "type": "wt-quote",
+      "settings": {
+        "background": "white",
+        "watermark": false,
+        "large": false,
+        "quote": "[A client quote about employee benefits, approved by compliance.]",
+        "cite": "[First name], [client type]"
+      }
+    },
+    "wt_cards_2": {
+      "type": "wt-cards",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "eyebrow": "Related",
+        "heading": "Other ways Winona can help",
+        "lead": "",
+        "link_label": "",
+        "link_url": "",
+        "min_width": 300,
+        "checks": ""
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Business assurance",
+            "text": "Key person cover, buy and sell agreements, contingent liability and loan protection.",
+            "dots": 2,
+            "style": "default",
+            "tall": false,
+            "url": "/pages/business-assurance-solutions",
+            "foot": "Learn more"
+          }
+        }
+      },
+      "block_order": [
+        "card_1"
+      ]
+    },
+    "wt_cta": {
+      "type": "wt-cta",
+      "settings": {
+        "background": "none",
+        "eyebrow": "Ready when you are",
+        "heading": "Build a benefits strategy that works for your people",
+        "lead": "Investing in your employees is an investment in the future of your business.",
+        "contact_line": true,
+        "button_label": "Book a consultation",
+        "show_whatsapp": true,
+        "whatsapp_label": "Message on WhatsApp"
+      }
+    }
+  },
+  "order": [
+    "wt_page_hero",
+    "wt_split",
+    "wt_cards",
+    "wt_split_2",
+    "wt_steps",
+    "wt_faq",
+    "wt_quote",
+    "wt_cards_2",
+    "wt_cta"
+  ]
+}

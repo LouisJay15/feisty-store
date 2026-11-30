@@ -1,0 +1,301 @@
+{
+  "sections": {
+    "wt_page_hero": {
+      "type": "wt-page-hero",
+      "settings": {
+        "parent_label": "Business",
+        "parent_link": "/pages/business",
+        "current_label": "Business assurance",
+        "eyebrow": "Business assurance",
+        "heading": "Protect your business. Secure your future.",
+        "lead": "<p>Every successful business is built on careful planning, sound decisions and the ability to prepare for the unexpected. Growth matters, but so does protecting what you’ve built.</p><p>Winona works alongside business owners on solutions that safeguard the business, protect key people and support long-term continuity, whether you’re growing or planning for succession.</p>",
+        "button_label": "Book a consultation",
+        "show_whatsapp": true,
+        "whatsapp_label": "Talk on WhatsApp",
+        "side": "mark"
+      }
+    },
+    "wt_split": {
+      "type": "wt-split",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "align_top": true,
+        "watermark": false,
+        "eyebrow": "Why it matters",
+        "heading": "Plan for resilience, not just growth",
+        "lead": ""
+      },
+      "blocks": {
+        "paragraph_1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Many owners invest heavily in growing their business but overlook the risks that could threaten everything they’ve built. The right protection helps you:</p>"
+          }
+        },
+        "list_2": {
+          "type": "list",
+          "settings": {
+            "items": "Safeguard business continuity\nProtect shareholders and partners\nSecure the future of employees and their families\nReduce financial uncertainty\nSupport succession planning\nPreserve the long-term value of the business"
+          }
+        }
+      },
+      "block_order": [
+        "paragraph_1",
+        "list_2"
+      ]
+    },
+    "wt_cards": {
+      "type": "wt-cards",
+      "settings": {
+        "background": "white",
+        "anchor": "",
+        "eyebrow": "What Winona offers",
+        "heading": "Business solutions",
+        "lead": "",
+        "link_label": "",
+        "link_url": "",
+        "min_width": 240,
+        "checks": ""
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Key person insurance",
+            "text": "Cover on the life of an owner or key employee whose loss would hit operations or profits. The business pays the premiums and receives the benefit, to manage the transition.",
+            "dots": 1,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Buy and sell agreements",
+            "text": "A binding agreement setting out how a partner’s share is sold or transferred on death or disability, so remaining partners keep control.",
+            "dots": 2,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "title": "Contingent liability",
+            "text": "Cover for obligations that may arise later, such as signing surety on loans or commitments under contracts.",
+            "dots": 3,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "title": "Loan protection",
+            "text": "Pays off an outstanding loan if the borrower dies, becomes disabled or falls critically ill, protecting family and estate.",
+            "dots": 4,
+            "style": "default",
+            "tall": false
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4"
+      ]
+    },
+    "wt_split_2": {
+      "type": "wt-split",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "align_top": true,
+        "watermark": false,
+        "eyebrow": "Built around you",
+        "heading": "Advice that understands business",
+        "lead": ""
+      },
+      "blocks": {
+        "paragraph_1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Winona takes the time to understand your business, your goals and the people who make it work before recommending anything. Her advice balances business objectives with your personal financial security.</p>"
+          }
+        },
+        "list_2": {
+          "type": "list",
+          "settings": {
+            "items": "More than 20 years in financial services\nPostgraduate Diploma in Financial Planning Law (NQF8)\nPractical, compliant solutions\nProtection for the business and for you personally"
+          }
+        }
+      },
+      "block_order": [
+        "paragraph_1",
+        "list_2"
+      ]
+    },
+    "wt_steps": {
+      "type": "wt-steps",
+      "settings": {
+        "background": "mist",
+        "anchor": "",
+        "eyebrow": "How it works",
+        "heading": "What happens after you book",
+        "lead": ""
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "label": "Step 1",
+            "title": "Intro call",
+            "text": "A short call to understand what you need and whether Winona is the right fit."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "label": "Step 2",
+            "title": "Getting to know you",
+            "text": "Your goals, your family and everything you already have, looked at together."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "label": "Step 3",
+            "title": "Your plan",
+            "text": "A written plan with clear recommendations, explained in plain language."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "label": "Step 4",
+            "title": "Put it in place",
+            "text": "Winona handles the paperwork and sets everything up with you."
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "label": "Step 5",
+            "title": "Yearly review",
+            "text": "A check-in every year, and whenever life changes in a big way."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5"
+      ]
+    },
+    "wt_faq": {
+      "type": "wt-faq",
+      "settings": {
+        "background": "none",
+        "eyebrow": "Questions",
+        "heading": "Frequently asked questions"
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "What is key person protection?",
+            "answer": "<p>Financial support for the business if a critical employee, director or owner can’t work because of death, disability or serious illness. It helps keep the business liquid.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Why is a buy and sell agreement important?",
+            "answer": "<p>It gives a clear plan for transferring ownership if a shareholder or partner dies or becomes permanently disabled. Properly funded, it protects both the business and the remaining owners.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Which businesses benefit from financial planning?",
+            "answer": "<p>All sizes. Sole proprietors, partnerships and established companies all benefit from the right protection and succession plans.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3"
+      ]
+    },
+    "wt_quote": {
+      "type": "wt-quote",
+      "settings": {
+        "background": "white",
+        "watermark": false,
+        "large": false,
+        "quote": "[A client quote about business assurance, approved by compliance.]",
+        "cite": "[First name], [client type]"
+      }
+    },
+    "wt_cards_2": {
+      "type": "wt-cards",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "eyebrow": "Related",
+        "heading": "Other ways Winona can help",
+        "lead": "",
+        "link_label": "",
+        "link_url": "",
+        "min_width": 300,
+        "checks": ""
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Employee benefits",
+            "text": "Group retirement, life, disability and income protection for your team.",
+            "dots": 2,
+            "style": "default",
+            "tall": false,
+            "url": "/pages/employee-benefit-solutions",
+            "foot": "Learn more"
+          }
+        }
+      },
+      "block_order": [
+        "card_1"
+      ]
+    },
+    "wt_cta": {
+      "type": "wt-cta",
+      "settings": {
+        "background": "none",
+        "eyebrow": "Ready when you are",
+        "heading": "Build a stronger business for tomorrow",
+        "lead": "A successful business plans for growth and for resilience.",
+        "contact_line": true,
+        "button_label": "Book a consultation",
+        "show_whatsapp": true,
+        "whatsapp_label": "Message on WhatsApp"
+      }
+    }
+  },
+  "order": [
+    "wt_page_hero",
+    "wt_split",
+    "wt_cards",
+    "wt_split_2",
+    "wt_steps",
+    "wt_faq",
+    "wt_quote",
+    "wt_cards_2",
+    "wt_cta"
+  ]
+}

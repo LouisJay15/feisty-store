@@ -1,0 +1,4 @@
+{%- comment -%} The thread down the left of each advice section. Params: ends (true for the last section) {%- endcomment -%}
+<div class="rail{% if ends %} ends{% endif %}" aria-hidden="true"><span class="r-top"></span><span class="r-dot"></span><span class="r-dot"></span><span class="r-fill"></span>
+  {%- if ends -%}<span class="r-end"><svg class="r-spike" viewBox="0 0 6 90" aria-hidden="true"><path d="M1.6 0 L4.4 0 L3 90 Z"/></svg><span class="r-dot"></span><span class="r-dot"></span></span>{%- endif -%}
+</div>

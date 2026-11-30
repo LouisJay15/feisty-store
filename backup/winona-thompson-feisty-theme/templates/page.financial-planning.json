@@ -1,0 +1,327 @@
+{
+  "sections": {
+    "wt_page_hero": {
+      "type": "wt-page-hero",
+      "settings": {
+        "parent_label": "Individuals & families",
+        "parent_link": "/pages/individuals",
+        "current_label": "Financial planning",
+        "eyebrow": "Holistic financial planning",
+        "heading": "Build a financial plan that gives you confidence",
+        "lead": "<p>Financial planning is about far more than managing your money. It’s about creating a clear roadmap for the life you want to live. Whether you’re starting your career, growing your family, building your wealth or preparing for retirement, every financial decision you make today shapes your future.</p><p>Winona helps individuals, families and professionals build personalised financial strategies that bring clarity, confidence and long-term security.</p>",
+        "button_label": "Book a consultation",
+        "show_whatsapp": true,
+        "whatsapp_label": "Talk on WhatsApp",
+        "side": "mark"
+      }
+    },
+    "wt_split": {
+      "type": "wt-split",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "align_top": true,
+        "watermark": false,
+        "eyebrow": "Every financial journey is unique",
+        "heading": "The questions a good plan answers",
+        "lead": ""
+      },
+      "blocks": {
+        "paragraph_1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>No two people have the same goals, responsibilities or aspirations. That’s why every plan starts with understanding your circumstances before building a strategy around them. Together you’ll answer questions like:</p>"
+          }
+        },
+        "list_2": {
+          "type": "list",
+          "settings": {
+            "items": "Am I saving enough for retirement?\nHow can I build long-term wealth?\nWhat happens to my family if something happens to me?\nHow do I protect what I’ve worked so hard to build?\nAm I making the most of my investments?\nWhich financial goals should I focus on next?"
+          }
+        }
+      },
+      "block_order": [
+        "paragraph_1",
+        "list_2"
+      ]
+    },
+    "wt_cards": {
+      "type": "wt-cards",
+      "settings": {
+        "background": "white",
+        "anchor": "",
+        "eyebrow": "What Winona offers",
+        "heading": "What’s included",
+        "lead": "",
+        "link_label": "",
+        "link_url": "",
+        "min_width": 240,
+        "checks": ""
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Holistic financial planning",
+            "text": "Your finances work best when every part works together. Winona aligns your income, savings, investments, insurance and estate planning into one comprehensive plan.",
+            "dots": 1,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Retirement planning",
+            "text": "A comfortable retirement doesn’t happen by chance. Work out how much you’ll need, find any shortfalls and build a strategy that lets you retire with confidence.",
+            "dots": 2,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "title": "Education planning",
+            "text": "Investing in education is one of the greatest gifts you can give your children. Savings strategies for parents, grandparents and guardians.",
+            "dots": 3,
+            "style": "default",
+            "tall": false
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "title": "Short-term investment planning",
+            "text": "Investing monthly builds discipline. Aim to keep at least two to three months’ salary somewhere easy to reach, for life’s curve balls.",
+            "dots": 4,
+            "style": "default",
+            "tall": false
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4"
+      ]
+    },
+    "wt_split_2": {
+      "type": "wt-split",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "align_top": true,
+        "watermark": false,
+        "eyebrow": "Built around you",
+        "heading": "Why work with Winona",
+        "lead": ""
+      },
+      "blocks": {
+        "paragraph_1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Choosing a financial adviser is about more than qualifications. It’s about finding someone you can trust with your future.</p>"
+          }
+        },
+        "list_2": {
+          "type": "list",
+          "settings": {
+            "items": "More than 20 years of financial planning experience\nPostgraduate Diploma in Financial Planning Law (NQF8)\nPersonalised advice tailored to your goals\nLong-term relationships built on integrity, transparency and care"
+          }
+        }
+      },
+      "block_order": [
+        "paragraph_1",
+        "list_2"
+      ]
+    },
+    "wt_steps": {
+      "type": "wt-steps",
+      "settings": {
+        "background": "mist",
+        "anchor": "",
+        "eyebrow": "How it works",
+        "heading": "What happens after you book",
+        "lead": ""
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "label": "Step 1",
+            "title": "Intro call",
+            "text": "A short call to understand what you need and whether Winona is the right fit."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "label": "Step 2",
+            "title": "Getting to know you",
+            "text": "Your goals, your family and everything you already have, looked at together."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "label": "Step 3",
+            "title": "Your plan",
+            "text": "A written plan with clear recommendations, explained in plain language."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "label": "Step 4",
+            "title": "Put it in place",
+            "text": "Winona handles the paperwork and sets everything up with you."
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "label": "Step 5",
+            "title": "Yearly review",
+            "text": "A check-in every year, and whenever life changes in a big way."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5"
+      ]
+    },
+    "wt_faq": {
+      "type": "wt-faq",
+      "settings": {
+        "background": "none",
+        "eyebrow": "Questions",
+        "heading": "Frequently asked questions"
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Who should have a financial plan?",
+            "answer": "<p>Anyone who wants more clarity and control over their finances. Whether you’re just starting your career or preparing for retirement, a personalised plan gives you direction and peace of mind.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "How often should my plan be reviewed?",
+            "answer": "<p>Your plan should change as your life does. Marriage, children, a new career or nearing retirement are all good times to review it. At minimum, review it once a year.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Is financial planning only for wealthy people?",
+            "answer": "<p>Not at all. It’s valuable for anyone who wants to make smarter decisions with their money, whatever their income. Starting early usually has the biggest long-term benefit.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3"
+      ]
+    },
+    "wt_quote": {
+      "type": "wt-quote",
+      "settings": {
+        "background": "white",
+        "watermark": false,
+        "large": false,
+        "quote": "[A client quote about financial planning, approved by compliance.]",
+        "cite": "[First name], [client type]"
+      }
+    },
+    "wt_cards_2": {
+      "type": "wt-cards",
+      "settings": {
+        "background": "none",
+        "anchor": "",
+        "eyebrow": "Related",
+        "heading": "Other ways Winona can help",
+        "lead": "",
+        "link_label": "",
+        "link_url": "",
+        "min_width": 300,
+        "checks": ""
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Wealth & investments",
+            "text": "Local and offshore investing, wealth preservation and regular reviews.",
+            "dots": 2,
+            "style": "default",
+            "tall": false,
+            "url": "/pages/wealth-investment-management",
+            "foot": "Learn more"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Protection & risk",
+            "text": "Life, disability, dread disease, income and funeral cover, sized to your real needs.",
+            "dots": 2,
+            "style": "default",
+            "tall": false,
+            "url": "/pages/protection-risk-management",
+            "foot": "Learn more"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "title": "Legacy & estate",
+            "text": "Wills, trusts, beneficiary reviews and estate liquidity, planned with care.",
+            "dots": 2,
+            "style": "default",
+            "tall": false,
+            "url": "/pages/legacy-estate-planning",
+            "foot": "Learn more"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ]
+    },
+    "wt_cta": {
+      "type": "wt-cta",
+      "settings": {
+        "background": "none",
+        "eyebrow": "Ready when you are",
+        "heading": "Start planning for the future today",
+        "lead": "A well-structured plan gives you confidence today and prepares you for tomorrow.",
+        "contact_line": true,
+        "button_label": "Book a consultation",
+        "show_whatsapp": true,
+        "whatsapp_label": "Message on WhatsApp"
+      }
+    }
+  },
+  "order": [
+    "wt_page_hero",
+    "wt_split",
+    "wt_cards",
+    "wt_split_2",
+    "wt_steps",
+    "wt_faq",
+    "wt_quote",
+    "wt_cards_2",
+    "wt_cta"
+  ]
+}

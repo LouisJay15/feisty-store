@@ -1,0 +1,9 @@
+{%- comment -%} Feisty section heading. Headings accept italics, which turn into the serif accent. Params: eyebrow, heading, lead, tag, heading_style {%- endcomment -%}
+{%- assign tag = tag | default: 'h2' -%}
+{%- if eyebrow != blank or heading != blank or lead != blank -%}
+<div class="head">
+  {%- if eyebrow != blank -%}<div data-reveal style="--d:0"><div class="eyebrow">{% render 'dots' %}{{ eyebrow }}</div></div>{%- endif -%}
+  {%- if heading != blank -%}<{{ tag }} class="{% if tag == 'h1' %}h1{% else %}h2{% endif %}" data-reveal style="--d:1;{{ heading_style }}">{{ heading }}</{{ tag }}>{%- endif -%}
+  {%- if lead != blank -%}<p class="lead" data-reveal style="--d:2">{{ lead }}</p>{%- endif -%}
+</div>
+{%- endif -%}

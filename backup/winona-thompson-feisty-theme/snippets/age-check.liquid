@@ -1,0 +1,9 @@
+{%- comment -%}
+  The required, unticked 18+ declaration from the Feisty terms. Posting it saves
+  "Age 18+ declaration: Confirmed" on the order. Wording lives in Theme settings > Feisty.
+  Params: id
+{%- endcomment -%}
+<label class="age-check" for="{{ id }}">
+  <input type="checkbox" id="{{ id }}" name="attributes[Age 18+ declaration]" value="Confirmed" data-age-box required>
+  <span>{{ settings.age_text }}</span>
+</label>

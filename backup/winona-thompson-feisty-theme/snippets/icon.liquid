@@ -1,0 +1,9 @@
+{%- comment -%} Params: name (whatsapp, cart, close), size {%- endcomment -%}
+{%- case name -%}
+  {%- when 'whatsapp' -%}
+<svg{% if size %} width="{{ size }}" height="{{ size }}"{% endif %} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.5c.3 1.6 1.8 3.4 3.6 4.2l1.2-1.1 1.9.8-.3 1.6c-3.4.2-7-3.3-6.9-6.8l1.6-.3.8 1.9z" stroke-width="1.2"/></svg>
+  {%- when 'cart' -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+  {%- when 'close' -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+{%- endcase -%}

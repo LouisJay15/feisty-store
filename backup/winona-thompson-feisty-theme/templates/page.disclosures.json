@@ -1,0 +1,87 @@
+{
+  "sections": {
+    "wt_page_hero": {
+      "type": "wt-page-hero",
+      "settings": {
+        "parent_label": "",
+        "parent_link": "",
+        "current_label": "Disclosures",
+        "eyebrow": "Regulatory information",
+        "heading": "Disclosures",
+        "lead": "<p>Everything below must be supplied or checked by Winona’s compliance officer before the site goes live.</p>",
+        "button_label": "",
+        "show_whatsapp": false,
+        "whatsapp_label": "Talk on WhatsApp",
+        "side": "none"
+      }
+    },
+    "wt_disclosures": {
+      "type": "wt-disclosures",
+      "settings": {
+        "background": "white"
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "anchor": "fsp",
+            "heading": "Financial services provider",
+            "body": "<p>[FSP name] is an authorised financial services provider, FSP number [number].</p><p>[Whether Winona is the FSP or a representative of it, and the categories of products she is authorised to advise on.]</p>"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "anchor": "compliance",
+            "heading": "Compliance officer",
+            "body": "<p>[Name, company and contact details of the compliance officer.]</p>"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "anchor": "insurance",
+            "heading": "Professional indemnity and fidelity cover",
+            "body": "<p>[Details as required.]</p>"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "anchor": "conflicts",
+            "heading": "Conflict of interest policy",
+            "body": "<p>[Summary and link to the full policy.]</p>"
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "anchor": "complaints",
+            "heading": "Complaints",
+            "body": "<p>[How to lodge a complaint, response times, and the FAIS Ombud’s details.]</p>"
+          }
+        },
+        "item_6": {
+          "type": "item",
+          "settings": {
+            "anchor": "privacy",
+            "heading": "Privacy (POPIA)",
+            "body": "<p>[How personal information from forms, bookings and the newsletter is collected, used and stored, and who the information officer is.]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_6"
+      ]
+    }
+  },
+  "order": [
+    "wt_page_hero",
+    "wt_disclosures"
+  ]
+}

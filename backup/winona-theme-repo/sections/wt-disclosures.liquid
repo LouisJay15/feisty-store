@@ -1,0 +1,26 @@
+{%- assign s = section.settings -%}
+<section class="section {% render 'section-bg', bg: s.background %}">
+  <div class="container railed">{% render 'rail' %}<div class="content"><div class="narrow">
+    {%- for block in section.blocks -%}
+      <div class="disclosure"{% if block.settings.anchor != blank %} id="{{ block.settings.anchor }}"{% endif %} {{ block.shopify_attributes }}>
+        <h2 class="h3">{{ block.settings.heading }}</h2>
+        <div class="body-l rte">{{ block.settings.body }}</div>
+      </div>
+    {%- endfor -%}
+    {%- if s.show_page_content and page.content != blank -%}<div class="prose rte" style="padding-top:26px;border-top:1px solid var(--sand)">{{ page.content }}</div>{%- endif -%}
+  </div></div></div>
+</section>
+
+{% schema %}
+{
+  "name": "Disclosures",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "default": "white", "options": [ { "value": "none", "label": "Paper" }, { "value": "white", "label": "White" } ] },
+    { "type": "checkbox", "id": "show_page_content", "label": "Also show the page’s own content", "default": true, "info": "Compliance can paste longer wording into the page in Shopify admin." }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Disclosure", "settings": [ { "type": "text", "id": "anchor", "label": "Link id (for #links)", "info": "For example complaints or privacy." }, { "type": "text", "id": "heading", "label": "Heading" }, { "type": "richtext", "id": "body", "label": "Text" } ] }
+  ],
+  "presets": [ { "name": "Disclosures" } ]
+}
+{% endschema %}

@@ -1,0 +1,27 @@
+{%- comment -%} Search, 404, all collections and other simple pages, in the advice style. {%- endcomment -%}
+<section class="page-hero"><div class="container" style="grid-template-columns:1fr"><div class="copy">
+  {%- case request.page_type -%}
+    {%- when '404' -%}
+      <h1 class="h1" style="font-size:clamp(44px,5vw,74px)">{{ 'general.not_found' | t }}</h1>
+      <p class="lead">{{ 'general.not_found_text' | t }}</p>
+      <div class="btn-row"><a class="btn btn-primary" href="{{ routes.root_url }}">{{ 'general.back_home' | t }}</a><a class="link" href="/pages/feisty">Feisty™{% render 'arrow' %}</a></div>
+    {%- when 'search' -%}
+      <h1 class="h1" style="font-size:clamp(44px,5vw,74px)">{{ 'general.search' | t }}</h1>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="inline-form" style="max-width:600px"><label class="visually-hidden" for="q">{{ 'general.search' | t }}</label><input class="input pill-input" id="q" type="search" name="q" value="{{ search.terms | escape }}"><button class="btn btn-primary" type="submit">{{ 'general.search' | t }}</button></form>
+    {%- else -%}
+      <h1 class="h1" style="font-size:clamp(44px,5vw,74px)">{{ page_title }}</h1>
+  {%- endcase -%}
+</div></div></section>
+{%- if request.page_type == 'search' and search.performed -%}
+<section class="section bg-white"><div class="container railed">{% render 'rail' %}<div class="content">
+  <p class="small">{{ 'general.results' | t: count: search.results_count }}</p>
+  <div class="grid">{%- for item in search.results limit: 24 -%}<a class="card" href="{{ item.url }}">{% render 'dots' %}<h2 class="h3">{{ item.title }}</h2>{%- if item.content != blank -%}<p>{{ item.content | strip_html | truncatewords: 24 }}</p>{%- endif -%}</a>{%- endfor -%}</div>
+</div></div></section>
+{%- endif -%}
+{%- if request.page_type == 'list-collections' -%}
+<section class="section bg-white"><div class="container railed">{% render 'rail' %}<div class="content"><div class="grid">{%- for c in collections -%}<a class="card" href="{{ c.url }}">{% render 'dots' %}<h2 class="h3">{{ c.title }}</h2></a>{%- endfor -%}</div></div></div></section>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Simple page", "settings": [] }
+{% endschema %}

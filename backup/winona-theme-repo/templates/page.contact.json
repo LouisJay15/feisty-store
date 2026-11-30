@@ -1,0 +1,79 @@
+{
+  "sections": {
+    "wt_page_hero": {
+      "type": "wt-page-hero",
+      "settings": {
+        "parent_label": "",
+        "parent_link": "",
+        "current_label": "Contact",
+        "eyebrow": "Book a consultation",
+        "heading": "Let’s talk about your plan.",
+        "lead": "<p>Choose a time that suits you, or reach Winona directly. Your first step is one conversation.</p>",
+        "button_label": "",
+        "show_whatsapp": false,
+        "whatsapp_label": "Talk on WhatsApp",
+        "side": "mark"
+      }
+    },
+    "wt_booking": {
+      "type": "wt-booking",
+      "settings": {
+        "background": "white",
+        "direct_eyebrow": "Prefer to talk first?",
+        "direct_heading": "Reach Winona directly",
+        "where": "Where we meet: [In person, online, or both: Winona to confirm]"
+      }
+    },
+    "wt_contact_form": {
+      "type": "wt-contact-form",
+      "settings": {
+        "background": "none",
+        "eyebrow": "Send a message",
+        "heading": "Tell Winona a little about you",
+        "lead": "She’ll come back to you within [one working day]."
+      }
+    },
+    "wt_faq": {
+      "type": "wt-faq",
+      "settings": {
+        "background": "mist",
+        "eyebrow": "Before you book",
+        "heading": "Good to know"
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "What happens in the first consultation?",
+            "answer": "<p>[Winona to describe: how long it is, what to bring, what you’ll leave with.]</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Is the first consultation free?",
+            "answer": "<p>[Winona to confirm.]</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "How is Winona paid?",
+            "answer": "<p>[Winona to explain in plain words: fees, commission or both. Her compliance officer should check this answer.]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3"
+      ]
+    }
+  },
+  "order": [
+    "wt_page_hero",
+    "wt_booking",
+    "wt_contact_form",
+    "wt_faq"
+  ]
+}

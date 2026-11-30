@@ -1,0 +1,23 @@
+{%- comment -%} The Feisty cart drawer. Server-rendered first, then kept in sync by cart.js. {%- endcomment -%}
+<cart-drawer>
+  <div class="drawer-scrim" data-close-cart></div>
+  <aside class="drawer" id="cart" aria-hidden="true" aria-label="{{ 'cart.title' | t }}" inert>
+    <header><h2>{{ 'cart.title' | t }}</h2><button class="icon-btn" type="button" data-close-cart aria-label="{{ 'cart.close' | t }}">{% render 'icon', name: 'close' %}</button></header>
+    <div class="lines" data-lines>
+      {%- if cart.item_count == 0 -%}
+        <p class="empty">{{ 'cart.empty' | t }}</p>
+      {%- else -%}
+        {%- for item in cart.items -%}{% render 'cart-line', item: item %}{%- endfor -%}
+      {%- endif -%}
+    </div>
+    <footer>
+      <form action="{{ routes.cart_url }}" method="post" class="stack" style="gap:12px" data-age-form data-checkout{% if cart.item_count == 0 %} hidden{% endif %}>
+        <div class="total"><span>{{ 'cart.subtotal' | t }}</span><span data-total>{{ cart.total_price | money_without_trailing_zeros }}</span></div>
+        {% render 'age-check', id: 'age-drawer' %}
+        <p class="note">{{ settings.delivery_note }}</p>
+        <button class="btn btn-dark" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+      </form>
+      <button class="btn btn-ghost" type="button" data-close-cart>{{ 'cart.keep_shopping' | t }}</button>
+    </footer>
+  </aside>
+</cart-drawer>

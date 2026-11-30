@@ -1,0 +1,32 @@
+{%- comment -%}
+  An image from a picker setting, or a fallback file from the theme's assets folder.
+  Params: image (image object or blank), fallback (asset file name), alt, class, style,
+          sizes, widths, loading ('lazy' default), attrs (extra attribute string), width/height (fallback file size), priority (true for the main above-the-fold image)
+{%- endcomment -%}
+{%- liquid
+  assign alt_text = alt | default: image.alt | escape
+  assign load = loading | default: 'lazy'
+  assign w = widths | default: '360, 540, 720, 960, 1200, 1600'
+  assign sz = sizes | default: '(min-width: 900px) 50vw, 100vw'
+  assign fp = 'auto'
+  if priority
+    assign fp = 'high'
+    assign load = 'eager'
+  endif
+  assign fw = 1000
+  assign fh = 1000
+  if fallback contains 'wt-mark'
+    assign fw = 830
+    assign fh = 1974
+  elsif fallback == 'winona-portrait.jpg'
+    assign fh = 1500
+  endif
+-%}
+{%- if image != blank -%}
+  {{- image | image_url: width: 1600 | image_tag:
+      widths: w,
+      sizes: sz,
+      alt: alt_text, class: class, style: style, loading: load, fetchpriority: fp -}}
+{%- elsif fallback != blank -%}
+  <img src="{{ fallback | asset_url }}" alt="{{ alt_text }}" width="{{ width | default: fw }}" height="{{ height | default: fh }}"{% if class %} class="{{ class }}"{% endif %}{% if style %} style="{{ style }}"{% endif %} loading="{{ load }}" fetchpriority="{{ fp }}" {{ attrs }}>
+{%- endif -%}

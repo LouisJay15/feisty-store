@@ -1,0 +1,379 @@
+{
+  "layout": "feisty",
+  "sections": {
+    "fy_hero": {
+      "type": "fy-hero",
+      "settings": {
+        "eyebrow": "Personal safety kits for women",
+        "heading": "Confidence you can <em>carry.</em>",
+        "lead": "Three ready-to-go kits with practical safety essentials for your keys, your bag and your car. For walking to your car, travelling for work or studying late.",
+        "button_label": "Choose your kit",
+        "button_link": "#kits",
+        "button2_label": "What’s inside each kit",
+        "button2_link": "/pages/feisty-whats-inside"
+      },
+      "blocks": {
+        "trust_1": {
+          "type": "trust",
+          "settings": {
+            "text": "Kits from R699"
+          }
+        },
+        "trust_2": {
+          "type": "trust",
+          "settings": {
+            "text": "Six colours"
+          }
+        },
+        "trust_3": {
+          "type": "trust",
+          "settings": {
+            "text": "Created by a woman, for women"
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3"
+      ]
+    },
+    "fy_marquee": {
+      "type": "fy-marquee",
+      "settings": {
+        "words": "Be prepared\nBe confident\nBe Feisty\nProtect\nPrepare\nEmpower"
+      }
+    },
+    "fy_kits": {
+      "type": "fy-kits",
+      "settings": {
+        "background": "blush",
+        "anchor": "kits",
+        "eyebrow": "Choose your kit",
+        "heading": "Three kits. Pick how <em>prepared</em> you want to be.",
+        "lead": "Every kit is split into the same four groups: for your car keys, for your preparedness, for your back-up, plus a few freebies.",
+        "link_label": "",
+        "link_url": ""
+      },
+      "blocks": {
+        "kit_1": {
+          "type": "kit",
+          "settings": {
+            "product": "feisty-standard-box",
+            "description": "The everyday essentials. A practical start to the Feisty range.",
+            "note": "",
+            "dark": false,
+            "primary": false
+          }
+        },
+        "kit_2": {
+          "type": "kit",
+          "settings": {
+            "product": "feisty™-cam-box",
+            "description": "More safety essentials, plus fun and practical extras.",
+            "note": "Comes in purple, the GBV awareness colour.",
+            "dark": false,
+            "primary": false
+          }
+        },
+        "kit_3": {
+          "type": "kit",
+          "settings": {
+            "product": "feisty-boojee-box",
+            "description": "For the woman who wants it all: the most safety products, with stylish extras.",
+            "note": "",
+            "dark": true,
+            "primary": true
+          }
+        }
+      },
+      "block_order": [
+        "kit_1",
+        "kit_2",
+        "kit_3"
+      ]
+    },
+    "fy_showcase": {
+      "type": "fy-showcase",
+      "settings": {
+        "eyebrow": "Meet FEISTY™",
+        "heading": "The keychain in <em>every</em> kit.",
+        "lead": "Your FEISTY™ keychain comes in six colours. Pick one to see it.",
+        "link_label": "Compare all three kits",
+        "link_url": "/pages/feisty-whats-inside"
+      },
+      "blocks": {
+        "colour_1": {
+          "type": "colour",
+          "settings": {
+            "name": "Teal",
+            "image_fallback": "feisty-teal.jpg",
+            "selected": false
+          }
+        },
+        "colour_2": {
+          "type": "colour",
+          "settings": {
+            "name": "Blue",
+            "image_fallback": "feisty-blue.jpg",
+            "selected": false
+          }
+        },
+        "colour_3": {
+          "type": "colour",
+          "settings": {
+            "name": "Pink",
+            "image_fallback": "feisty-pink.jpg",
+            "selected": true
+          }
+        },
+        "colour_4": {
+          "type": "colour",
+          "settings": {
+            "name": "Black",
+            "image_fallback": "feisty-black.jpg",
+            "selected": false
+          }
+        },
+        "colour_5": {
+          "type": "colour",
+          "settings": {
+            "name": "Red",
+            "image_fallback": "feisty-red.jpg",
+            "selected": false
+          }
+        },
+        "colour_6": {
+          "type": "colour",
+          "settings": {
+            "name": "Shocking Green",
+            "image_fallback": "feisty-green.jpg",
+            "selected": false
+          }
+        }
+      },
+      "block_order": [
+        "colour_1",
+        "colour_2",
+        "colour_3",
+        "colour_4",
+        "colour_5",
+        "colour_6"
+      ]
+    },
+    "fy_groups": {
+      "type": "fy-groups",
+      "settings": {
+        "border": true,
+        "eyebrow": "What’s inside",
+        "heading": "Four groups. <em>Zero</em> guesswork.",
+        "lead": "Each kit is organised so the right thing is in reach when you need it.",
+        "link_label": "See every item, kit by kit",
+        "link_url": "/pages/feisty-whats-inside",
+        "min_width": 240,
+        "big_titles": false
+      },
+      "blocks": {
+        "group_1": {
+          "type": "group",
+          "settings": {
+            "title": "For your car keys",
+            "text": "Small tools that live on your keys, so they’re in your hand when you need them.",
+            "hot": false
+          }
+        },
+        "group_2": {
+          "type": "group",
+          "settings": {
+            "title": "For your preparedness",
+            "text": "The practical things you’ll be glad you packed.",
+            "hot": false
+          }
+        },
+        "group_3": {
+          "type": "group",
+          "settings": {
+            "title": "For your back-up",
+            "text": "Extra cover for the moments that don’t go to plan.",
+            "hot": false
+          }
+        },
+        "group_4": {
+          "type": "group",
+          "settings": {
+            "title": "A few freebies",
+            "text": "Little extras in every kit.",
+            "hot": true
+          }
+        }
+      },
+      "block_order": [
+        "group_1",
+        "group_2",
+        "group_3",
+        "group_4"
+      ]
+    },
+    "fy_steps": {
+      "type": "fy-steps",
+      "settings": {
+        "background": "white",
+        "watermark": true,
+        "eyebrow": "Included in every kit",
+        "heading": "Your 130dB alarm, in <em>four</em> moves.",
+        "lead": "No training and no strength needed. One pull of the pin and help is on its way.",
+        "image_fallback": "alarm-guide.jpg",
+        "image_alt": "How to use the personal safety alarm, in four steps"
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Pull out the pin",
+            "text": "Hold the alarm in one hand and pull out the pin firmly."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "The siren sounds",
+            "text": "A loud 130dB siren draws attention and deters danger, buying you precious seconds."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Switch it off",
+            "text": "Push the pin back in until it clicks."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Use the light",
+            "text": "Press the button for a bright LED light in low light or at night."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ]
+    },
+    "fy_tips": {
+      "type": "fy-tips",
+      "settings": {
+        "eyebrow": "Be aware. Be prepared. Be confident.",
+        "heading": "10 safety tips for <em>everyday</em> confidence",
+        "link_label": "Read all 10 tips",
+        "link_url": "/pages/feisty-safety-tips",
+        "limit": 4
+      },
+      "blocks": {
+        "tip_1": {
+          "type": "tip",
+          "settings": {
+            "title": "Be aware of your surroundings",
+            "text": "Stay alert, especially in unfamiliar places. Keep your phone down and be present.",
+            "feature": false
+          }
+        },
+        "tip_2": {
+          "type": "tip",
+          "settings": {
+            "title": "Trust your instincts",
+            "text": "If something feels wrong, it probably is. Remove yourself from the situation.",
+            "feature": true
+          }
+        },
+        "tip_3": {
+          "type": "tip",
+          "settings": {
+            "title": "Plan your route",
+            "text": "Know where you’re going before you leave, and let someone know which way you’re heading.",
+            "feature": false
+          }
+        },
+        "tip_4": {
+          "type": "tip",
+          "settings": {
+            "title": "Keep your phone ready",
+            "text": "Keep it charged, with important numbers easy to reach. Share your location with someone you trust.",
+            "feature": false
+          }
+        }
+      },
+      "block_order": [
+        "tip_1",
+        "tip_2",
+        "tip_3",
+        "tip_4"
+      ]
+    },
+    "fy_band": {
+      "type": "fy-band",
+      "settings": {
+        "background": "purple",
+        "as_page_title": false,
+        "side": "mark",
+        "side_first": true,
+        "mark_height": 560,
+        "eyebrow": "Our story",
+        "heading": "Made by a woman who <em>believes</em> in women.",
+        "heading_style": "",
+        "lead": ""
+      },
+      "blocks": {
+        "paragraph_1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Feisty™ was born from Winona Thompson’s passion for helping women become stronger, more confident and more independent.</p>"
+          }
+        },
+        "paragraph_2": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>As a financial planner, Winona helps women take charge of their money. Feisty™ helps them feel safe while they get on with their lives. The line in the logo is hers too.</p>"
+          }
+        },
+        "links_3": {
+          "type": "links",
+          "settings": {
+            "style": "link",
+            "label_1": "Read our story",
+            "url_1": "/pages/feisty-our-story",
+            "label_2": "Meet Winona, financial planner",
+            "url_2": "/pages/about"
+          }
+        }
+      },
+      "block_order": [
+        "paragraph_1",
+        "paragraph_2",
+        "links_3"
+      ]
+    },
+    "fy_gift": {
+      "type": "fy-gift",
+      "settings": {
+        "heading": "A gift that says <em>“I’ve got you.”</em>",
+        "lead": "For a daughter heading off to study, a friend who travels for work, or for yourself.",
+        "button_label": "Shop the kits",
+        "button_link": "#kits"
+      }
+    }
+  },
+  "order": [
+    "fy_hero",
+    "fy_marquee",
+    "fy_kits",
+    "fy_showcase",
+    "fy_groups",
+    "fy_steps",
+    "fy_tips",
+    "fy_band",
+    "fy_gift"
+  ]
+}

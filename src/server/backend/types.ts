@@ -6,6 +6,7 @@ import type {
   Grouping,
   Order,
   OrderStatus,
+  PaymentMethod,
   PaymentStatus,
   Product,
 } from "@/lib/domain/types";
@@ -54,7 +55,30 @@ export interface PublicApi {
   findCustomerOrder(id: string, accessTokenHash: string): Promise<Order | null>;
   /** Records the tap on "Open WhatsApp" — never more than "opened". */
   markWhatsAppOpened(id: string, accessTokenHash: string): Promise<boolean>;
+  /**
+   * For a Payfast notification whose signature has been verified: the
+   * order's total and payment method, and nothing about the shopper.
+   */
+  paymentTarget(id: string): Promise<PaymentTarget | null>;
+  /**
+   * Records a fully verified Payfast notification. Re-checks the method and
+   * amount, pays an unpaid order once, and only notes other outcomes.
+   */
+  recordPayfastPayment(input: PayfastPayment): Promise<PayfastRecordResult>;
 }
+
+export type PaymentTarget = { id: string; total: number; paymentMethod: PaymentMethod };
+
+export type PayfastPayment = { orderId: string; amount: number; paymentStatus: string; pfPaymentId: string };
+
+export type PayfastRecordResult =
+  | "paid"
+  | "already-paid"
+  | "noted"
+  | "not-found"
+  | "wrong-method"
+  | "amount-mismatch"
+  | "not-unpaid";
 
 export interface AdminApi {
   readonly user: AdminUser;

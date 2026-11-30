@@ -45,9 +45,14 @@ function supabaseImageHosts() {
  * browsers ignore X-Frame-Options whenever frame-ancestors is present.
  */
 const publicDemo = /^(1|true|yes|on)$/i.test(process.env.PUBLIC_DEMO_MODE ?? "");
-const framingHeader = publicDemo
-  ? { key: "Content-Security-Policy", value: "frame-ancestors 'self' https://profitstudio.app" }
-  : { key: "X-Frame-Options", value: "SAMEORIGIN" };
+/** A content security policy that never gets in the way of scripts or Payfast's form. */
+const policy = (frameAncestors) => `base-uri 'self'; object-src 'none'; frame-ancestors ${frameAncestors}`;
+const framingHeaders = publicDemo
+  ? [{ key: "Content-Security-Policy", value: policy("'self' https://profitstudio.app") }]
+  : [
+      { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      { key: "Content-Security-Policy", value: policy("'self'") },
+    ];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -60,8 +65,8 @@ const nextConfig = {
 
   images: {
     remotePatterns: supabaseImageHosts(),
-    // Bundled demo photography and local-mode uploads.
-    localPatterns: [{ pathname: "/demo/**" }, { pathname: "/media/**" }],
+    // Bundled Feisty™ and demo photography, and local-mode uploads.
+    localPatterns: [{ pathname: "/feisty/**" }, { pathname: "/demo/**" }, { pathname: "/media/**" }],
     deviceSizes: [360, 480, 640, 828, 1080, 1280, 1600, 1920],
     imageSizes: [64, 96, 128, 200, 256, 384],
     formats: ["image/webp"],
@@ -83,7 +88,8 @@ const nextConfig = {
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          framingHeader,
+          { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
+          ...framingHeaders,
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=(), payment=()",
@@ -98,7 +104,7 @@ const nextConfig = {
         headers: [
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
           { key: "X-Frame-Options", value: "DENY" },
-          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+          { key: "Content-Security-Policy", value: policy("'none'") },
         ],
       },
     ];

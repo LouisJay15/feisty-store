@@ -1,6 +1,6 @@
 "use client";
 
-import { Banknote, Landmark, Lock } from "lucide-react";
+import { Banknote, CreditCard, Landmark, Lock } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -13,6 +13,7 @@ import type { CartQuote } from "@/lib/domain/cart";
 import type { CheckoutErrors } from "@/lib/domain/checkout";
 import type { CheckoutMethod } from "@/lib/domain/settings";
 import { placeOrderAction } from "@/server/actions/storefront";
+import type { PayfastForm } from "@/server/payfast";
 import { CartLines } from "./CartLines";
 import { Receipt, ReceiptLine, ReceiptRule } from "./Receipt";
 import { useStore } from "./StoreProvider";
@@ -47,6 +48,8 @@ export function CheckoutForm({ formToken }: { formToken: string }) {
   const [method, setMethod] = useState<CheckoutMethod | null>(methods[0] ?? null);
   const [shippingId, setShippingId] = useState<string | null>(config.shippingMethods[0]?.id ?? null);
   const [fields, setFields] = useState<Fields>(EMPTY);
+  const [adult, setAdult] = useState(false);
+  const adultId = useId();
   const [errors, setErrors] = useState<CheckoutErrors>({});
   const [notice, setNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -97,6 +100,7 @@ export function CheckoutForm({ formToken }: { formToken: string }) {
       if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
       const result = await placeOrderAction({
         ...fields,
+        adult,
         method,
         shippingMethodId: shippingId ?? "",
         lines,
@@ -105,6 +109,11 @@ export function CheckoutForm({ formToken }: { formToken: string }) {
       });
       if (result.ok) {
         clearCart();
+        // A Payfast order is saved unpaid; the shopper now pays on Payfast's page.
+        if (result.payfast) {
+          goToPayfast(result.payfast);
+          return;
+        }
         router.push(result.orderUrl);
         return;
       }
@@ -132,6 +141,7 @@ export function CheckoutForm({ formToken }: { formToken: string }) {
     cod: <Banknote size={20} strokeWidth={1.6} />,
     bank_transfer: <Landmark size={20} strokeWidth={1.6} />,
     whatsapp: <WhatsAppIcon size={19} />,
+    payfast: <CreditCard size={20} strokeWidth={1.6} />,
   };
   const phoneOptional = method === "whatsapp";
 
@@ -297,6 +307,27 @@ export function CheckoutForm({ formToken }: { formToken: string }) {
         </Receipt>
 
         <input type="hidden" name="formToken" value={formToken} />
+        <div className="mt-5">
+          <label htmlFor={adultId} className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
+            <input
+              id={adultId}
+              type="checkbox"
+              name="adult"
+              checked={adult}
+              onChange={(event) => {
+                setAdult(event.target.checked);
+                setErrors((current) => ({ ...current, adult: undefined }));
+              }}
+              required
+              aria-invalid={errors.adult ? true : undefined}
+              aria-describedby={errors.adult ? `${adultId}-error` : undefined}
+              className="mt-0.5 size-4 shrink-0 accent-[var(--accent)]"
+              data-testid="adult-confirm"
+            />
+            <span>{t.checkout.adult}</span>
+          </label>
+          {errors.adult && <FieldError id={`${adultId}-error`} message={t.errors[errors.adult]} />}
+        </div>
         <button
           type="submit"
           disabled={submitting || !quote.orderable}
@@ -319,6 +350,22 @@ export function CheckoutForm({ formToken }: { formToken: string }) {
       </div>
     </form>
   );
+}
+
+/** Posts the signed form to Payfast, as Payfast's integration requires. */
+function goToPayfast(payment: PayfastForm) {
+  const form = document.createElement("form");
+  form.method = "post";
+  form.action = payment.action;
+  for (const [name, value] of payment.fields) {
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = name;
+    input.value = value;
+    form.append(input);
+  }
+  document.body.append(form);
+  form.submit();
 }
 
 function Step({ number, title, children }: { number: number; title: string; children: ReactNode }) {

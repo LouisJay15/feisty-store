@@ -138,7 +138,7 @@ export type OrderStatus =
   | "cancelled"
   | "discarded";
 
-export type PaymentMethod = "cod" | "bank_transfer" | "whatsapp";
+export type PaymentMethod = "cod" | "bank_transfer" | "whatsapp" | "payfast";
 export type PaymentStatus = "unpaid" | "paid" | "refunded";
 
 export type OrderItem = {

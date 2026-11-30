@@ -38,7 +38,13 @@ export function Footer({
   const { contact } = settings;
   const socials = SOCIAL.filter((entry) => settings.social[entry.key]);
   const methods = enabledCheckoutMethods(settings).map((method) =>
-    method === "cod" ? t.highlights.cod : method === "bank_transfer" ? t.highlights.bank : t.highlights.whatsapp,
+    method === "payfast"
+      ? t.highlights.payfast
+      : method === "cod"
+        ? t.highlights.cod
+        : method === "bank_transfer"
+          ? t.highlights.bank
+          : t.highlights.whatsapp,
   );
   const help = [
     { href: "/pages/about", label: t.footer.about, show: Boolean(settings.policies.about) },

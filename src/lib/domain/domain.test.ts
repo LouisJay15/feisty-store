@@ -69,8 +69,10 @@ describe("phone numbers", () => {
 
 describe("settings", () => {
   it("gives a brand-new store complete, working defaults", () => {
-    expect(DEFAULT_SETTINGS.store.name).toBe("My Store");
-    expect(DEFAULT_SETTINGS.store.currency).toBe("USD");
+    // This store is Feisty™: a blank store already carries its name, rand and colours.
+    expect(DEFAULT_SETTINGS.store.name).toBe("Feisty™");
+    expect(DEFAULT_SETTINGS.store.currency).toBe("ZAR");
+    expect(DEFAULT_SETTINGS.theme).toMatchObject({ accent: "#FF5FA8", fontPairing: "editorial" });
     expect(DEFAULT_SETTINGS.shipping.methods.length).toBeGreaterThan(0);
     expect(DEFAULT_SETTINGS.homepage.sections.length).toBeGreaterThan(0);
     expect(DEFAULT_SETTINGS.contact.whatsapp).toBe("");
@@ -89,7 +91,7 @@ describe("settings", () => {
     });
     expect(repaired.theme.accent).toBe("#123456");
     // The broken section falls back to defaults rather than taking the store down.
-    expect(repaired.store.currency).toBe("USD");
+    expect(repaired.store.currency).toBe("ZAR");
   });
 
   it("only accepts safe links", () => {

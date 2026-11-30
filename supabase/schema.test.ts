@@ -346,3 +346,135 @@ describe("the website's server (secret key)", () => {
     ).toMatch(/permission denied/);
   });
 });
+
+describe("Feisty™: Payfast payments", () => {
+  async function payfastOrder(total = 699): Promise<string> {
+    const result = await as("service_role", null, (tx) =>
+      tx.query<{ id: string }>(
+        `insert into public.orders (channel, status, payment_method, currency, items, subtotal, total, customer, access_token_hash)
+         values ('web', 'received', 'payfast', 'ZAR', '[{}]'::jsonb, $1, $1, '{"name":"A"}'::jsonb, 'pf-hash') returning id`,
+        [total],
+      ),
+    );
+    return result.rows[0].id;
+  }
+  const record = (id: string, amount: number, status = "COMPLETE") =>
+    as("service_role", null, (tx) =>
+      tx.query<{ result: string }>("select public.record_payfast_payment($1, $2, $3, '1234567') as result", [id, amount, status]),
+    ).then((rows) => rows.rows[0].result);
+  const paymentOf = async (id: string) =>
+    (await db.query<{ payment_status: string; events: { kind: string; by: string }[] }>(
+      "select payment_status, events from public.orders where id = $1",
+      [id],
+    )).rows[0];
+
+  it("marks a Payfast order paid once, and only for its own total", async () => {
+    const id = await payfastOrder(699);
+    expect(await record(id, 600)).toBe("amount-mismatch");
+    expect((await paymentOf(id)).payment_status).toBe("unpaid");
+    expect(await record(id, 699)).toBe("paid");
+    expect(await record(id, 699)).toBe("already-paid");
+    const order = await paymentOf(id);
+    expect(order.payment_status).toBe("paid");
+    expect(order.events.filter((event) => event.kind === "payment")).toHaveLength(1);
+    expect(order.events[0].by).toBe("payfast");
+  });
+
+  it("only notes a failed or cancelled payment, and never pays another kind of order", async () => {
+    const id = await payfastOrder(1299);
+    expect(await record(id, 1299, "CANCELLED")).toBe("noted");
+    expect((await paymentOf(id)).payment_status).toBe("unpaid");
+    const cod = await insertOrder("received", [{}]);
+    expect(await record(cod, 60)).toBe("wrong-method");
+    expect(await record("00000000-0000-4000-8000-0000000fffff", 60)).toBe("not-found");
+  });
+
+  it("can be called by the server only — not by shoppers, customers or admins", async () => {
+    const id = await payfastOrder(1999);
+    for (const [role, user] of [["anon", null], ["authenticated", SHOPPER], ["authenticated", ADMIN]] as const) {
+      expect(
+        await failure(as(role, user, (tx) => tx.query("select public.record_payfast_payment($1, 1999, 'COMPLETE', 'x')", [id]))),
+        `${role} ${user}`,
+      ).toMatch(/permission denied/);
+    }
+    expect((await paymentOf(id)).payment_status).toBe("unpaid");
+  });
+});
+
+describe("Feisty™: customers' own data", () => {
+  const OTHER = "00000000-0000-4000-8000-00000000b002";
+
+  beforeAll(async () => {
+    await db.query("insert into auth.users (id, email) values ($1, 'other@mail.example') on conflict do nothing", [OTHER]);
+    await db.query(
+      `insert into public.orders (channel, status, payment_method, currency, items, subtotal, total, customer, access_token_hash, customer_id, internal_note)
+       values ('web', 'received', 'payfast', 'ZAR', '[{}]', 699, 699, '{"name":"S"}', 'h-s', $1, 'seller-only note'),
+              ('web', 'received', 'payfast', 'ZAR', '[{}]', 1999, 1999, '{"name":"O"}', 'h-o', $2, '')`,
+      [SHOPPER, OTHER],
+    );
+  });
+
+  it("lets a customer see only their own orders, without the seller's notes or the link secret", async () => {
+    const mine = await as("authenticated", SHOPPER, (tx) => tx.query<Record<string, unknown>>("select * from public.my_orders()"));
+    expect(mine.rows).toHaveLength(1);
+    expect(mine.rows[0].total).toBe("699.00");
+    expect(Object.keys(mine.rows[0])).not.toContain("internal_note");
+    expect(Object.keys(mine.rows[0])).not.toContain("access_token_hash");
+    // Reading the table directly still shows a customer nothing.
+    await as("authenticated", SHOPPER, async (tx) => {
+      expect((await tx.query("select id from public.orders")).rows).toHaveLength(0);
+    });
+    expect(await failure(as("anon", null, (tx) => tx.query("select * from public.my_orders()")))).toMatch(/permission denied/);
+  });
+
+  it("keeps each profile private to its owner", async () => {
+    await as("authenticated", SHOPPER, (tx) => tx.query("insert into public.profiles (id, full_name) values ($1, 'Sam')", [SHOPPER]));
+    expect(
+      await failure(as("authenticated", SHOPPER, (tx) => tx.query("insert into public.profiles (id, full_name) values ($1, 'Fake')", [OTHER]))),
+    ).toMatch(/row-level security/);
+    await as("authenticated", OTHER, async (tx) => {
+      expect((await tx.query("select id from public.profiles")).rows).toHaveLength(0);
+      expect((await tx.query("update public.profiles set full_name = 'Hacked' returning id")).rows).toHaveLength(0);
+    });
+    await as("authenticated", ADMIN, async (tx) => {
+      expect((await tx.query("select id from public.profiles")).rows).toHaveLength(1);
+    });
+    expect(await failure(as("anon", null, (tx) => tx.query("select id from public.profiles")))).toMatch(/permission denied/);
+    expect(
+      await failure(as("authenticated", SHOPPER, (tx) => tx.query("delete from public.profiles where id = $1", [SHOPPER]))),
+    ).toMatch(/permission denied/);
+  });
+
+  it("keeps the catalog public and read-only", async () => {
+    await as("anon", null, async (tx) => {
+      expect((await tx.query("select id from public.products")).rows.length).toBeGreaterThan(0);
+    });
+    await as("authenticated", OTHER, async (tx) => {
+      expect((await tx.query("update public.products set name = 'Hacked' returning id")).rows).toHaveLength(0);
+      expect((await tx.query("delete from public.products returning id")).rows).toHaveLength(0);
+    });
+  });
+});
+
+describe("Feisty™: rate limits", () => {
+  const key = "a".repeat(64);
+  const hit = () =>
+    as("service_role", null, (tx) => tx.query<{ ok: boolean }>("select public.hit_rate_limit($1, 3, 600) as ok", [key])).then(
+      (rows) => rows.rows[0].ok,
+    );
+
+  it("counts attempts per window and refuses the ones over the limit", async () => {
+    expect([await hit(), await hit(), await hit(), await hit()]).toEqual([true, true, true, false]);
+    await db.query("update public.rate_limits set window_started_at = now() - interval '11 minutes' where key_hash = $1", [key]);
+    expect(await hit()).toBe(true);
+  });
+
+  it("is closed to everyone but the server", async () => {
+    for (const [role, user] of [["anon", null], ["authenticated", SHOPPER]] as const) {
+      expect(await failure(as(role, user, (tx) => tx.query("select * from public.rate_limits")))).toMatch(/permission denied/);
+      expect(
+        await failure(as(role, user, (tx) => tx.query("select public.hit_rate_limit($1, 1, 1)", ["b".repeat(64)]))),
+      ).toMatch(/permission denied/);
+    }
+  });
+});

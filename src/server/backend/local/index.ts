@@ -17,6 +17,7 @@ import {
   type AuthApi,
   type Backend,
   type GroupingKind,
+  type PayfastRecordResult,
   type PublicApi,
   type StoredOrder,
 } from "../types";
@@ -148,6 +149,43 @@ const publicApi: PublicApi = {
       order.updatedAt = stamp;
       order.events.push({ at: stamp, kind: "status", from: "prepared", to: "opened", by: "customer" });
       return true;
+    });
+  },
+
+  async paymentTarget(id) {
+    const order = (await readData()).orders.find((candidate) => candidate.id === id);
+    return order ? { id: order.id, total: order.total, paymentMethod: order.paymentMethod } : null;
+  },
+
+  // The same rules as record_payfast_payment in the database.
+  async recordPayfastPayment({ orderId, amount, paymentStatus, pfPaymentId }) {
+    return updateData((data): PayfastRecordResult => {
+      const order = data.orders.find((candidate) => candidate.id === orderId);
+      if (!order) return "not-found";
+      if (order.paymentMethod !== "payfast") return "wrong-method";
+      if (!Number.isFinite(amount) || Math.abs(order.total - amount) > 0.01) return "amount-mismatch";
+      const stamp = now();
+      if (paymentStatus === "COMPLETE") {
+        if (order.paymentStatus === "paid") return "already-paid";
+        if (order.paymentStatus !== "unpaid") return "not-unpaid";
+        order.paymentStatus = "paid";
+        order.updatedAt = stamp;
+        const reference = pfPaymentId.replace(/[^A-Za-z0-9-]/g, "").slice(0, 40);
+        order.events.push({
+          at: stamp,
+          kind: "payment",
+          from: "unpaid",
+          to: "paid",
+          by: "payfast",
+          note: `Paid with Payfast (payment ${reference}), verified with Payfast.`,
+        });
+        return "paid";
+      }
+      if (order.paymentStatus === "unpaid") {
+        order.updatedAt = stamp;
+        order.events.push({ at: stamp, kind: "note", by: "payfast", note: `Payfast reported this payment as ${paymentStatus}.` });
+      }
+      return "noted";
     });
   },
 };

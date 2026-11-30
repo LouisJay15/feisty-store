@@ -89,6 +89,7 @@ export async function placeOrder(page: Page, method: Method, { name = TEST_CUSTO
     await page.getByLabel("Street and number").fill("1 Example Street");
     await page.getByLabel("City").fill("Testville");
   }
+  await page.getByTestId("adult-confirm").check();
   await page.getByTestId("place-order").click();
   await page.waitForURL(/\/orders\/[0-9a-f-]{36}\?key=/);
   return {

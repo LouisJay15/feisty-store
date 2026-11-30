@@ -4,6 +4,7 @@ import type { StoreSettings } from "@/lib/domain/settings";
 import type { CatalogData } from "@/lib/domain/types";
 import { getBackend } from "@/server/backend";
 import { catalogCacheSeconds } from "@/server/env";
+import { payfastConfig } from "@/server/payfast";
 
 /**
  * ===========================================================================
@@ -36,7 +37,10 @@ async function loadFresh(): Promise<StorefrontData> {
     backend.public.loadSettings(),
     backend.public.loadCatalog(),
   ]);
-  return { settings, catalog };
+  // Payfast is offered only when the server has its keys, whatever the
+  // dashboard says: a shopper is never sent to a payment that cannot work.
+  const payfast = settings.checkout.payfast && payfastConfig() !== null;
+  return { settings: { ...settings, checkout: { ...settings.checkout, payfast } }, catalog };
 }
 
 async function loadShared(): Promise<StorefrontData> {

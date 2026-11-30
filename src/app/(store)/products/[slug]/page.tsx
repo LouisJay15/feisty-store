@@ -1,4 +1,4 @@
-import { Banknote, Landmark, Truck } from "lucide-react";
+import { Banknote, CreditCard, Landmark, Truck } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -207,7 +207,9 @@ export default async function ProductPage({ params, searchParams }: Props) {
                 )}
                 {methods.map((method) => (
                   <li key={method} className="flex gap-3">
-                    {method === "cod" ? (
+                    {method === "payfast" ? (
+                      <CreditCard size={18} strokeWidth={1.6} className="mt-0.5 shrink-0" />
+                    ) : method === "cod" ? (
                       <Banknote size={18} strokeWidth={1.6} className="mt-0.5 shrink-0" />
                     ) : method === "bank_transfer" ? (
                       <Landmark size={18} strokeWidth={1.6} className="mt-0.5 shrink-0" />
@@ -215,7 +217,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
                       <WhatsAppIcon size={17} className="mt-0.5 shrink-0" />
                     )}
                     <span>
-                      {method === "cod" ? t.highlights.cod : method === "bank_transfer" ? t.highlights.bank : t.highlights.whatsapp}
+                      {method === "payfast" ? t.highlights.payfast : method === "cod" ? t.highlights.cod : method === "bank_transfer" ? t.highlights.bank : t.highlights.whatsapp}
                     </span>
                   </li>
                 ))}

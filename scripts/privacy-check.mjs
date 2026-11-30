@@ -116,7 +116,7 @@ function projectFiles() {
       .split("\0")
       .filter(Boolean);
   } catch {
-    const skipDirs = [".git", "node_modules", ".next", ".data", ".data-backups", ".privacy", "playwright-report", "test-results"];
+    const skipDirs = [".git", "node_modules", ".next", ".netlify", ".data", ".data-backups", ".privacy", "playwright-report", "test-results"];
     const skipPaths = ["tests/.artifacts", "supabase/.temp", "supabase/.branches"];
     const out = [];
     const walk = (dir) => {
@@ -191,7 +191,10 @@ function builtInChecks(file, lines) {
     if (/NEXT_PUBLIC_[A-Z0-9_]*(SECRET|SERVICE_ROLE|PASSWORD|PRIVATE)/.test(line)) {
       report("error", file, at, "a secret named NEXT_PUBLIC_… would be sent to every browser");
     }
-    if (file === ".env.example" && /^(SUPABASE_SECRET_KEY|SUPABASE_SERVICE_ROLE_KEY|SESSION_SECRET|ADMIN_SETUP_TOKEN)=\S/.test(line)) {
+    if (
+      file === ".env.example" &&
+      /^(SUPABASE_SECRET_KEY|SUPABASE_SERVICE_ROLE_KEY|SESSION_SECRET|ADMIN_SETUP_TOKEN|PAYFAST_MERCHANT_KEY|PAYFAST_PASSPHRASE)=\S/.test(line)
+    ) {
       report("error", file, at, "the template must not contain a real secret");
     }
     for (const match of line.matchAll(/(?:wa\.me\/|api\.whatsapp\.com\/send\?phone=|whatsapp:\/\/send\?phone=)\+?(\d{6,})/g)) {

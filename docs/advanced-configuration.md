@@ -18,6 +18,7 @@ All settings are read in one place: [`src/server/env.ts`](../src/server/env.ts).
 | `CATALOG_CACHE_SECONDS` | `30` | How long each server reuses the loaded catalog. Saving in the dashboard refreshes it immediately on that server; `0` always reads fresh (the tests use this). |
 | `STORE_BACKEND` | automatic | `supabase` or `local`. Automatic means Supabase as soon as any Supabase setting is present, otherwise the local store in development. Set `local` to run the local store in production on purpose (see below). |
 | `STORE_DATA_DIR` | `./.data` | Local store only: the folder for its data file and uploads. |
+| `STORE_SEED` | `feisty` | Local store only: what a brand-new local store starts as. `halden-demo` starts Halden's 30-product sample store instead; the end-to-end tests set it. Never set it on Hostinger. |
 | `ADMIN_SETUP_TOKEN` | — | Local store only: the one-time code `/admin/setup` asks for in production before it creates the owner account. In development, setting it makes the setup screen ask for it too. |
 | `PUBLIC_DEMO_MODE` | off | `true` only for a public demo of a store — see below. Never on a real store. |
 

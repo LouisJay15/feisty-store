@@ -1,7 +1,8 @@
 import "server-only";
 import { demoLocalData } from "@/lib/demo/seed";
+import { feistyLocalData } from "@/lib/feisty/seed";
 import { withDemoOrders } from "@/server/demo/orders";
-import { backendKind, backendProblem, publicDemoMode } from "@/server/env";
+import { backendKind, backendProblem, localSeedKind, publicDemoMode } from "@/server/env";
 import { registerSeed } from "./local/db";
 import { createLocalBackend } from "./local";
 import { createSupabaseBackend } from "./supabase";
@@ -28,9 +29,9 @@ export function getBackend(): Backend {
     if (kind === "supabase") {
       backend = createSupabaseBackend();
     } else {
-      // A brand-new local store starts as the demo store, so `npm run dev`
-      // opens onto a real-looking shop. "Remove demo content" empties it.
-      registerSeed(demoLocalData);
+      // A brand-new local store starts as the Feisty™ shop, so `npm run dev`
+      // opens onto the real catalog even before Supabase is connected.
+      registerSeed(localSeedKind() === "halden-demo" ? demoLocalData : feistyLocalData);
       backend = createLocalBackend();
     }
     // Public demo: shop orders stay in the shopper's browser and never reach the database.

@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import type { PostgrestError, SupabaseClient } from "@supabase/supabase-js";
 import { ORDER_STATUSES } from "@/lib/domain/orders";
 import { parseSettings } from "@/lib/domain/settings";
-import type { Grouping, OrderStatus, Product } from "@/lib/domain/types";
+import type { Grouping, OrderStatus, PaymentMethod, Product } from "@/lib/domain/types";
 import { supabaseConfig, type SupabaseConfig } from "@/server/env";
 import {
   ConflictError,
@@ -13,6 +13,7 @@ import {
   type AuthApi,
   type Backend,
   type GroupingKind,
+  type PayfastRecordResult,
   type PublicApi,
 } from "../types";
 import { anonClient, isolatedClient, serviceClient, sessionClient } from "./clients";
@@ -128,6 +129,29 @@ function publicApi(config: SupabaseConfig): PublicApi {
       });
       if (error) fail(error, "Updating the order");
       return Boolean(data);
+    },
+
+    async paymentTarget(id) {
+      const { data, error } = await serviceClient(config)
+        .from("orders")
+        .select("id, total, payment_method")
+        .eq("id", id)
+        .maybeSingle();
+      if (error) fail(error, "Loading the order");
+      return data
+        ? { id: data.id as string, total: Number(data.total), paymentMethod: data.payment_method as PaymentMethod }
+        : null;
+    },
+
+    async recordPayfastPayment({ orderId, amount, paymentStatus, pfPaymentId }) {
+      const { data, error } = await serviceClient(config).rpc("record_payfast_payment", {
+        p_order_id: orderId,
+        p_amount: amount,
+        p_payment_status: paymentStatus,
+        p_pf_payment_id: pfPaymentId,
+      });
+      if (error) fail(error, "Recording the payment");
+      return data as PayfastRecordResult;
     },
   };
 }

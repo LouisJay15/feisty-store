@@ -21,7 +21,7 @@ import type { Order, OrderEvent, OrderItem } from "./types";
  *  already carries it).
  */
 
-export const CHECKOUT_METHODS = ["cod", "bank_transfer", "whatsapp"] as const;
+export const CHECKOUT_METHODS = ["cod", "bank_transfer", "whatsapp", "payfast"] as const;
 
 const field = (max: number) => z.string().trim().max(max, "too_long").default("");
 
@@ -40,6 +40,8 @@ export const checkoutSchema = z.object({
   postalCode: field(20),
   country: field(60),
   note: field(500),
+  /** "I am 18 or older" — every Feisty order needs it (Terms, clause 3.1). */
+  adult: z.boolean().default(false),
   lines: z
     .array(
       z.object({
@@ -64,6 +66,7 @@ export type CheckoutErrorCode =
   | "email_invalid"
   | "address_required"
   | "city_required"
+  | "adult_required"
   | "too_long"
   | "cart_empty"
   | "cart_too_large"
@@ -108,6 +111,10 @@ export function checkoutErrors(
     if (input.city === "") errors.city = "city_required";
   }
 
+  // The kits hold pepper spray and a taser, and the Terms only let adults
+  // buy: no order — website or WhatsApp — without the shopper confirming it.
+  if (input.adult !== true) errors.adult = "adult_required";
+
   if (!quote.orderable) errors.form = "cart_empty";
   else if (quote.hasIssues) errors.form = "cart_changed";
 
@@ -117,6 +124,9 @@ export function checkoutErrors(
 /* -------------------------------------------------------------- the order */
 
 export type NewOrder = Omit<Order, "id" | "number" | "createdAt" | "updatedAt">;
+
+/** Kept on the order's history, so the seller can show the shopper confirmed their age. */
+export const ADULT_CONFIRMED_NOTE = "The shopper confirmed they are 18 or older.";
 
 export function buildOrder(
   input: CheckoutInput,
@@ -151,13 +161,16 @@ export function buildOrder(
       ? options.whatsappConfigured
         ? "WhatsApp order message prepared for the shopper."
         : "WhatsApp order message prepared as a preview only — no WhatsApp number is configured, so it could not be sent."
-      : "Order submitted on the website.",
+      : input.method === "payfast"
+        ? "Order submitted on the website; the shopper was sent to Payfast to pay."
+        : "Order submitted on the website.",
   };
+  if (input.adult) created.note = `${created.note} ${ADULT_CONFIRMED_NOTE}`;
 
   return {
     channel: isWhatsApp ? "whatsapp" : "web",
     status: isWhatsApp ? "prepared" : "received",
-    paymentMethod: isWhatsApp ? "whatsapp" : input.method === "bank_transfer" ? "bank_transfer" : "cod",
+    paymentMethod: input.method,
     paymentStatus: "unpaid",
     currency: settings.store.currency,
     items,

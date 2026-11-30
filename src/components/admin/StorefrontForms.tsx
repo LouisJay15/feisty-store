@@ -66,7 +66,7 @@ export function ThemePanel({ storeName, sample }: { storeName: string; sample: P
   const form = useSettingsDraft({
     read: (settings) => settings.theme,
     write: (draft) => ({ section: "theme", value: draft }),
-    validate: (draft) => (isHex(draft.accent) ? {} : { accent: "Use a 6-digit hex colour like #0F4C5C" }),
+    validate: (draft) => (isHex(draft.accent) ? {} : { accent: "Use a 6-digit hex colour like #FF5FA8" }),
     saved: "Theme saved",
   });
   const { draft, patch, errors } = form;
@@ -77,7 +77,7 @@ export function ThemePanel({ storeName, sample }: { storeName: string; sample: P
     setHexText(draft.accent);
   }
   const preset = ACCENT_PRESETS.find((candidate) => candidate.value.toLowerCase() === draft.accent.toLowerCase());
-  const previewTheme = isHex(draft.accent) ? draft : { ...draft, accent: "#0F4C5C" };
+  const previewTheme = isHex(draft.accent) ? draft : { ...draft, accent: "#FF5FA8" };
 
   return (
     <SettingsPanel
@@ -121,7 +121,7 @@ export function ThemePanel({ storeName, sample }: { storeName: string; sample: P
               >
                 <input
                   type="color"
-                  value={isHex(draft.accent) ? draft.accent : "#0F4C5C"}
+                  value={isHex(draft.accent) ? draft.accent : "#FF5FA8"}
                   onChange={(event) => patch({ accent: event.target.value.toUpperCase() })}
                   className="size-7 cursor-pointer rounded-full border-0 bg-transparent p-0 [&::-webkit-color-swatch]:rounded-full [&::-webkit-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0"
                   aria-label="Pick a custom colour"
@@ -145,7 +145,7 @@ export function ThemePanel({ storeName, sample }: { storeName: string; sample: P
             />
             {isHex(draft.accent) && accentText(draft.accent) !== draft.accent && (
               <p className="mt-2 text-xs text-ink-3">
-                A light colour: it fills buttons and badges, while links and small text use dark ink so they stay readable.
+                A dark colour: it fills buttons and badges, while links and sale prices use white so they stay readable on the purple pages.
               </p>
             )}
           </fieldset>

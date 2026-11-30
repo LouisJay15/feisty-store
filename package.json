@@ -1,8 +1,8 @@
 {
-  "name": "halden-ecommerce-starter",
+  "name": "feisty-store",
   "version": "1.0.0",
   "private": true,
-  "description": "Halden: a customizable e-commerce starter with a storefront, a real admin dashboard, and WhatsApp and pay-on-delivery checkout. Next.js + Supabase.",
+  "description": "Feisty™ by Winona Thompson: personal safety kits for women. Storefront, admin dashboard and 18+ checkout, built on the Halden starter (Next.js + Supabase).",
   "engines": {
     "node": ">=20.9.0"
   },
@@ -13,6 +13,7 @@
     "setup": "node scripts/setup.mjs",
     "db:migrate": "node scripts/db-migrate.mjs",
     "db:seed": "node --conditions=react-server --import tsx scripts/seed.mts",
+    "db:seed:feisty": "node --conditions=react-server --import tsx scripts/seed-feisty.mts",
     "db:check": "node scripts/check-supabase.mjs",
     "admin:create": "node scripts/create-admin.mjs",
     "demo:reset": "node scripts/reset-local-store.mjs",
@@ -28,7 +29,7 @@
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.117.3",
     "lucide-react": "1.56.0",
-    "next": "16.4.3",
+    "next": "16.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "server-only": "0.0.1",
@@ -36,13 +37,14 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.5.9",
+    "@netlify/plugin-nextjs": "5.16.9",
     "@playwright/test": "1.64.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.3",
+    "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
     "tsx": "4.23.15",
     "typescript": "^5",

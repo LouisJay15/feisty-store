@@ -1,0 +1,39 @@
+# Netlify: how the Feisty™ store builds and runs (free plan is enough).
+# Setup steps and the environment variables to add: docs/feisty.md.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# Netlify's official Next.js runtime (the OpenNext adapter), pinned in
+# package.json so every deploy builds with the same version.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# netlify/functions: the daily Supabase keep-alive (a scheduled function).
+[functions]
+  directory = "netlify/functions"
+
+# Security headers for everything Netlify serves. next.config.mjs sends the
+# same ones on the pages the Next.js runtime renders.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Content-Security-Policy = "base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
+
+# The dashboard: never framed, never indexed.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Robots-Tag = "noindex, nofollow"
+    Content-Security-Policy = "base-uri 'self'; object-src 'none'; frame-ancestors 'none'"

@@ -12,10 +12,11 @@ import {
 } from "@/lib/domain/checkout";
 import { isWhatsAppConfigured } from "@/lib/domain/settings";
 import { getBackend } from "@/server/backend";
+import { payfastConfig, paymentForm, type PayfastForm } from "@/server/payfast";
 import { randomToken, sha256 } from "@/server/crypto";
 import { checkFormToken } from "@/server/form-token";
 import { rateLimit } from "@/server/rate-limit";
-import { clientAddress } from "@/server/request";
+import { clientAddress, siteOrigin } from "@/server/request";
 import { getStorefront, getStorefrontFresh } from "@/server/storefront";
 
 /**
@@ -59,7 +60,8 @@ export async function searchAction(query: unknown): Promise<SearchHit[]> {
 }
 
 export type PlaceOrderResult =
-  | { ok: true; orderUrl: string }
+  /** `payfast`: the signed form that takes the shopper to Payfast to pay. */
+  | { ok: true; orderUrl: string; payfast?: PayfastForm }
   | { ok: false; errors: CheckoutErrors; message?: "rate_limited" | "failed" | "cart_changed"; quote?: CartQuote };
 
 export async function placeOrderAction(raw: Record<string, unknown>): Promise<PlaceOrderResult> {
@@ -70,7 +72,7 @@ export async function placeOrderAction(raw: Record<string, unknown>): Promise<Pl
   if (!(await checkFormToken(raw.formToken))) {
     return { ok: false, errors: {}, message: "failed" };
   }
-  const limit = rateLimit(`order:${await clientAddress()}`, 6, 10 * 60 * 1000);
+  const limit = await rateLimit(`order:${await clientAddress()}`, 6, 10 * 60 * 1000);
   if (!limit.ok) return { ok: false, errors: {}, message: "rate_limited" };
 
   const parsed = checkoutSchema.safeParse(raw);
@@ -104,7 +106,14 @@ export async function placeOrderAction(raw: Record<string, unknown>): Promise<Pl
   const token = randomToken();
   try {
     const created = await getBackend().public.createOrder(order, sha256(token));
-    return { ok: true, orderUrl: `/orders/${created.id}?key=${token}` };
+    const orderUrl = `/orders/${created.id}?key=${token}`;
+    const config = input.method === "payfast" ? payfastConfig() : null;
+    if (!config) return { ok: true, orderUrl };
+    const payfast = paymentForm(
+      { id: created.id, number: created.number, total: order.total, customer: order.customer },
+      { origin: await siteOrigin(settings), accessToken: token, storeName: settings.store.name, config },
+    );
+    return { ok: true, orderUrl, payfast };
   } catch (error) {
     console.error("[checkout] order could not be saved:", error);
     return { ok: false, errors: {}, message: "failed" };

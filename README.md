@@ -1,10 +1,24 @@
-# Halden — e-commerce starter
+# Feisty™ — personal safety kits for women
 
-A complete small-business shop you can make your own: a fast storefront, a real admin dashboard, and checkout by **WhatsApp**, **cash on delivery** or **bank transfer** — for any kind of product. Next.js 16, React 19, Tailwind CSS 4 and Supabase.
+The Feisty™ shop by Winona Thompson: the three Feisty™ kits, an admin dashboard, Payfast payments and an 18+ checkout, in Feisty's dark purple, Feisty Pink and Cormorant Garamond. Built on the **Halden** e-commerce starter (Next.js 16, React 19, Tailwind CSS 4 and Supabase), hosted on **Netlify**.
+
+**Running the Feisty™ store: start with [docs/feisty.md](docs/feisty.md)** — deploying on Netlify and the environment variables to set there, the Supabase steps (migration, loading the kits), Payfast, security, and what is still waiting on Winona.
+
+- **Hosting:** Netlify (free plan), configured by `netlify.toml` with Netlify's official Next.js runtime. Not Hostinger: skip the Hostinger sections in the starter's guide below.
+- **Supabase keep-alive:** Supabase pauses free projects after about a week without activity. A Netlify scheduled function (`netlify/functions/supabase-keepalive.mts`) reads one public row from the store's database once a day so that never happens. It needs no setup; its runs show under Netlify → *Logs → Functions*.
+- **Secrets** go only in Netlify's environment variables and your local `.env.local` — never in GitHub. `.env.example` lists every setting with placeholders.
+
+The rest of this README is the Halden starter's own guide (local setup, Supabase, the dashboard). Its Supabase and dashboard parts apply unchanged.
+
+---
+
+## About the Halden starter
+
+A complete small-business shop you can make your own: a fast storefront, a real admin dashboard, and checkout by **WhatsApp**, **cash on delivery** or **bank transfer** — for any kind of product.
 
 Everything an owner changes day to day — products, photos, categories, prices, stock, delivery options, payment methods, the WhatsApp number, colours, fonts and the homepage — is edited in the dashboard. No code changes, no redeploys.
 
-It opens as **Halden**, a fictional demo store with 30 products, so you can try everything before adding your own. One click removes the demo.
+The starter ships **Halden**, a fictional 30-product sample store. In this repository a new store opens as Feisty™ instead, and `npm run db:seed:feisty` replaces Halden's sample products in a Supabase store that already has them.
 
 ---
 

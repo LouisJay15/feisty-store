@@ -13,6 +13,7 @@ import { SettingsProvider } from "@/components/admin/settings-kit";
 import { PageHeader } from "@/components/admin/ui";
 import { requireAdmin } from "@/server/admin";
 import { getBackend } from "@/server/backend";
+import { payfastConfig } from "@/server/payfast";
 
 export const metadata: Metadata = { title: "Settings" };
 
@@ -55,7 +56,7 @@ export default async function SettingsPage() {
           <div className="min-w-0 space-y-6">
             <StorePanel />
             <ContactPanel />
-            <CheckoutPanel />
+            <CheckoutPanel payfast={payfastStatus()} />
             <DeliveryPanel />
             <PoliciesPanel />
             <SocialPanel />
@@ -66,4 +67,10 @@ export default async function SettingsPage() {
       </div>
     </>
   );
+}
+
+/** Whether the server has Payfast's keys — never the keys themselves. */
+function payfastStatus(): "live" | "sandbox" | "missing" {
+  const config = payfastConfig();
+  return !config ? "missing" : config.sandbox ? "sandbox" : "live";
 }

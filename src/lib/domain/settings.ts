@@ -171,7 +171,7 @@ export const CORNER_STYLES = ["sharp", "soft", "round"] as const;
 export const settingsSchema = z.object({
   store: z
     .object({
-      name: z.string().trim().min(1, "Your store needs a name").max(60).default("My Store"),
+      name: z.string().trim().min(1, "Your store needs a name").max(60).default("Feisty™"),
       tagline: text(120),
       description: text(500),
       logoUrl: imageUrlSchema.default(""),
@@ -181,7 +181,7 @@ export const settingsSchema = z.object({
         .trim()
         .toUpperCase()
         .refine(isSupportedCurrency, "Unknown currency code")
-        .default("USD"),
+        .default("ZAR"),
       /** Canonical address used in shared links. Blank = the address in use. */
       siteUrl: optionalUrl,
     })
@@ -227,6 +227,8 @@ export const settingsSchema = z.object({
       whatsapp: z.boolean().default(true),
       cashOnDelivery: z.boolean().default(true),
       bankTransfer: z.boolean().default(false),
+      /** Card and instant EFT through Payfast — offered only when the server has its keys. */
+      payfast: z.boolean().default(false),
       /** Account name, IBAN, reference to use… shown after the order. */
       bankTransferInstructions: text(1000),
       /** Shown on the confirmation page, e.g. "We call within 24 hours." */
@@ -257,8 +259,9 @@ export const settingsSchema = z.object({
 
   theme: z
     .object({
-      accent: hexColor.default("#0F4C5C"),
-      fontPairing: z.enum(FONT_PAIRINGS).default("signage"),
+      // Feisty™: Feisty Pink, with Cormorant Garamond headings.
+      accent: hexColor.default("#FF5FA8"),
+      fontPairing: z.enum(FONT_PAIRINGS).default("editorial"),
       corners: z.enum(CORNER_STYLES).default("soft"),
     })
     .prefault({}),
@@ -336,11 +339,12 @@ export function isWhatsAppConfigured(settings: StoreSettings): boolean {
   return isValidWhatsAppNumber(settings.contact.whatsapp);
 }
 
-export type CheckoutMethod = "whatsapp" | "cod" | "bank_transfer";
+export type CheckoutMethod = "whatsapp" | "cod" | "bank_transfer" | "payfast";
 
 /** The checkout methods a shopper is offered, in display order. */
 export function enabledCheckoutMethods(settings: StoreSettings): CheckoutMethod[] {
   const methods: CheckoutMethod[] = [];
+  if (settings.checkout.payfast) methods.push("payfast");
   if (settings.checkout.cashOnDelivery) methods.push("cod");
   if (settings.checkout.bankTransfer) methods.push("bank_transfer");
   if (settings.checkout.whatsapp) methods.push("whatsapp");

@@ -1,10 +1,20 @@
-# Halden — e-commerce starter
+# Feisty™ — personal safety kits for women
 
-A complete small-business shop you can make your own: a fast storefront, a real admin dashboard, and checkout by **WhatsApp**, **cash on delivery** or **bank transfer** — for any kind of product. Next.js 16, React 19, Tailwind CSS 4 and Supabase.
+The Feisty™ shop by Winona Thompson: the three Feisty™ kits, an admin dashboard, and an 18+ checkout, in Feisty's dark purple, Feisty Pink and Cormorant Garamond. Built on the **Halden** e-commerce starter (Next.js 16, React 19, Tailwind CSS 4 and Supabase).
+
+**Running the Feisty™ store: start with [docs/feisty.md](docs/feisty.md)** — what is in the store, the one command that loads the kits into Supabase, how payment works today and the Payfast plan, and what is still waiting on Winona.
+
+The rest of this README is the Halden starter's own guide (setup, Hostinger, the dashboard), which applies unchanged.
+
+---
+
+## About the Halden starter
+
+A complete small-business shop you can make your own: a fast storefront, a real admin dashboard, and checkout by **WhatsApp**, **cash on delivery** or **bank transfer** — for any kind of product.
 
 Everything an owner changes day to day — products, photos, categories, prices, stock, delivery options, payment methods, the WhatsApp number, colours, fonts and the homepage — is edited in the dashboard. No code changes, no redeploys.
 
-It opens as **Halden**, a fictional demo store with 30 products, so you can try everything before adding your own. One click removes the demo.
+The starter ships **Halden**, a fictional 30-product sample store. In this repository a new store opens as Feisty™ instead, and `npm run db:seed:feisty` replaces Halden's sample products in a Supabase store that already has them.
 
 ---
 

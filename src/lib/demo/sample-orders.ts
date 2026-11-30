@@ -67,6 +67,7 @@ export function sampleOrders(catalog: CatalogData, settings: StoreSettings, now:
       postalCode: "",
       country: "",
       note: "",
+      adult: true,
       lines,
     };
     const order = buildOrder(input, quote, settings, created, { whatsappConfigured: isWhatsAppConfigured(settings) });

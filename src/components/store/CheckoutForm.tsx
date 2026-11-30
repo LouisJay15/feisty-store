@@ -47,6 +47,8 @@ export function CheckoutForm({ formToken }: { formToken: string }) {
   const [method, setMethod] = useState<CheckoutMethod | null>(methods[0] ?? null);
   const [shippingId, setShippingId] = useState<string | null>(config.shippingMethods[0]?.id ?? null);
   const [fields, setFields] = useState<Fields>(EMPTY);
+  const [adult, setAdult] = useState(false);
+  const adultId = useId();
   const [errors, setErrors] = useState<CheckoutErrors>({});
   const [notice, setNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -97,6 +99,7 @@ export function CheckoutForm({ formToken }: { formToken: string }) {
       if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
       const result = await placeOrderAction({
         ...fields,
+        adult,
         method,
         shippingMethodId: shippingId ?? "",
         lines,
@@ -297,6 +300,27 @@ export function CheckoutForm({ formToken }: { formToken: string }) {
         </Receipt>
 
         <input type="hidden" name="formToken" value={formToken} />
+        <div className="mt-5">
+          <label htmlFor={adultId} className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
+            <input
+              id={adultId}
+              type="checkbox"
+              name="adult"
+              checked={adult}
+              onChange={(event) => {
+                setAdult(event.target.checked);
+                setErrors((current) => ({ ...current, adult: undefined }));
+              }}
+              required
+              aria-invalid={errors.adult ? true : undefined}
+              aria-describedby={errors.adult ? `${adultId}-error` : undefined}
+              className="mt-0.5 size-4 shrink-0 accent-[var(--accent)]"
+              data-testid="adult-confirm"
+            />
+            <span>{t.checkout.adult}</span>
+          </label>
+          {errors.adult && <FieldError id={`${adultId}-error`} message={t.errors[errors.adult]} />}
+        </div>
         <button
           type="submit"
           disabled={submitting || !quote.orderable}

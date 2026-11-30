@@ -185,6 +185,7 @@ export const en = {
     whatsappDemo: "Demo: this store hasn't connected a WhatsApp number, so the message will be shown instead of sent.",
     submitting: "Sending…",
     privacy: "We use these details only to process and deliver your order.",
+    adult: "I confirm I am 18 or older and may lawfully own the products in my order.",
     noMethods: "Ordering is not available right now. Please contact the store.",
     cartChanged: "Your bag changed while you were checking out. Review the updates below, then try again.",
     rateLimited: "Too many attempts. Please wait a moment and try again.",
@@ -205,6 +206,7 @@ export const en = {
     cart_empty: "Your bag is empty.",
     cart_too_large: "Your bag has too many lines.",
     cart_changed: "Your bag changed. Review it and try again.",
+    adult_required: "Confirm that you are 18 or older to order.",
   } satisfies Record<CheckoutErrorCode, string>,
   order: {
     thanks: "Thank you — your order request is in",

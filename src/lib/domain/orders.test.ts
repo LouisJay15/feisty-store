@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseCartLines, quoteCart } from "./cart";
-import { buildOrder, checkoutErrors, checkoutSchema, isPlausiblePhone } from "./checkout";
+import { ADULT_CONFIRMED_NOTE, buildOrder, checkoutErrors, checkoutSchema, isPlausiblePhone } from "./checkout";
 import { product, tee, variant } from "./fixtures.test-utils";
 import {
   canTransition,
@@ -93,6 +93,7 @@ describe("checkout", () => {
     phone: "+44 7700 900199",
     line1: "12 Sample Street",
     city: "Springfield",
+    adult: true,
     lines: [{ productId: "mug", variantId: "mug-v", quantity: 2 }],
   };
 
@@ -130,6 +131,24 @@ describe("checkout", () => {
     const errors = checkoutErrors(bank, settings, changed);
     expect(errors.method).toBe("method_disabled");
     expect(errors.form).toBe("cart_changed");
+  });
+
+  it("refuses every order until the shopper confirms they are 18 or older", () => {
+    for (const method of ["cod", "bank_transfer", "whatsapp"] as const) {
+      const input = checkoutSchema.parse({ ...valid, method, adult: undefined });
+      expect(input.adult).toBe(false);
+      const quote = quoteCart(input.lines, [mug], settings, "standard");
+      expect(checkoutErrors(input, settings, quote).adult).toBe("adult_required");
+    }
+    // A string from a tampered request is not a confirmation.
+    expect(checkoutSchema.safeParse({ ...valid, adult: "yes" }).success).toBe(false);
+  });
+
+  it("records the age confirmation on the order's history", () => {
+    const input = checkoutSchema.parse(valid);
+    const quote = quoteCart(input.lines, [mug], settings, "standard");
+    const order = buildOrder(input, quote, settings, new Date(), { whatsappConfigured: true });
+    expect(order.events[0].note).toContain(ADULT_CONFIRMED_NOTE);
   });
 
   it("recognises plausible phone numbers", () => {

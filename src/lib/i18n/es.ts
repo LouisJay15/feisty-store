@@ -171,6 +171,7 @@ export const es: Dictionary = {
     whatsappDemo: "Demo: esta tienda no ha conectado un número de WhatsApp, así que el mensaje se mostrará en lugar de enviarse.",
     submitting: "Enviando…",
     privacy: "Usamos estos datos solo para gestionar y entregar tu pedido.",
+    adult: "Confirmo que tengo 18 años o más y que puedo poseer legalmente los productos de mi pedido.",
     noMethods: "Ahora mismo no se pueden hacer pedidos. Contacta con la tienda.",
     cartChanged: "Tu cesta cambió mientras finalizabas el pedido. Revisa los cambios y vuelve a intentarlo.",
     rateLimited: "Demasiados intentos. Espera un momento y vuelve a intentarlo.",
@@ -191,6 +192,7 @@ export const es: Dictionary = {
     cart_empty: "Tu cesta está vacía.",
     cart_too_large: "Tu cesta tiene demasiadas líneas.",
     cart_changed: "Tu cesta cambió. Revísala y vuelve a intentarlo.",
+    adult_required: "Confirma que tienes 18 años o más para hacer el pedido.",
   },
   order: {
     thanks: "Gracias: hemos recibido tu solicitud de pedido",

@@ -40,6 +40,8 @@ export const checkoutSchema = z.object({
   postalCode: field(20),
   country: field(60),
   note: field(500),
+  /** "I am 18 or older" — every Feisty order needs it (Terms, clause 3.1). */
+  adult: z.boolean().default(false),
   lines: z
     .array(
       z.object({
@@ -64,6 +66,7 @@ export type CheckoutErrorCode =
   | "email_invalid"
   | "address_required"
   | "city_required"
+  | "adult_required"
   | "too_long"
   | "cart_empty"
   | "cart_too_large"
@@ -108,6 +111,10 @@ export function checkoutErrors(
     if (input.city === "") errors.city = "city_required";
   }
 
+  // The kits hold pepper spray and a taser, and the Terms only let adults
+  // buy: no order — website or WhatsApp — without the shopper confirming it.
+  if (input.adult !== true) errors.adult = "adult_required";
+
   if (!quote.orderable) errors.form = "cart_empty";
   else if (quote.hasIssues) errors.form = "cart_changed";
 
@@ -117,6 +124,9 @@ export function checkoutErrors(
 /* -------------------------------------------------------------- the order */
 
 export type NewOrder = Omit<Order, "id" | "number" | "createdAt" | "updatedAt">;
+
+/** Kept on the order's history, so the seller can show the shopper confirmed their age. */
+export const ADULT_CONFIRMED_NOTE = "The shopper confirmed they are 18 or older.";
 
 export function buildOrder(
   input: CheckoutInput,
@@ -153,6 +163,7 @@ export function buildOrder(
         : "WhatsApp order message prepared as a preview only — no WhatsApp number is configured, so it could not be sent."
       : "Order submitted on the website.",
   };
+  if (input.adult) created.note = `${created.note} ${ADULT_CONFIRMED_NOTE}`;
 
   return {
     channel: isWhatsApp ? "whatsapp" : "web",

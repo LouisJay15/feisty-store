@@ -171,6 +171,7 @@ export const fr: Dictionary = {
     whatsappDemo: "Démo : cette boutique n'a pas encore relié de numéro WhatsApp, le message sera affiché au lieu d'être envoyé.",
     submitting: "Envoi…",
     privacy: "Ces informations servent uniquement à traiter et livrer votre commande.",
+    adult: "Je confirme avoir 18 ans ou plus et pouvoir légalement posséder les produits de ma commande.",
     noMethods: "La commande en ligne est indisponible pour le moment. Contactez la boutique.",
     cartChanged: "Votre panier a changé pendant la commande. Vérifiez les mises à jour ci-dessous puis réessayez.",
     rateLimited: "Trop de tentatives. Patientez un instant puis réessayez.",
@@ -191,6 +192,7 @@ export const fr: Dictionary = {
     cart_empty: "Votre panier est vide.",
     cart_too_large: "Votre panier contient trop de lignes.",
     cart_changed: "Votre panier a changé. Vérifiez-le et réessayez.",
+    adult_required: "Confirmez que vous avez 18 ans ou plus pour commander.",
   },
   order: {
     thanks: "Merci — votre demande de commande est bien reçue",

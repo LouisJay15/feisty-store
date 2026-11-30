@@ -67,7 +67,11 @@ describe("Feisty™ catalog", () => {
   });
 
   it("says the kits are for adults, and which ones hold pepper spray and a taser", () => {
-    for (const product of catalog.products) expect(product.description).toMatch(/18 and over/);
+    for (const product of catalog.products) {
+      expect(product.description).toMatch(/18 and over/);
+      // A heading block, then a block of "- " lines, which the shop renders as a list.
+      expect(product.description).toMatch(/### What's in the kit\n\n- /);
+    }
     expect(bySlug("feisty-cam-edition").description).toMatch(/pepper spray .* taser/i);
     expect(bySlug("feisty-boujee-edition").description).toMatch(/pepper spray .* taser/i);
     expect(bySlug("feisty-edition").description).not.toMatch(/pepper spray|taser/i);

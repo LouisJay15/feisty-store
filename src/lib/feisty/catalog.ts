@@ -193,7 +193,8 @@ const slugOf = (label: string) => label.toLowerCase().replace(/[^a-z0-9]+/g, "-"
 function description(kit: KitDef): string {
   const parts = [kit.blurb];
   if (kit.memorial) parts.push(kit.memorial);
-  parts.push(`### What's in the kit\n${kit.list.map((item) => `- ${item}`).join("\n")}`);
+  // Heading and list are separate blocks: RichText only makes a list of a block that is all "- " lines.
+  parts.push("### What's in the kit", kit.list.map((item) => `- ${item}`).join("\n"));
   parts.push(kit.restricted ? `${kit.restricted} ${ADULTS_ONLY}` : ADULTS_ONLY);
   return parts.join("\n\n");
 }

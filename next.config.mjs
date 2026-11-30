@@ -60,8 +60,8 @@ const nextConfig = {
 
   images: {
     remotePatterns: supabaseImageHosts(),
-    // Bundled demo photography and local-mode uploads.
-    localPatterns: [{ pathname: "/demo/**" }, { pathname: "/media/**" }],
+    // Bundled Feisty™ and demo photography, and local-mode uploads.
+    localPatterns: [{ pathname: "/feisty/**" }, { pathname: "/demo/**" }, { pathname: "/media/**" }],
     deviceSizes: [360, 480, 640, 828, 1080, 1280, 1600, 1920],
     imageSizes: [64, 96, 128, 200, 256, 384],
     formats: ["image/webp"],

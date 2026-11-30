@@ -1,0 +1,36 @@
+{%- comment -%} "Made by a woman who believes in women." Purple band with the drawn mark, text and two links. {%- endcomment -%}
+<div class="fy">
+  <section class="fy-section fy-pad fy-bg-purple fy-on-dark fy-purple fy-clip">
+    <div class="fy-container fy-split">
+      <div style="display:flex;justify-content:center">{% render 'fy-mark', class: 'fy-mark-draw', style: 'height:560px;width:auto;color:#fff;--fy-draw:3s' %}</div>
+      <div class="fy-stack" style="gap:22px;max-width:620px">
+        {%- if section.settings.eyebrow != blank -%}
+          <div data-reveal style="--fy-d:0"><div class="fy-eyebrow"><span class="fy-dots" aria-hidden="true"><i></i><i></i></span>{{ section.settings.eyebrow | escape }}</div></div>
+        {%- endif -%}
+        <h2 class="fy-h2" data-reveal style="--fy-d:1">{{ section.settings.heading | replace: '<em>', '<em class="fy-serif">' }}</h2>
+        <div class="fy-body-l fy-stack" data-reveal style="gap:18px;--fy-d:2">{{ section.settings.text }}</div>
+        <div class="fy-btn-row" data-reveal style="--fy-d:4">
+          {%- if section.settings.link1_label != blank -%}<a class="fy-link" href="{{ section.settings.link1_url | escape }}">{{ section.settings.link1_label | escape }}{% render 'fy-reach' %}</a>{%- endif -%}
+          {%- if section.settings.link2_label != blank -%}<a class="fy-link" href="{{ section.settings.link2_url | escape }}">{{ section.settings.link2_label | escape }}{% render 'fy-reach' %}</a>{%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Feisty story",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our story" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Made by a woman who <em>believes</em> in women." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Feisty™ was born from Winona Thompson’s passion for helping women become stronger, more confident and more independent.</p><p>As a financial planner, Winona helps women take charge of their money. Feisty™ helps them feel safe while they get on with their lives. The line in the logo is hers too.</p>" },
+    { "type": "text", "id": "link1_label", "label": "First link", "default": "Read our story" },
+    { "type": "text", "id": "link1_url", "label": "First link URL", "default": "/pages/our-story" },
+    { "type": "text", "id": "link2_label", "label": "Second link", "default": "Meet Winona, financial planner" },
+    { "type": "text", "id": "link2_url", "label": "Second link URL", "default": "https://winonathompson.com/about.html" }
+  ],
+  "presets": [{ "name": "Feisty story" }]
+}
+{% endschema %}

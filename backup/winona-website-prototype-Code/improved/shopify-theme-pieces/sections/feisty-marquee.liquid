@@ -1,0 +1,32 @@
+{%- comment -%}
+  The "Be prepared · Be confident · Be Feisty" band. Words are blocks. Decorative, so hidden from
+  screen readers. feisty-bits.js (Scroll Velocity) speeds it up while the visitor scrolls.
+{%- endcomment -%}
+<div class="fy">
+  <div class="fy-marquee" aria-hidden="true">
+    <div class="fy-marquee-track">
+      {%- for i in (1..2) -%}
+        {%- for block in section.blocks -%}
+          <span class="fy-marquee-item" {{ block.shopify_attributes }}>{{ block.settings.text }}<span class="fy-dots" style="color:var(--fy-pink)"><i></i><i></i></span></span>
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Feisty marquee",
+  "tag": "div",
+  "blocks": [{ "type": "word", "name": "Word", "settings": [{ "type": "inline_richtext", "id": "text", "label": "Text", "default": "Be prepared" }] }],
+  "max_blocks": 8,
+  "presets": [{ "name": "Feisty marquee", "blocks": [
+    { "type": "word", "settings": { "text": "Be prepared" } },
+    { "type": "word", "settings": { "text": "Be confident" } },
+    { "type": "word", "settings": { "text": "Be <em>Feisty</em>" } },
+    { "type": "word", "settings": { "text": "Protect" } },
+    { "type": "word", "settings": { "text": "Prepare" } },
+    { "type": "word", "settings": { "text": "Empower" } }
+  ] }]
+}
+{% endschema %}

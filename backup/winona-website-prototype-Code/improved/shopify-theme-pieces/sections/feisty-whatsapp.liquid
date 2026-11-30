@@ -1,0 +1,31 @@
+{%- comment -%}
+  WhatsApp widget for shop.winonathompson.com (brief, section 17, O8): both numbers on every page.
+  Add it once to the FOOTER section group in the theme editor (Footer > Add section > Feisty WhatsApp),
+  so it renders on every template, then remove the seedgrow WhatsApp app. Defaults are the numbers on
+  the live widget (27 Nov 2026), still to be confirmed by Winona (conflict C1).
+{%- endcomment -%}
+{% render 'whatsapp-widget', settings: section.settings %}
+
+{% schema %}
+{
+  "name": "Feisty WhatsApp",
+  "tag": "div",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "select", "id": "order", "label": "Order", "options": [{ "value": "feisty_first", "label": "Feisty first" }, { "value": "advice_first", "label": "Financial advice first" }], "default": "feisty_first" },
+    { "type": "header", "content": "Feisty" },
+    { "type": "text", "id": "feisty_label", "label": "Label", "default": "Feisty™ products and support" },
+    { "type": "text", "id": "feisty_name", "label": "Name", "default": "Feisty™" },
+    { "type": "text", "id": "feisty_number", "label": "WhatsApp number (international)", "default": "+27837406232" },
+    { "type": "text", "id": "feisty_display", "label": "Number as shown", "default": "083 740 6232" },
+    { "type": "text", "id": "prefill_text_feisty", "label": "Pre-filled message", "default": "Hi Feisty, I have a question about a kit." },
+    { "type": "header", "content": "Financial advice" },
+    { "type": "text", "id": "advice_label", "label": "Label", "default": "Financial advice" },
+    { "type": "text", "id": "advice_name", "label": "Name", "default": "Winona Thompson" },
+    { "type": "text", "id": "advice_number", "label": "WhatsApp number (international)", "default": "+27832002648" },
+    { "type": "text", "id": "advice_display", "label": "Number as shown", "default": "083 200 2648" },
+    { "type": "text", "id": "prefill_text_advice", "label": "Pre-filled message", "default": "Hi Winona, I would like to ask about financial advice." }
+  ],
+  "presets": [{ "name": "Feisty WhatsApp" }]
+}
+{% endschema %}

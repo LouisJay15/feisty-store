@@ -1,0 +1,85 @@
+# winonathompson.com (advice site) on Webway. Prepared 28 Nov 2026 (SAST); updated 27 Nov 2026 (r5).
+# build/dist.py copies this file into dist/advice/ and fills in {{INLINE_SCRIPT_HASHES}}. Upload that copy, not this one.
+# Webway's help centre: cPanel (Apache) and DirectAdmin (OpenLiteSpeed) both read the
+# RewriteRule lines below. The Header/Expires blocks work on Apache (cPanel) only.
+# OpenLiteSpeed ignores them in .htaccess; see the brief, section 5, for the fallback.
+# Test on the temporary URL before DNS moves. A typo here gives a 500 error: rename the file to .htaccess.old to undo.
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# 0. Never serve dotfiles (.htaccess, .git, ...), but keep /.well-known/ for the SSL certificate (Let's Encrypt / AutoSSL)
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+# 1. HTTPS + bare domain (only switch on once the free SSL certificate is live)
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://winonathompson.com%{REQUEST_URI} [L,R=301]
+
+# /index.html -> / (one URL per page)
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^index\.html$ / [L,R=301]
+
+# 2. Old Shopify advice pages -> new pages (1:1, every URL in the live sitemaps on 27 Nov 2026)
+RewriteRule ^pages/about/?$                          /about.html [L,R=301,NC]
+RewriteRule ^pages/contact/?$                        /contact.html [L,R=301,NC]
+RewriteRule ^pages/services/?$                       /services.html [L,R=301,NC]
+RewriteRule ^pages/financial-planning/?$             /financial-planning.html [L,R=301,NC]
+RewriteRule ^pages/wealth-investment-management/?$   /investments.html [L,R=301,NC]
+RewriteRule ^pages/protection-risk-management/?$     /protection.html [L,R=301,NC]
+RewriteRule ^pages/legacy-estate-planning/?$         /estate-planning.html [L,R=301,NC]
+RewriteRule ^pages/business-assurance-solutions/?$   /business-assurance.html [L,R=301,NC]
+RewriteRule ^pages/employee-benefit-solutions/?$     /employee-benefits.html [L,R=301,NC]
+RewriteRule ^pages/thank-you/?$                      /thank-you.html [L,R=301,NC]
+RewriteRule ^blogs/news/five-financial-planning-mistakes-to-avoid/?$      /article-planning-mistakes.html [L,R=301,NC]
+RewriteRule ^blogs/news/six-financial-mistakes-to-avoid-in-retirement/?$  /article-retirement-mistakes.html [L,R=301,NC]
+RewriteRule ^blogs/news(-1)?(/.*)?$                  /insights.html [L,R=301,NC]
+
+# 3. Old Shopify shop URLs -> the shop on shop.winonathompson.com
+RewriteRule ^pages/feisty/?$                         https://shop.winonathompson.com/ [L,R=301,NC]
+RewriteRule ^products/feisty-standard-box/?$         https://shop.winonathompson.com/products/feisty-edition [L,R=301,NC]
+RewriteRule ^products/feisty-boojee-box/?$           https://shop.winonathompson.com/products/feisty-boojee-edition [L,R=301,NC]
+# the old Cam handle contains the trademark sign (UTF-8 E2 84 A2); match it loosely
+RewriteRule ^products/feisty.{1,12}cam-box/?$        https://shop.winonathompson.com/products/feisty-cam-edition [L,R=301,NC]
+RewriteRule ^products/(.*)$                          https://shop.winonathompson.com/products/$1 [L,R=301,NE]
+RewriteRule ^collections/(.*)$                       https://shop.winonathompson.com/collections/$1 [L,R=301,NE]
+RewriteRule ^policies/(.*)$                          https://shop.winonathompson.com/policies/$1 [L,R=301,NE]
+RewriteRule ^(cart|checkout|checkouts|account|orders|search)(/.*)?$  https://shop.winonathompson.com/$1$2 [L,R=301,NE]
+# Shopify's own files on the old domain (found in the 27 Nov 2026 crawl): agent instructions, commerce
+# protocol and the product/page/collection sitemaps. /sitemap.xml itself is now the advice site's.
+RewriteRule ^agents\.md$                             https://shop.winonathompson.com/agents.md [L,R=301]
+RewriteRule ^\.well-known/(ucp|shopify)(/.*)?$       https://shop.winonathompson.com/.well-known/$1$2 [L,R=301,NE]
+RewriteRule ^api/ucp(/.*)?$                          https://shop.winonathompson.com/api/ucp$1 [L,R=301,NE]
+RewriteRule ^(sitemap_[a-z_]+\d*\.xml)$              https://shop.winonathompson.com/$1 [L,R=301,QSA]
+# NOTE: the Boojee/Boujee handle waits on Winona (conflict C6). Change "feisty-boojee-edition" above if she picks Boujee.
+
+# 4. Security headers and caching (Apache/cPanel only)
+#    CSP: scripts only from this site (plus the one inline script, by hash) and Google Analytics once a
+#    visitor accepts cookies; forms post to the Apps Script web app. Fonts are self-hosted.
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' {{INLINE_SCRIPT_HASHES}} https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; upgrade-insecure-requests"
+  # hashed file names (site.<hash>.css) change whenever the file changes, so they can be cached for a year
+  <FilesMatch "\.[0-9a-f]{10}\.(css|js|jpg|jpeg|png|webp|avif|svg|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+  AddType text/plain .txt
+  AddCharset utf-8 .html .css .js .txt .xml
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript image/svg+xml application/json application/xml
+</IfModule>

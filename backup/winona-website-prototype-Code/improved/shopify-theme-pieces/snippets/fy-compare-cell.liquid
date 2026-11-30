@@ -1,0 +1,9 @@
+{%- comment -%} One cell of the compare table: y = Included (two dots), n = Not included (dash), else the text. {%- endcomment -%}
+{%- assign t = v | strip -%}
+{%- if t == 'y' -%}
+  <td><span class="fy-yes" role="img" aria-label="{{ 'feisty.compare.included' | t }}"><i></i><i></i></span></td>
+{%- elsif t == 'n' or t == blank -%}
+  <td><span class="fy-no" role="img" aria-label="{{ 'feisty.compare.not_included' | t }}">–</span></td>
+{%- else -%}
+  <td><span class="fy-yes" aria-hidden="true"><i></i><i></i></span><small>{{ t | escape }}</small></td>
+{%- endif -%}

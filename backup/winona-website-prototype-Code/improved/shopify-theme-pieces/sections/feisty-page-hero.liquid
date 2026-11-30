@@ -1,0 +1,38 @@
+{%- comment -%}
+  Hero for the Feisty pages (What's inside, Safety tips, Our story). "Plum" is the plain hero; "Purple
+  with mark" is the Our story hero with the drawn mark beside the text.
+{%- endcomment -%}
+{%- assign purple = false -%}
+{%- if section.settings.style == 'purple' -%}{%- assign purple = true -%}{%- endif -%}
+<div class="fy">
+  <section class="fy-hero fy-clip{% if purple %} fy-bg-purple fy-on-dark fy-purple{% endif %}">
+    <div class="fy-container{% if purple %} fy-split{% endif %}"{% if purple %} style="padding-block:56px 72px"{% endif %}>
+      <div class="fy-copy fy-stack" style="gap:24px;{% unless purple %}padding-block:72px 40px;max-width:820px;position:relative{% endunless %}">
+        {%- if section.settings.eyebrow != blank -%}
+          <div data-reveal style="--fy-d:0"><div class="fy-eyebrow"><span class="fy-dots" aria-hidden="true"><i></i><i></i></span>{{ section.settings.eyebrow | escape }}</div></div>
+        {%- endif -%}
+        <h1 class="fy-h1" data-reveal style="font-size:clamp(48px,6.4vw,96px);--fy-d:1">{{ section.settings.heading | replace: '<em>', '<em class="fy-serif">' }}</h1>
+        {%- if section.settings.lead != blank -%}
+          <div class="fy-lead" data-reveal style="color:rgba(255,255,255,.88);--fy-d:2">{{ section.settings.lead }}</div>
+        {%- endif -%}
+      </div>
+      {%- if purple -%}
+        <div style="display:flex;justify-content:center">{% render 'fy-mark', class: 'fy-mark-draw', style: 'height:620px;width:auto;color:#fff;--fy-draw:3.2s' %}</div>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Feisty page hero",
+  "tag": "div",
+  "settings": [
+    { "type": "select", "id": "style", "label": "Style", "options": [{ "value": "plum", "label": "Plum" }, { "value": "purple", "label": "Purple with mark" }], "default": "plum" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What’s inside" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Every item, <em>kit by kit.</em>" },
+    { "type": "richtext", "id": "lead", "label": "Intro" }
+  ],
+  "presets": [{ "name": "Feisty page hero" }]
+}
+{% endschema %}

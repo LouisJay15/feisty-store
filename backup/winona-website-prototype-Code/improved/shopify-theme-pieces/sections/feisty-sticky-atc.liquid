@@ -1,0 +1,54 @@
+{%- comment -%}
+  Sticky "Add to cart · R price" on kit pages, phones only (at most 760px; brief, section 16).
+  It does not have its own form: it submits the theme's main product form, so the chosen variant,
+  quantity, the theme's cart drawer and Click Spark all work as with the main button. It appears
+  once the main button has scrolled out of view, keeps 88px clear for the WhatsApp button, and
+  lifts the WhatsApp button (--wa-offset) while it shows.
+{%- endcomment -%}
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+-%}
+<div class="fy fy-sticky-atc" data-fy-sticky hidden>
+  <button class="fy-btn fy-btn-primary js-add-to-cart" type="button" data-fy-sticky-add{% unless current.available %} disabled{% endunless %}>
+    {{ 'feisty.kits.add_to_cart' | t }} · <span data-fy-sticky-price>{{ current.price | money_without_trailing_zeros }}</span>
+  </button>
+</div>
+<script type="application/json" data-fy-sticky-prices>
+  { {%- for v in product.variants -%}"{{ v.id }}": { "price": {{ v.price | money_without_trailing_zeros | json }}, "available": {{ v.available | json }} }{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }
+</script>
+<script>
+  (function () {
+    var bar = document.querySelector('[data-fy-sticky]');
+    var form = document.querySelector('main form[action*="/cart/add"]:not(.fy form)');
+    if (!bar || !form || !window.matchMedia) return;
+    var btn = bar.querySelector('[data-fy-sticky-add]');
+    var priceEl = bar.querySelector('[data-fy-sticky-price]');
+    var prices = {};
+    try { prices = JSON.parse(document.querySelector('[data-fy-sticky-prices]').textContent); } catch (e) {}
+    var phone = window.matchMedia('(max-width: 760px)');
+    var mainBtn = form.querySelector('[type="submit"]') || form;
+    var mainVisible = true;
+    function sync() {
+      var idInput = form.querySelector('[name="id"]');
+      var v = idInput && prices[idInput.value];
+      if (v) { priceEl.textContent = v.price; btn.disabled = !v.available; }
+      var show = phone.matches && !mainVisible;
+      bar.hidden = !show;
+      document.documentElement.style.setProperty('--wa-offset', show ? bar.offsetHeight + 'px' : '0px');
+    }
+    new IntersectionObserver(function (es) { mainVisible = es[0].isIntersecting; sync(); }).observe(mainBtn);
+    form.addEventListener('change', sync);
+    if (phone.addEventListener) phone.addEventListener('change', sync);
+    btn.addEventListener('click', function () { if (form.requestSubmit) form.requestSubmit(); else form.submit(); });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Feisty sticky add to cart",
+  "tag": "div",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [],
+  "presets": [{ "name": "Feisty sticky add to cart" }]
+}
+{% endschema %}

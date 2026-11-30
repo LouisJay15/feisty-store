@@ -1,0 +1,20 @@
+{%- comment -%}
+  Minimal shell so `shopify theme check` can run on these pieces. DON'T upload it over Fabric's own
+  layout. In Fabric's layout/theme.liquid add only: {% render 'feisty-head' %} just before </head>.
+{%- endcomment -%}
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }}</title>
+    {%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    {{ content_for_header }}
+    {% render 'feisty-head' %}
+  </head>
+  <body>
+    <main id="MainContent">{{ content_for_layout }}</main>
+    {% sections 'footer-group' %}
+  </body>
+</html>

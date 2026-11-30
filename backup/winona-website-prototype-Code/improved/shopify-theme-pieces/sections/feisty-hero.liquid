@@ -1,0 +1,64 @@
+{%- comment -%}
+  Feisty home hero: "Confidence you can carry." with the self-drawing mark and the trust line.
+  Port of the prototype's .feisty-hero (feisty/index.html).
+{%- endcomment -%}
+<div class="fy">
+  <section class="fy-hero fy-feisty-hero">
+    {% render 'fy-mark', class: 'fy-mark-draw', style: '--fy-draw:3.4s', parallax: '0.12' %}
+    <div class="fy-container">
+      <div class="fy-copy">
+        {%- if section.settings.eyebrow != blank -%}
+          <div data-reveal style="--fy-d:0"><div class="fy-eyebrow"><span class="fy-dots" aria-hidden="true"><i></i><i></i></span>{{ section.settings.eyebrow | escape }}</div></div>
+        {%- endif -%}
+        <{{ section.settings.heading_tag }} class="fy-h1" data-reveal style="--fy-d:1">{{ section.settings.heading | replace: '<em>', '<em class="fy-serif">' }}</{{ section.settings.heading_tag }}>
+        {%- if section.settings.lead != blank -%}
+          <div class="fy-lead" data-reveal style="--fy-d:2;color:rgba(255,255,255,.86)">{{ section.settings.lead }}</div>
+        {%- endif -%}
+        <div class="fy-btn-row" data-reveal style="--fy-d:3">
+          {%- if section.settings.button_label != blank -%}
+            <a class="fy-btn fy-btn-primary" href="{{ section.settings.button_link | escape }}">{{ section.settings.button_label | escape }}{% render 'fy-reach' %}</a>
+          {%- endif -%}
+          {%- if section.settings.button2_label != blank -%}
+            <a class="fy-btn fy-btn-ghost" href="{{ section.settings.button2_link | escape }}">{{ section.settings.button2_label | escape }}</a>
+          {%- endif -%}
+        </div>
+        {%- if section.blocks.size > 0 -%}
+          <div class="fy-trust" data-reveal style="--fy-d:4">
+            {%- for block in section.blocks -%}
+              <span {{ block.shopify_attributes }}><span class="fy-dots" aria-hidden="true"><i></i><i></i></span>{{ block.settings.text | escape }}</span>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Feisty hero",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Personal safety kits for women" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italic words show in the serif.", "default": "Confidence you can <em>carry.</em>" },
+    { "type": "select", "id": "heading_tag", "label": "Heading level", "options": [{ "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" }], "default": "h1" },
+    { "type": "richtext", "id": "lead", "label": "Intro", "default": "<p>Three ready-to-go kits with practical safety essentials for your keys, your bag and your car. For walking to your car, travelling for work or studying late.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Choose your kit" },
+    { "type": "text", "id": "button_link", "label": "Button link", "default": "#kits" },
+    { "type": "text", "id": "button2_label", "label": "Second button", "default": "What’s inside each kit" },
+    { "type": "text", "id": "button2_link", "label": "Second button link", "default": "/pages/whats-inside" }
+  ],
+  "blocks": [
+    { "type": "trust", "name": "Trust point", "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Six colours" }] }
+  ],
+  "max_blocks": 4,
+  "presets": [{
+    "name": "Feisty hero",
+    "blocks": [
+      { "type": "trust", "settings": { "text": "Kits from R699" } },
+      { "type": "trust", "settings": { "text": "Six colours" } },
+      { "type": "trust", "settings": { "text": "Created by a woman, for women" } }
+    ]
+  }]
+}
+{% endschema %}

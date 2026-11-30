@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "hero": { "type": "feisty-page-hero", "settings": { "style": "plum", "eyebrow": "What’s inside", "heading": "Every item, <em>kit by kit.</em>", "lead": "<p>Compare all three kits side by side. Each one is organised into four groups: for your car keys, for your preparedness, for your back-up, plus freebies.</p>" } },
+    "table": { "type": "feisty-compare-table" },
+    "kits": { "type": "feisty-kits", "settings": { "collection": "feisty-boxes", "eyebrow": "Ready to choose?", "heading": "Pick your <em>kit</em>", "intro": "", "anchor": "choose" } }
+  },
+  "order": ["hero", "table", "kits"]
+}

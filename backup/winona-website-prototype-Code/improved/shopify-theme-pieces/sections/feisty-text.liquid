@@ -1,0 +1,24 @@
+{%- comment -%} Heading on the left, paragraphs on the right (Our story: "Why Feisty exists"). {%- endcomment -%}
+<div class="fy">
+  <section class="fy-section fy-pad">
+    <div class="fy-container">
+      <div class="fy-split fy-top">
+        {% render 'fy-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading %}
+        <div class="fy-stack fy-body-l" data-reveal style="gap:18px;--fy-d:2">{{ section.settings.text }}</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Feisty text",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Why Feisty exists" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Standing on your own feet, in <em>every</em> sense." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Winona’s vision is to empower women to stand confidently on their own feet: financially, emotionally and physically. She believes every woman deserves the knowledge, resources and confidence to create her own future, protect herself and never feel powerless.</p><p>That passion led to Feisty™, a range of thoughtfully designed personal safety kits that equip women with practical tools while encouraging a mindset of confidence and preparedness.</p><p>True empowerment comes from having both: the financial knowledge to make independent decisions, and the confidence and tools to protect yourself when it matters most.</p>" }
+  ],
+  "presets": [{ "name": "Feisty text" }]
+}
+{% endschema %}

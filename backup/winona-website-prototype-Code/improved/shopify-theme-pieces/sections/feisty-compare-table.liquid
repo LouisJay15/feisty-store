@@ -1,0 +1,141 @@
+{%- comment -%}
+  "What's inside": the three kits side by side. Columns are the three kit products picked in the
+  editor (title, items count and price come from Shopify). Rows come from the `kit_compare_row`
+  metaobjects (fields: label, group, kit_1, kit_2, kit_3; see METAFIELDS.md), falling back to the
+  section's blocks. A cell value of "y" shows Included, "n" Not included, anything else is shown as text.
+{%- endcomment -%}
+{%- liquid
+  assign rows = shop.metaobjects.kit_compare_row.values
+  assign use_blocks = true
+  if rows.size > 0
+    assign use_blocks = false
+  endif
+-%}
+<div class="fy">
+  <section class="fy-section" style="padding-bottom:96px">
+    <div class="fy-container">
+      <div class="fy-compare-wrap" data-reveal style="--fy-d:2">
+        <table class="fy-compare">
+          <caption class="fy-sr-only">{{ 'feisty.compare.caption' | t }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'feisty.compare.item' | t }}</th>
+              {%- for i in (1..3) -%}
+                {%- liquid
+                  case i
+                    when 1
+                      assign k = section.settings.kit_1
+                    when 2
+                      assign k = section.settings.kit_2
+                    else
+                      assign k = section.settings.kit_3
+                  endcase
+                -%}
+                <th scope="col">{{ k.title | default: '—' | escape }}<small>{% if k.metafields.custom.items_count != blank %}{{ k.metafields.custom.items_count | escape }} {{ 'feisty.kits.items' | t }} · {% endif %}{% if k %}{{ k.price | money_without_trailing_zeros }}{% endif %}</small></th>
+              {%- endfor -%}
+            </tr>
+          </thead>
+          <tbody>
+            {%- if use_blocks -%}
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'group' -%}
+                  <tr class="fy-grp" {{ block.shopify_attributes }}><td colspan="4">{{ block.settings.label | escape }}</td></tr>
+                {%- else -%}
+                  <tr {{ block.shopify_attributes }}><th scope="row">{{ block.settings.label | escape }}</th>
+                    {% render 'fy-compare-cell', v: block.settings.kit_1 %}{% render 'fy-compare-cell', v: block.settings.kit_2 %}{% render 'fy-compare-cell', v: block.settings.kit_3 %}
+                  </tr>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- assign last_group = '' -%}
+              {%- for row in rows -%}
+                {%- assign g = row.group.value | default: '' -%}
+                {%- if g != last_group and g != '' -%}
+                  <tr class="fy-grp"><td colspan="4">{{ g | escape }}</td></tr>
+                  {%- assign last_group = g -%}
+                {%- endif -%}
+                <tr><th scope="row">{{ row.label.value | escape }}</th>
+                  {% render 'fy-compare-cell', v: row.kit_1.value %}{% render 'fy-compare-cell', v: row.kit_2.value %}{% render 'fy-compare-cell', v: row.kit_3.value %}
+                </tr>
+              {%- endfor -%}
+            {%- endif -%}
+            <tr><th scope="row"><span class="fy-sr-only">{{ 'feisty.kits.add_to_cart' | t }}</span></th>
+              {%- for i in (1..3) -%}
+                {%- liquid
+                  case i
+                    when 1
+                      assign k = section.settings.kit_1
+                    when 2
+                      assign k = section.settings.kit_2
+                    else
+                      assign k = section.settings.kit_3
+                  endcase
+                -%}
+                <td>
+                  {%- if k -%}
+                    {%- assign v = k.selected_or_first_available_variant -%}
+                    {%- form 'product', k -%}
+                      <input type="hidden" name="id" value="{{ v.id }}">
+                      <button class="fy-btn fy-btn-dark fy-btn-sm js-add-to-cart" type="submit" name="add"{% unless v.available %} disabled{% endunless %}>{{ 'feisty.kits.add_to_cart' | t }}<span class="fy-sr-only">: {{ k.title | escape }}</span></button>
+                    {%- endform -%}
+                  {%- endif -%}
+                </td>
+              {%- endfor -%}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Feisty compare table",
+  "tag": "div",
+  "settings": [
+    { "type": "product", "id": "kit_1", "label": "Kit 1" },
+    { "type": "product", "id": "kit_2", "label": "Kit 2" },
+    { "type": "product", "id": "kit_3", "label": "Kit 3" }
+  ],
+  "blocks": [
+    { "type": "group", "name": "Group heading", "settings": [{ "type": "text", "id": "label", "label": "Label", "default": "Safety tools" }] },
+    { "type": "row", "name": "Row", "settings": [
+      { "type": "text", "id": "label", "label": "Item", "default": "Personal alarm" },
+      { "type": "text", "id": "kit_1", "label": "Kit 1", "info": "y = included, n = not included, or a short text", "default": "y" },
+      { "type": "text", "id": "kit_2", "label": "Kit 2", "default": "y" },
+      { "type": "text", "id": "kit_3", "label": "Kit 3", "default": "y" }
+    ] }
+  ],
+  "presets": [{
+    "name": "Feisty compare table",
+    "blocks": [
+      { "type": "group", "settings": { "label": "Safety tools" } },
+      { "type": "row", "settings": { "label": "FEISTY™ keychain", "kit_1": "y", "kit_2": "y", "kit_3": "y" } },
+      { "type": "row", "settings": { "label": "Personal alarm", "kit_1": "Safety alarm", "kit_2": "Safety alarm", "kit_3": "Rechargeable alarm" } },
+      { "type": "row", "settings": { "label": "Seatbelt cutter", "kit_1": "2-in-1 cutter and window breaker", "kit_2": "2-in-1 cutter and window breaker", "kit_3": "2-in-1 seatbelt cutter" } },
+      { "type": "row", "settings": { "label": "Touchless door opener and stylus", "kit_1": "y", "kit_2": "y", "kit_3": "y" } },
+      { "type": "row", "settings": { "label": "Whistle", "kit_1": "y", "kit_2": "y", "kit_3": "Flat and round whistles" } },
+      { "type": "row", "settings": { "label": "Pepper spray (60ml)", "kit_1": "n", "kit_2": "y", "kit_3": "y" } },
+      { "type": "row", "settings": { "label": "Diamante self-defence taser", "kit_1": "n", "kit_2": "y", "kit_3": "y" } },
+      { "type": "group", "settings": { "label": "Everyday extras" } },
+      { "type": "row", "settings": { "label": "Bag or sleeve", "kit_1": "Custom-made bag", "kit_2": "Custom sleeve", "kit_3": "Custom sleeve" } },
+      { "type": "row", "settings": { "label": "Pom-pom", "kit_1": "y", "kit_2": "y", "kit_3": "Heart pom-pom" } },
+      { "type": "row", "settings": { "label": "Key or bag chain", "kit_1": "Extra key chain", "kit_2": "Bling key chain", "kit_3": "Cherry bag chain" } },
+      { "type": "row", "settings": { "label": "Lip balm holder", "kit_1": "y", "kit_2": "y", "kit_3": "y" } },
+      { "type": "row", "settings": { "label": "Lip balm", "kit_1": "n", "kit_2": "y", "kit_3": "y" } },
+      { "type": "row", "settings": { "label": "Can opener", "kit_1": "y", "kit_2": "y", "kit_3": "y" } },
+      { "type": "row", "settings": { "label": "Medicine holder", "kit_1": "y", "kit_2": "Medicine bottle", "kit_3": "Blingy and standard holders" } },
+      { "type": "row", "settings": { "label": "Sanitiser bottle", "kit_1": "y", "kit_2": "y", "kit_3": "y" } },
+      { "type": "row", "settings": { "label": "Plushie bunny", "kit_1": "n", "kit_2": "y", "kit_3": "y" } },
+      { "type": "row", "settings": { "label": "Phone strap", "kit_1": "n", "kit_2": "y", "kit_3": "Bling phone strap" } },
+      { "type": "row", "settings": { "label": "Hair accessories", "kit_1": "n", "kit_2": "y", "kit_3": "y" } },
+      { "type": "row", "settings": { "label": "Macaroon pen", "kit_1": "n", "kit_2": "y", "kit_3": "y" } },
+      { "type": "row", "settings": { "label": "Fidget", "kit_1": "n", "kit_2": "n", "kit_3": "y" } },
+      { "type": "row", "settings": { "label": "Handbag holder", "kit_1": "n", "kit_2": "n", "kit_3": "y" } },
+      { "type": "row", "settings": { "label": "Glam pen, glam item, mirror and pouch", "kit_1": "n", "kit_2": "n", "kit_3": "y" } },
+      { "type": "row", "settings": { "label": "Freebies", "kit_1": "y", "kit_2": "y", "kit_3": "Extra glam items and freebies" } }
+    ]
+  }]
+}
+{% endschema %}

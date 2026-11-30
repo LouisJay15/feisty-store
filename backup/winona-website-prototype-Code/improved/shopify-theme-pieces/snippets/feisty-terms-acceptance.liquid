@@ -1,0 +1,15 @@
+{%- comment -%}
+  Mandatory, UNTICKED acceptance checkbox before checkout (the attorneys' "CHECKOUT ACCEPTANCE").
+  Render it in Fabric's cart drawer AND on the cart page, just above the checkout button:
+    {% render 'feisty-terms-acceptance' %}
+  assets/feisty-terms.js (loaded by feisty-head) stops every checkout button on the page until it is
+  ticked, and saves the acceptance on the cart ("Terms accepted" and "Terms accepted at"), so it shows
+  under Additional details on each order in the admin. The text comes from snippets/feisty-terms-text.liquid.
+{%- endcomment -%}
+<div class="feisty-terms" data-fy-terms>
+  <label class="feisty-terms__check">
+    <input type="checkbox" name="attributes[Terms accepted]" value="Yes" data-fy-terms-box required>
+    <span>{% render 'feisty-terms-text' %}</span>
+  </label>
+  <p class="feisty-terms__error" data-fy-terms-error role="alert" hidden>{{ 'feisty.terms.required' | t }}</p>
+</div>

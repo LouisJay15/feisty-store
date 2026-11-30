@@ -1,0 +1,4 @@
+{
+  "scriptId": "TODO(owner): the script ID from Apps Script > Project Settings (copy this file to .clasp.json, which git ignores)",
+  "rootDir": "src"
+}

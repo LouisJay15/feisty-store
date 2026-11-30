@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "hero": { "type": "feisty-hero", "blocks": { "t1": { "type": "trust", "settings": { "text": "Kits from R699" } }, "t2": { "type": "trust", "settings": { "text": "Six colours" } }, "t3": { "type": "trust", "settings": { "text": "Created by a woman, for women" } } }, "block_order": ["t1", "t2", "t3"] },
+    "marquee": { "type": "feisty-marquee", "blocks": { "w1": { "type": "word", "settings": { "text": "Be prepared" } }, "w2": { "type": "word", "settings": { "text": "Be confident" } }, "w3": { "type": "word", "settings": { "text": "Be <em>Feisty</em>" } }, "w4": { "type": "word", "settings": { "text": "Protect" } }, "w5": { "type": "word", "settings": { "text": "Prepare" } }, "w6": { "type": "word", "settings": { "text": "Empower" } } }, "block_order": ["w1", "w2", "w3", "w4", "w5", "w6"] },
+    "kits": { "type": "feisty-kits", "settings": { "collection": "feisty-boxes" } },
+    "colours": { "type": "feisty-colour-picker" },
+    "groups": { "type": "feisty-groups" },
+    "alarm": { "type": "feisty-alarm-steps", "settings": { "style": "light" } },
+    "tips": { "type": "feisty-tips", "settings": { "limit": 4, "featured": "2" } },
+    "story": { "type": "feisty-story" },
+    "gift": { "type": "feisty-gift-band" }
+  },
+  "order": ["hero", "marquee", "kits", "colours", "groups", "alarm", "tips", "story", "gift"]
+}

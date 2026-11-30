@@ -1,0 +1,16 @@
+{%- comment -%}
+  Fallback for the cart page if editing Fabric's cart files is not wanted: add this section to the cart
+  template in the theme editor, directly under the cart. Best is still to render the snippet just above
+  the checkout button: {% render 'feisty-terms-acceptance' %}
+{%- endcomment -%}
+<div class="feisty-terms-section">{% render 'feisty-terms-acceptance' %}</div>
+
+{% schema %}
+{
+  "name": "Feisty checkout terms",
+  "tag": "div",
+  "enabled_on": { "templates": ["cart"] },
+  "settings": [],
+  "presets": [{ "name": "Feisty checkout terms" }]
+}
+{% endschema %}

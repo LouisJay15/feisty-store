@@ -1,0 +1,11 @@
+{
+  "name": "winona-advice-forms",
+  "private": true,
+  "description": "Apps Script backend for winonathompson.com: contact form, newsletter (double opt-in) and booking.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "push": "clasp push",
+    "deploy": "clasp deploy --description \"site forms\""
+  },
+  "devDependencies": {}
+}

@@ -1,0 +1,39 @@
+{%- comment -%} Our story: "Meet the founder", portrait in an arch, a quote and a button to the advice site. {%- endcomment -%}
+<div class="fy">
+  <section class="fy-section fy-pad fy-bg-blush fy-on-light">
+    <div class="fy-container fy-split">
+      <div class="fy-arch" data-reveal="scale" style="width:100%;max-width:400px;justify-self:center;--fy-d:0">
+        {%- if section.settings.image -%}
+          {{ section.settings.image | image_url: width: 720 | image_tag: loading: 'lazy', widths: '360, 540, 720', sizes: '(min-width: 861px) 400px, min(400px, 100vw)', alt: section.settings.image.alt | default: 'Winona Thompson' }}
+        {%- endif -%}
+      </div>
+      <div class="fy-stack" style="gap:22px">
+        {% render 'fy-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading, lead: section.settings.lead %}
+        {%- if section.settings.quote != blank -%}
+          <figure class="fy-quote" data-reveal style="--fy-d:3"><blockquote>“{{ section.settings.quote | escape }}”</blockquote><figcaption><span class="fy-dots" aria-hidden="true"><i></i><i></i></span>{{ section.settings.quote_by | escape }}</figcaption></figure>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <div class="fy-btn-row" data-reveal style="--fy-d:4"><a class="fy-btn fy-btn-dark" href="{{ section.settings.button_link | escape }}">{{ section.settings.button_label | escape }}{% render 'fy-reach' %}</a></div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Feisty founder",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Portrait" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Meet the founder" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Winona <em>Thompson</em>" },
+    { "type": "richtext", "id": "lead", "label": "Intro", "default": "<p>For more than 20 years Winona has helped individuals, families and business owners make confident financial decisions. Through her advisory practice and Feisty™, she’s building a community where women are equipped to build wealth, embrace independence and live with confidence.</p>" },
+    { "type": "text", "id": "quote", "label": "Quote", "default": "Empowerment isn’t just about having money. It’s about having choices." },
+    { "type": "text", "id": "quote_by", "label": "Quote by", "default": "Winona Thompson" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Meet Winona, financial planner" },
+    { "type": "text", "id": "button_link", "label": "Button link", "default": "https://winonathompson.com/about.html" }
+  ],
+  "presets": [{ "name": "Feisty founder" }]
+}
+{% endschema %}

@@ -1,0 +1,85 @@
+{%- comment -%}
+  Safety tips. Reads the `safety_tip` metaobjects (fields: title, body; see METAFIELDS.md) so the same
+  tips appear on the home page (4) and the Safety tips page (10). Falls back to the section's blocks.
+{%- endcomment -%}
+{%- liquid
+  assign featured = section.settings.featured | split: ','
+  assign tips = shop.metaobjects.safety_tip.values
+  assign use_blocks = true
+  if tips.size > 0
+    assign use_blocks = false
+  endif
+-%}
+<div class="fy">
+  <section class="fy-section fy-pad">
+    <div class="fy-container fy-stack" style="gap:40px">
+      {%- if section.settings.heading != blank -%}
+        <div class="fy-head-row">
+          {% render 'fy-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading %}
+          {%- if section.settings.link_label != blank -%}
+            <div data-reveal style="--fy-d:2"><a class="fy-link" href="{{ section.settings.link_url | escape }}">{{ section.settings.link_label | escape }}{% render 'fy-reach' %}</a></div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="fy-grid" style="--fy-min:240px">
+        {%- if use_blocks -%}
+          {%- for block in section.blocks limit: section.settings.limit -%}
+            {%- assign n = forloop.index | append: '' -%}
+            <div class="fy-tip{% if featured contains n %} fy-feature{% endif %}" data-reveal style="--fy-d:{{ forloop.index0 | modulo: 4 }}" {{ block.shopify_attributes }}>
+              <div class="fy-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div>
+              <h3 class="fy-h3" style="font-size:21px">{{ block.settings.title | escape }}</h3>
+              <p>{{ block.settings.text | escape }}</p>
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for tip in tips limit: section.settings.limit -%}
+            {%- assign n = forloop.index | append: '' -%}
+            <div class="fy-tip{% if featured contains n %} fy-feature{% endif %}" data-reveal style="--fy-d:{{ forloop.index0 | modulo: 4 }}">
+              <div class="fy-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div>
+              <h3 class="fy-h3" style="font-size:21px">{{ tip.title.value | escape }}</h3>
+              <p>{{ tip.body.value | escape }}</p>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Feisty safety tips",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Be aware. Be prepared. Be confident." },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Leave empty on the Safety tips page, where the hero has the heading.", "default": "10 safety tips for <em>everyday</em> confidence" },
+    { "type": "range", "id": "limit", "label": "Tips to show", "min": 1, "max": 12, "step": 1, "default": 4 },
+    { "type": "text", "id": "featured", "label": "Pink tips (numbers, comma separated)", "default": "2" },
+    { "type": "text", "id": "link_label", "label": "Link", "default": "Read all 10 tips" },
+    { "type": "text", "id": "link_url", "label": "Link URL", "default": "/pages/safety-tips" }
+  ],
+  "blocks": [{
+    "type": "tip", "name": "Tip",
+    "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Trust your instincts" },
+      { "type": "textarea", "id": "text", "label": "Text" }
+    ]
+  }],
+  "max_blocks": 12,
+  "presets": [{
+    "name": "Feisty safety tips",
+    "blocks": [
+      { "type": "tip", "settings": { "title": "Be aware of your surroundings", "text": "Stay alert, especially in unfamiliar places. Keep your phone down and be present." } },
+      { "type": "tip", "settings": { "title": "Trust your instincts", "text": "If something feels wrong, it probably is. Remove yourself from the situation." } },
+      { "type": "tip", "settings": { "title": "Plan your route", "text": "Know where you’re going before you leave, and let someone know which way you’re heading." } },
+      { "type": "tip", "settings": { "title": "Keep your phone ready", "text": "Keep it charged, with important numbers easy to reach. Share your location with someone you trust." } },
+      { "type": "tip", "settings": { "title": "Travel smart", "text": "Use well-lit, busy routes. Avoid isolated areas, especially at night. Use reputable transport services." } },
+      { "type": "tip", "settings": { "title": "Set boundaries", "text": "Be confident saying no. You don’t owe anyone your time, attention or personal space." } },
+      { "type": "tip", "settings": { "title": "Learn basic self-defence", "text": "Simple techniques can give you the confidence and time to get to safety." } },
+      { "type": "tip", "settings": { "title": "Keep essential safety tools", "text": "Carry a personal safety kit with tools like a personal alarm, whistle or other legal self-defence devices." } },
+      { "type": "tip", "settings": { "title": "Stay connected", "text": "Keep in touch with family or friends. Share your location and let someone know when you arrive safely." } },
+      { "type": "tip", "settings": { "title": "Look out for other women", "text": "Support and empower each other. A safer world is built when women look out for women." } }
+    ]
+  }]
+}
+{% endschema %}

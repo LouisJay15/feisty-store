@@ -1,0 +1,54 @@
+{%- comment -%} "Four groups. Zero guesswork." Each block is a group card; one can be highlighted (pink). {%- endcomment -%}
+<div class="fy">
+  <section class="fy-section fy-pad" style="border-top:1px solid rgba(255,255,255,.12)">
+    <div class="fy-container fy-stack" style="gap:40px">
+      <div class="fy-head-row">
+        {% render 'fy-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading, lead: section.settings.lead %}
+        {%- if section.settings.link_label != blank -%}
+          <div data-reveal style="--fy-d:2"><a class="fy-link" href="{{ section.settings.link_url | escape }}">{{ section.settings.link_label | escape }}{% render 'fy-reach' %}</a></div>
+        {%- endif -%}
+      </div>
+      <div class="fy-grid" style="--fy-min:240px">
+        {%- for block in section.blocks -%}
+          <div class="fy-group-card{% if block.settings.highlight %} fy-hot{% endif %}" data-reveal style="--fy-d:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+            <span class="fy-dots" aria-hidden="true">{% for i in (1..forloop.index) %}<i></i>{% endfor %}</span>
+            <h3 class="fy-h3">{{ block.settings.title | escape }}</h3>
+            <p>{{ block.settings.text | escape }}</p>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Feisty groups",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What’s inside" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Four groups. <em>Zero</em> guesswork." },
+    { "type": "richtext", "id": "lead", "label": "Intro", "default": "<p>Each kit is organised so the right thing is in reach when you need it.</p>" },
+    { "type": "text", "id": "link_label", "label": "Link", "default": "See every item, kit by kit" },
+    { "type": "text", "id": "link_url", "label": "Link URL", "default": "/pages/whats-inside" }
+  ],
+  "blocks": [{
+    "type": "group", "name": "Group",
+    "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "For your car keys" },
+      { "type": "textarea", "id": "text", "label": "Text" },
+      { "type": "checkbox", "id": "highlight", "label": "Highlight", "default": false }
+    ]
+  }],
+  "max_blocks": 6,
+  "presets": [{
+    "name": "Feisty groups",
+    "blocks": [
+      { "type": "group", "settings": { "title": "For your car keys", "text": "Small tools that live on your keys, so they’re in your hand when you need them." } },
+      { "type": "group", "settings": { "title": "For your preparedness", "text": "The practical things you’ll be glad you packed." } },
+      { "type": "group", "settings": { "title": "For your back-up", "text": "Extra cover for the moments that don’t go to plan." } },
+      { "type": "group", "settings": { "title": "A few freebies", "text": "Little extras in every kit.", "highlight": true } }
+    ]
+  }]
+}
+{% endschema %}

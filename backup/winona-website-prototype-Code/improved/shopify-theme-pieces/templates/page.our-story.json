@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "hero": { "type": "feisty-page-hero", "settings": { "style": "purple", "eyebrow": "Our story", "heading": "Made by a woman who <em>believes</em> in women.", "lead": "<p>Feisty™ was born from Winona Thompson’s passion for helping women become stronger, more confident and more independent.</p>" } },
+    "why": { "type": "feisty-text" },
+    "values": { "type": "feisty-groups", "settings": { "eyebrow": "What we stand for", "heading": "Protect. Prepare. <em>Empower.</em>", "lead": "", "link_label": "" }, "blocks": { "v1": { "type": "group", "settings": { "title": "Protect", "text": "Practical tools within reach, so you can act when it matters." } }, "v2": { "type": "group", "settings": { "title": "Prepare", "text": "Simple habits and the right kit, so you feel ready wherever you go." } }, "v3": { "type": "group", "settings": { "title": "Empower", "text": "Confidence that carries into every part of your life, money included.", "highlight": true } } }, "block_order": ["v1", "v2", "v3"] },
+    "founder": { "type": "feisty-founder" },
+    "kits": { "type": "feisty-kits", "settings": { "collection": "feisty-boxes", "eyebrow": "Start here", "heading": "Pick your <em>kit</em>", "intro": "", "background": "bg-white", "anchor": "choose" } }
+  },
+  "order": ["hero", "why", "values", "founder", "kits"]
+}

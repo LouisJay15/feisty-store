@@ -1,0 +1,6 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": { "whatsapp": { "type": "feisty-whatsapp" } },
+  "order": ["whatsapp"]
+}

@@ -1,0 +1,39 @@
+{%- comment -%}
+  Kit product page: "Everything in the box", from the product metafield custom.kit_items
+  (list of single-line text, see METAFIELDS.md). Also shows the Cam Edition's memorial line
+  (custom.memorial) and the 18+ note for kits with pepper spray or a taser (product tag "18-plus").
+{%- endcomment -%}
+{%- liquid
+  assign items = product.metafields.custom.kit_items.value
+-%}
+<div class="fy">
+  {%- if product.metafields.custom.memorial != blank or product.tags contains '18-plus' -%}
+    <div class="fy-container fy-stack" style="gap:14px;padding-block:24px">
+      {%- if product.metafields.custom.memorial != blank -%}<p class="fy-memorial">{{ product.metafields.custom.memorial | escape }}</p>{%- endif -%}
+      {%- if product.tags contains '18-plus' -%}{% render 'feisty-age-note' %}{%- endif -%}
+    </div>
+  {%- endif -%}
+  {%- if items.size > 0 -%}
+    <section class="fy-section fy-pad fy-bg-blush fy-on-light" style="--fy-pink:#7B1E8F">
+      <div class="fy-container fy-stack" style="gap:40px">
+        {%- capture heading -%}{{ 'feisty.kit.items_heading_html' | t: count: items.size }}{%- endcapture -%}
+        {% render 'fy-head', eyebrow: section.settings.eyebrow, heading: heading %}
+        <ul class="fy-items" data-reveal style="--fy-d:2">
+          {%- for item in items -%}<li>{{ item | escape }}</li>{%- endfor -%}
+        </ul>
+      </div>
+    </section>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Feisty kit items",
+  "tag": "div",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Everything in the box" }
+  ],
+  "presets": [{ "name": "Feisty kit items" }]
+}
+{% endschema %}

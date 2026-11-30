@@ -1,0 +1,85 @@
+{%- comment -%}
+  "Meet FEISTY™": the keychain's colours. Each block is a colour (name, swatch colour, photo); pressing a
+  swatch swaps the photo (feisty-motion.js). Port of the prototype's colour picker on feisty/index.html.
+{%- endcomment -%}
+{%- liquid
+  assign start = section.settings.start | minus: 1
+  assign first = section.blocks[start] | default: section.blocks.first
+-%}
+<div class="fy">
+  <section class="fy-section fy-pad">
+    <div class="fy-container fy-stack" style="gap:40px">
+      <div class="fy-split">
+        <div class="fy-stack" style="gap:24px">
+          {% render 'fy-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading, lead: section.settings.lead %}
+          <div class="fy-stack" data-reveal style="gap:12px;--fy-d:3">
+            <span class="fy-opt-label" id="fy-colour-label-{{ section.id }}">{{ 'feisty.colours.label' | t }} <span data-fy-colour-name style="color:#fff">{{ first.settings.name | escape }}</span></span>
+            <div class="fy-swatches" data-fy-colours role="group" aria-labelledby="fy-colour-label-{{ section.id }}" style="gap:12px">
+              {%- for block in section.blocks -%}
+                {%- liquid
+                  assign src = ''
+                  assign srcset = ''
+                  if block.settings.image
+                    assign src = block.settings.image | image_url: width: 720
+                    capture srcset
+                      echo block.settings.image | image_url: width: 360
+                      echo ' 360w, '
+                      echo block.settings.image | image_url: width: 540
+                      echo ' 540w, '
+                      echo block.settings.image | image_url: width: 720
+                      echo ' 720w'
+                    endcapture
+                  endif
+                -%}
+                <button class="fy-swatch" type="button" style="background:{{ block.settings.colour }}" aria-pressed="{% if block == first %}true{% else %}false{% endif %}" aria-label="{{ block.settings.name | escape }}" data-name="{{ block.settings.name | escape }}" data-src="{{ src }}" data-srcset="{{ srcset | strip }}" data-alt="{{ 'feisty.colours.alt' | t: colour: block.settings.name | escape }}" {{ block.shopify_attributes }}></button>
+              {%- endfor -%}
+            </div>
+          </div>
+          {%- if section.settings.link_label != blank -%}
+            <div data-reveal style="--fy-d:4"><a class="fy-link" href="{{ section.settings.link_url | escape }}">{{ section.settings.link_label | escape }}{% render 'fy-reach' %}</a></div>
+          {%- endif -%}
+        </div>
+        <div class="fy-gallery-main" data-fy-gallery data-reveal="scale" style="aspect-ratio:1/1;max-width:520px;justify-self:end;width:100%;--fy-d:1">
+          {%- if first.settings.image -%}
+            {{ first.settings.image | image_url: width: 720 | image_tag: loading: 'lazy', widths: '360, 540, 720', sizes: '(min-width: 861px) 520px, 100vw', alt: 'feisty.colours.alt' | t: colour: first.settings.name }}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Feisty colour picker",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Meet FEISTY™" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "The keychain in <em>every</em> kit." },
+    { "type": "richtext", "id": "lead", "label": "Intro", "default": "<p>Your FEISTY™ keychain comes in six colours. Pick one to see it.</p>" },
+    { "type": "range", "id": "start", "label": "Colour shown first", "min": 1, "max": 8, "step": 1, "default": 3 },
+    { "type": "text", "id": "link_label", "label": "Link", "default": "Compare all three kits" },
+    { "type": "text", "id": "link_url", "label": "Link URL", "default": "/pages/whats-inside" }
+  ],
+  "blocks": [{
+    "type": "colour", "name": "Colour",
+    "settings": [
+      { "type": "text", "id": "name", "label": "Name", "default": "Pink" },
+      { "type": "color", "id": "colour", "label": "Swatch", "default": "#F06BAA" },
+      { "type": "image_picker", "id": "image", "label": "Photo" }
+    ]
+  }],
+  "max_blocks": 8,
+  "presets": [{
+    "name": "Feisty colour picker",
+    "blocks": [
+      { "type": "colour", "settings": { "name": "Teal", "colour": "#1E9A9A" } },
+      { "type": "colour", "settings": { "name": "Blue", "colour": "#2F6FDB" } },
+      { "type": "colour", "settings": { "name": "Pink", "colour": "#F06BAA" } },
+      { "type": "colour", "settings": { "name": "Black", "colour": "#17191A" } },
+      { "type": "colour", "settings": { "name": "Red", "colour": "#D7263D" } },
+      { "type": "colour", "settings": { "name": "Shocking Green", "colour": "#39D353" } }
+    ]
+  }]
+}
+{% endschema %}

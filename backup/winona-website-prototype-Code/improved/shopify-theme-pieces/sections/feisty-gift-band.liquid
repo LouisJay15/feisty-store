@@ -1,0 +1,29 @@
+{%- comment -%} The pink gift band: "A gift that says “I’ve got you.”" {%- endcomment -%}
+<div class="fy">
+  <section class="fy-section fy-band-pink fy-bg-pink fy-clip" style="padding:88px 0">
+    <img class="fy-watermark" src="{{ 'wt-mark-purple.svg' | asset_url }}" alt="" width="830" height="1974" loading="lazy" style="right:6%;top:-260px;height:900px;width:auto" data-parallax="0.06">
+    <div class="fy-container fy-stack" style="gap:20px;position:relative">
+      <h2 class="fy-h2" data-reveal style="max-width:760px;font-size:clamp(40px,5vw,74px);--fy-d:0">{{ section.settings.heading | replace: '<em>', '<em class="fy-serif">' }}</h2>
+      {%- if section.settings.lead != blank -%}
+        <div class="fy-lead" data-reveal style="color:var(--fy-plum);max-width:520px;--fy-d:1">{{ section.settings.lead }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <div data-reveal style="--fy-d:2"><a class="fy-btn fy-btn-dark" href="{{ section.settings.button_link | escape }}">{{ section.settings.button_label | escape }}{% render 'fy-reach' %}</a></div>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Feisty gift band",
+  "tag": "div",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "A gift that says <em>“I’ve got you.”</em>" },
+    { "type": "richtext", "id": "lead", "label": "Text", "default": "<p>For a daughter heading off to study, a friend who travels for work, or for yourself.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Shop the kits" },
+    { "type": "text", "id": "button_link", "label": "Button link", "default": "#kits" }
+  ],
+  "presets": [{ "name": "Feisty gift band" }]
+}
+{% endschema %}

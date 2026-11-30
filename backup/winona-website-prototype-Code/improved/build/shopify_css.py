@@ -1,0 +1,130 @@
+"""Generate the Shopify theme's Feisty CSS from the prototype's site.css (brief, section 9).
+
+    python3 shopify_css.py   ->  ../shopify-theme-pieces/assets/feisty-sections.css
+
+Fabric (the live theme) has its own header, footer, cart drawer and many generic class names
+(.section, .button, .grid ...). So the Feisty sections use the prototype's classes with a `fy-`
+prefix, inside a wrapper <div class="fy">. This script:
+  - keeps the Feisty and shared rules, and drops the advice-only, header, footer, cart, booking,
+    form and WhatsApp rules (the theme and snippets/whatsapp-widget.liquid handle those);
+  - prefixes every class (.btn -> .fy-btn), scopes every selector under .fy, turns body.feisty into
+    .fy and html.js into html.fy-js, and prefixes keyframe names;
+  - drops @font-face (snippets/feisty-fonts.liquid declares the fonts with asset_url).
+It stays mobile first, because site.css is.
+"""
+import os
+import re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, '..', 'site', 'assets', 'css', 'site.css')
+OUT = os.path.join(HERE, '..', 'shopify-theme-pieces', 'assets', 'feisty-sections.css')
+
+DROP_CLASSES = {
+    'advice', 'site-header', 'header-inner', 'scrolled', 'brand', 'brand-word', 'brand-feisty', 'main-nav', 'nav-open',
+    'header-actions', 'icon-btn', 'cart-count', 'menu-toggle', 'bars', 'bar', 'header-cta', 'site-footer', 'footer-top',
+    'footer-h', 'footer-col', 'footer-brand', 'footer-bottom', 'links', 'sister', 'thumb', 'action-bar', 'round',
+    'drawer', 'drawer-scrim', 'cart-open', 'lines', 'line', 'total', 'note', 'empty', 'toast', 'wa-fab', 'wa-panel',
+    'wa-head', 'wa-line', 'wa-who', 'wa-name', 'wa-num', 'skip', 'rail', 'railed', 'r-top', 'r-fill', 'r-dot', 'r-end',
+    'r-spike', 'ends', 'booking', 'booking-status', 'choice', 'days', 'field', 'input', 'select', 'textarea', 'check',
+    'inline-form', 'pill-input', 'form-grid', 'form-done', 'form-error', 'full', 'faqs', 'faq', 'plus', 'answer', 'prose',
+    'callout', 'article-meta', 'page-hero', 'crumbs', 'hero-grid', 'hero-copy', 'hero-art', 'hp', 'link-btn', 'consent',
+    'consent-actions', 'kv', 'narrow', 'sr-only', 'compare-wrap-unused'}
+DROP_SELECTORS = ('::view-transition', ':focus-visible', '[aria-invalid', 'picture')
+BODY = re.compile(r'(?<![.\w-])body\b')  # the <body> element, not the .body class
+
+
+def split_top(css):
+    """Top-level items: (prelude, body) for blocks and ('', text) for comments are dropped."""
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    items, i, n = [], 0, len(css)
+    while i < n:
+        j = css.find('{', i)
+        if j < 0:
+            break
+        prelude = css[i:j].strip()
+        depth, k = 1, j + 1
+        while depth and k < n:
+            depth += {'{': 1, '}': -1}.get(css[k], 0)
+            k += 1
+        items.append((prelude, css[j + 1:k - 1]))
+        i = k
+    return items
+
+
+def classes(sel):
+    return set(re.findall(r'\.([A-Za-z][\w-]*)', sel))
+
+
+def scope(sel):
+    sel = sel.strip()
+    sel = re.sub(r'^body\.feisty\b', '.feisty', sel)  # the Feisty page body = the .fy wrapper
+    if sel.startswith(':root'):
+        return '.fy'
+    if any(d in sel for d in DROP_SELECTORS) or BODY.search(sel):
+        return None
+    if classes(sel) & DROP_CLASSES:
+        return None
+    if not classes(sel) and not sel.startswith(':root'):
+        return None  # plain element rules (html, img, a, h1 ...): the base rules at the top of the file cover them
+    js = sel.startswith('html.js')
+    sel = re.sub(r'^html\.js\s*', '', sel)
+    sel = re.sub(r'\.([A-Za-z][\w-]*)', lambda m: '.fy' if m.group(1) == 'feisty' else '.fy-' + m.group(1), sel)
+    if sel.startswith('.fy') and (len(sel) == 3 or sel[3] in ' .:['):
+        out = sel
+    else:
+        out = '.fy ' + sel
+    return ('html.fy-js ' + out) if js else out
+
+
+def rename_animations(body):
+    return re.sub(r'\b(animation(?:-name)?\s*:\s*)([^;]+)', lambda m: m.group(1) + re.sub(r'\b(marquee|float|mark-draw|mark-fill|faq-in)\b', r'fy-\1', m.group(2)), body)
+
+
+def rules(items):
+    out = []
+    for prelude, body in items:
+        if prelude.startswith('@media'):
+            inner = rules(split_top(body))
+            if inner:
+                out.append(f'{prelude} {{\n' + '\n'.join('  ' + r for r in inner) + '\n}')
+        elif prelude.startswith('@keyframes'):
+            name = prelude.split()[1]
+            if name.startswith('vt-'):
+                continue
+            out.append(f'@keyframes fy-{name} {{ {" ".join(body.split())} }}')
+        elif prelude.startswith('@'):
+            continue  # @font-face, @view-transition
+        else:
+            sels = [s for s in (scope(x) for x in prelude.split(',')) if s]
+            if sels:
+                out.append(', '.join(sels) + ' { ' + rename_animations(' '.join(body.split())) + ' }')
+    return out
+
+
+def main():
+    css = open(SRC).read()
+    out = rules(split_top(css))
+    head = ('/* Feisty sections for the Shopify theme. GENERATED by improved/build/shopify_css.py from the prototype\'s\n'
+            '   site.css: edit site.css and run the script again, don\'t edit this file. Every class is prefixed fy- and\n'
+            '   scoped under .fy (the wrapper of each feisty-* section), so it can\'t clash with Fabric\'s own classes. */\n'
+            '.fy { font-family: var(--fy-sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }\n'
+            '.fy *, .fy *::before, .fy *::after { box-sizing: border-box; }\n'
+            '.fy img { max-width: 100%; height: auto; display: block; }\n'
+            '.fy a { color: inherit; }\n'
+            '.fy h1, .fy h2, .fy h3, .fy h4 { margin: 0; text-wrap: balance; }\n'
+            '.fy p { margin: 0; text-wrap: pretty; }\n'
+            '.fy ul { margin: 0; padding: 0; }\n'
+            '.fy button { font: inherit; }\n'
+            '.fy :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }\n'
+            '.fy [hidden] { display: none !important; }\n'
+            '.fy .fy-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }\n')
+    text = head + '\n'.join(out) + '\n'
+    # custom properties keep their names but get an fy- prefix too (var(--pink) -> var(--fy-pink))
+    text = re.sub(r'--(?!fy-)([a-z][\w-]*)', r'--fy-\1', text)
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    open(OUT, 'w').write(text)
+    print(f'{len(out)} rules, {len(text) // 1024} KB -> {OUT}')
+
+
+if __name__ == '__main__':
+    main()

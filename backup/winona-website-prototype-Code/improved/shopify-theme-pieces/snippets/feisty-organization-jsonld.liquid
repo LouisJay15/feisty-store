@@ -1,0 +1,17 @@
+{%- comment -%}
+  Organization structured data for the home page. Render from layout/theme.liquid:
+  {% if request.page_type == 'index' %}{% render 'feisty-organization-jsonld' %}{% endif %}
+  Product structured data: most Online Store 2.0 themes already print
+  {{ product | structured_data }} on product pages; keep that and don't duplicate it.
+{%- endcomment -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    "url": {{ request.origin | append: routes.root_url | json }},
+    {%- if settings.logo != blank %}"logo": {{ settings.logo | image_url: width: 600 | prepend: 'https:' | json }},{% endif %}
+    {%- if shop.email != blank %}"email": {{ shop.email | json }},{% endif %}
+    "founder": { "@type": "Person", "name": "Winona Thompson" }
+  }
+</script>

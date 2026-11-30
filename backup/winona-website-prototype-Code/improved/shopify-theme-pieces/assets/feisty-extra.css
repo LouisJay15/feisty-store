@@ -1,0 +1,19 @@
+/* Shopify-only pieces of the Feisty theme (hand-written; feisty-sections.css is generated). Mobile first. */
+/* Sticky add to cart on kit pages: phones only; 88px kept clear on the right for the WhatsApp button */
+.fy.fy-sticky-atc { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; padding: 12px calc(88px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) 16px; background: rgba(42,13,51,.96); border-top: 1px solid rgba(255,255,255,.14); }
+.fy.fy-sticky-atc[hidden] { display: none; }
+.fy.fy-sticky-atc .fy-btn { flex: 1 1 auto; }
+@media (min-width: 761px) { .fy.fy-sticky-atc { display: none !important; } }
+/* 18+ line on the pepper-spray and taser kits */
+.fy .fy-age-note { padding: 14px 18px; border-radius: 14px; background: rgba(255,95,168,.14); border: 1px solid rgba(255,95,168,.4); color: #fff; font-size: 15px; }
+.fy .fy-age-note strong { display: inline-block; margin-right: 8px; padding: 2px 8px; border-radius: 999px; background: var(--fy-pink); color: var(--fy-plum); font-weight: 800; }
+/* Checkout acceptance (snippets/feisty-terms-acceptance.liquid). Neutral, so it sits well in Fabric's cart
+   drawer and cart page: it takes the theme's colours and font. */
+.feisty-terms { margin: 12px 0 14px; font-size: 13px; line-height: 1.5; text-align: left; }
+.feisty-terms__check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+.feisty-terms__check input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: #7B1E8F; cursor: pointer; }
+.feisty-terms__check a { text-decoration: underline; text-underline-offset: 2px; color: inherit; }
+.feisty-terms.is-invalid .feisty-terms__check input { outline: 2px solid #B3261E; outline-offset: 2px; }
+.feisty-terms__error { margin: 8px 0 0 34px; color: #B3261E; font-weight: 600; }
+.feisty-terms__error[hidden] { display: none; }
+.feisty-terms-section { max-width: 760px; margin: 0 auto; padding: 0 20px 32px; }

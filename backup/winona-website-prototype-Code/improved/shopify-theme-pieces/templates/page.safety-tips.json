@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "hero": { "type": "feisty-page-hero", "settings": { "style": "plum", "eyebrow": "Be aware. Be prepared. Be confident.", "heading": "10 safety tips for <em>everyday</em> confidence.", "lead": "<p>Personal safety is about awareness, preparation and confidence. These ten tips help you stay alert, plan ahead and feel in control, whether you’re walking to your car, travelling for work, studying late or out with friends.</p>" } },
+    "marquee": { "type": "feisty-marquee", "blocks": { "w1": { "type": "word", "settings": { "text": "Be prepared" } }, "w2": { "type": "word", "settings": { "text": "Be confident" } }, "w3": { "type": "word", "settings": { "text": "Be <em>Feisty</em>" } }, "w4": { "type": "word", "settings": { "text": "Protect" } }, "w5": { "type": "word", "settings": { "text": "Prepare" } }, "w6": { "type": "word", "settings": { "text": "Empower" } } }, "block_order": ["w1", "w2", "w3", "w4", "w5", "w6"] },
+    "tips": { "type": "feisty-tips", "settings": { "heading": "", "limit": 10, "featured": "1,7", "link_label": "" } },
+    "alarm": { "type": "feisty-alarm-steps", "settings": { "style": "light", "heading": "How to use a personal <em>safety alarm</em>", "lead": "<p>One pull of the pin sets off a loud 130dB siren to attract attention and deter an attacker. Keep it on your car keys or handbag strap so it’s ready the moment you need it.</p>" } },
+    "kits": { "type": "feisty-kits", "settings": { "collection": "feisty-boxes", "eyebrow": "Carry the essentials", "heading": "Pick your <em>kit</em>", "intro": "", "anchor": "choose" } }
+  },
+  "order": ["hero", "marquee", "tips", "alarm", "kits"]
+}

@@ -1,0 +1,109 @@
+{%- comment -%}
+  Feisty kit grid: the prototype's kit cards, driven by real products, so prices, sale prices, stock
+  and images come from the admin. Metafields (see METAFIELDS.md): custom.items_count ("12+"),
+  custom.tagline (the one-line blurb), custom.colour_note (e.g. the Cam's fixed purple).
+  Colour swatches come from the product's Colour option (Shopify swatches, or the prototype colours).
+  On a product page it skips the product being viewed ("the other kits").
+{%- endcomment -%}
+{%- liquid
+  assign colour_map = 'teal:#1E9A9A,blue:#2F6FDB,pink:#F06BAA,black:#17191A,red:#D7263D,shocking green:#39D353,green:#39D353,purple:#7B1E8F' | split: ','
+  assign shown = 0
+  assign total = section.settings.collection.products.size
+  if product and section.settings.collection != blank
+    for p in section.settings.collection.products
+      if p.id == product.id
+        assign total = total | minus: 1
+      endif
+    endfor
+  endif
+  assign sizes = '(min-width: 1048px) 390px, (min-width: 688px) 50vw, 100vw'
+  if total < 3
+    assign sizes = '(min-width: 688px) 50vw, 100vw'
+  endif
+-%}
+<div class="fy">
+  <section class="fy-section fy-pad fy-{{ section.settings.background }} fy-on-light" id="{{ section.settings.anchor | default: 'kits' | handleize }}">
+    <div class="fy-container fy-stack" style="gap:40px">
+      {% render 'fy-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading, lead: section.settings.intro %}
+      <div class="fy-grid" style="--fy-min:320px">
+        {%- for p in section.settings.collection.products limit: 12 -%}
+          {%- if product and p.id == product.id -%}{%- continue -%}{%- endif -%}
+          {%- if shown >= section.settings.limit -%}{%- break -%}{%- endif -%}
+          {%- assign shown = shown | plus: 1 -%}
+          {%- assign variant = p.selected_or_first_available_variant -%}
+          {%- assign dark = false -%}
+          {%- if section.settings.dark_last and forloop.last -%}{%- assign dark = true -%}{%- endif -%}
+          <article class="fy-kit-card{% if dark %} fy-dark{% endif %}" data-reveal style="--fy-d:{{ forloop.index0 }}">
+            <a class="fy-media" href="{{ p.url }}">
+              {%- if p.metafields.custom.items_count != blank -%}<span class="fy-badge fy-l">{{ p.metafields.custom.items_count | escape }} {{ 'feisty.kits.items' | t }}</span>{%- endif -%}
+              {%- if p.compare_at_price > p.price -%}<span class="fy-badge fy-r">{{ 'feisty.kits.on_sale' | t }}</span>{%- endif -%}
+              {%- if p.featured_image -%}
+                {{ p.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: sizes, widths: '360, 540, 720, 900', alt: p.featured_image.alt | default: p.title }}
+              {%- endif -%}
+            </a>
+            <div class="fy-body">
+              <h3 class="fy-h3" style="font-size:26px">{{ p.title | escape }}</h3>
+              {%- if p.metafields.custom.tagline != blank -%}
+                <p>{{ p.metafields.custom.tagline | escape }}</p>
+              {%- elsif p.description != blank -%}
+                <p>{{ p.description | strip_html | truncatewords: 22 | escape }}</p>
+              {%- endif -%}
+              {%- for option in p.options_with_values -%}
+                {%- assign oname = option.name | downcase -%}
+                {%- if oname contains 'colour' or oname contains 'color' -%}{%- unless oname contains 'gift' -%}
+                  {%- assign colour_list = option.values | join: ', ' -%}
+                  <div class="fy-swatches" role="img" aria-label="{{ 'feisty.kits.available_in' | t: colours: colour_list | escape }}">
+                    {%- for value in option.values -%}
+                      {%- assign hex = value.swatch.color -%}
+                      {%- if hex == blank -%}
+                        {%- assign key = value | downcase | append: ':' -%}
+                        {%- for pair in colour_map -%}{%- if pair contains key -%}{%- assign hex = pair | split: ':' | last -%}{%- endif -%}{%- endfor -%}
+                      {%- endif -%}
+                      <span class="fy-swatch" style="background:{{ hex | default: '#999' }}" title="{{ value | escape }}"></span>
+                    {%- endfor -%}
+                  </div>
+                {%- endunless -%}{%- endif -%}
+              {%- endfor -%}
+              {%- if p.metafields.custom.colour_note != blank -%}<p class="fy-small" style="color:inherit;opacity:.8">{{ p.metafields.custom.colour_note | escape }}</p>{%- endif -%}
+              <div class="fy-price"><b>{{ p.price | money_without_trailing_zeros }}</b>{%- if p.compare_at_price > p.price -%}<s>{{ p.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}</div>
+              <div class="fy-buy-row" style="gap:10px">
+                {%- form 'product', p -%}
+                  <input type="hidden" name="id" value="{{ variant.id }}">
+                  <button class="fy-btn {% if dark %}fy-btn-primary{% else %}fy-btn-dark{% endif %} js-add-to-cart" type="submit" name="add"{% unless variant.available %} disabled{% endunless %}>
+                    {%- if variant.available -%}{{ 'feisty.kits.add_to_cart' | t }}{%- else -%}{{ 'feisty.kits.sold_out' | t }}{%- endif -%}
+                  </button>
+                {%- endform -%}
+                <a class="fy-btn fy-btn-ghost" href="{{ p.url }}">{{ 'feisty.kits.details' | t }}</a>
+              </div>
+            </div>
+          </article>
+        {%- else -%}
+          <p>{{ 'feisty.kits.no_kits' | t }}</p>
+        {%- endfor -%}
+      </div>
+      {%- if section.settings.link_label != blank -%}
+        <div data-reveal style="--fy-d:2"><a class="fy-link" href="{{ section.settings.link_url | escape }}">{{ section.settings.link_label | escape }}{% render 'fy-reach' %}</a></div>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Feisty kits",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Choose your kit" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Three kits. Pick how <em>prepared</em> you want to be." },
+    { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p>Every kit is split into the same four groups: for your car keys, for your preparedness, for your back-up, plus a few freebies.</p>" },
+    { "type": "collection", "id": "collection", "label": "Kits collection" },
+    { "type": "range", "id": "limit", "label": "Kits to show", "min": 1, "max": 6, "step": 1, "default": 3 },
+    { "type": "checkbox", "id": "dark_last", "label": "Dark card for the last kit", "default": true },
+    { "type": "select", "id": "background", "label": "Background", "options": [{ "value": "bg-blush", "label": "Blush" }, { "value": "bg-white", "label": "White" }], "default": "bg-blush" },
+    { "type": "text", "id": "anchor", "label": "Anchor", "info": "Buttons can link to #kits", "default": "kits" },
+    { "type": "text", "id": "link_label", "label": "Link under the kits" },
+    { "type": "text", "id": "link_url", "label": "Link URL", "default": "/pages/whats-inside" }
+  ],
+  "presets": [{ "name": "Feisty kits" }]
+}
+{% endschema %}

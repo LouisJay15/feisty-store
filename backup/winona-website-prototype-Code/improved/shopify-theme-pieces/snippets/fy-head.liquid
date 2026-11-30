@@ -1,0 +1,23 @@
+{%- comment -%}
+  Section heading in the prototype's style: eyebrow with two dots, a big heading whose <em> words turn
+  into the italic serif, and an optional lead. Text settings are escaped; rich text comes from Shopify sanitised.
+  {% render 'fy-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading, lead: section.settings.lead, tag: 'h2' %}
+{%- endcomment -%}
+{%- liquid
+  assign tag = tag | default: 'h2'
+  assign heading_class = 'fy-h2'
+  if tag == 'h1'
+    assign heading_class = 'fy-h1'
+  endif
+-%}
+<div class="fy-head">
+  {%- if eyebrow != blank -%}
+    <div data-reveal style="--fy-d:0"><div class="fy-eyebrow"><span class="fy-dots" aria-hidden="true"><i></i><i></i></span>{{ eyebrow | escape }}</div></div>
+  {%- endif -%}
+  {%- if heading != blank -%}
+    <{{ tag }} class="{{ heading_class }}" data-reveal style="--fy-d:1">{{ heading | replace: '<em>', '<em class="fy-serif">' }}</{{ tag }}>
+  {%- endif -%}
+  {%- if lead != blank -%}
+    <div class="fy-lead" data-reveal style="--fy-d:2">{{ lead }}</div>
+  {%- endif -%}
+</div>

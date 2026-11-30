@@ -49,8 +49,9 @@ yarn-error.log*
 .env*
 !.env.example
 
-# vercel
+# vercel and netlify build output
 .vercel
+.netlify
 
 # typescript
 *.tsbuildinfo

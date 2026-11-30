@@ -29,6 +29,8 @@ const shop: PublicApi = {
   createOrder: vi.fn(async () => ({ id: "real", number: 1 })),
   findCustomerOrder: vi.fn(async () => null),
   markWhatsAppOpened: vi.fn(async () => false),
+  paymentTarget: vi.fn(async () => null),
+  recordPayfastPayment: vi.fn(async () => "not-found" as const),
 };
 vi.mock("@/server/backend", () => ({ getBackend: () => ({ public: shop }) }));
 

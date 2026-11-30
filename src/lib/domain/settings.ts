@@ -227,6 +227,8 @@ export const settingsSchema = z.object({
       whatsapp: z.boolean().default(true),
       cashOnDelivery: z.boolean().default(true),
       bankTransfer: z.boolean().default(false),
+      /** Card and instant EFT through Payfast — offered only when the server has its keys. */
+      payfast: z.boolean().default(false),
       /** Account name, IBAN, reference to use… shown after the order. */
       bankTransferInstructions: text(1000),
       /** Shown on the confirmation page, e.g. "We call within 24 hours." */
@@ -337,11 +339,12 @@ export function isWhatsAppConfigured(settings: StoreSettings): boolean {
   return isValidWhatsAppNumber(settings.contact.whatsapp);
 }
 
-export type CheckoutMethod = "whatsapp" | "cod" | "bank_transfer";
+export type CheckoutMethod = "whatsapp" | "cod" | "bank_transfer" | "payfast";
 
 /** The checkout methods a shopper is offered, in display order. */
 export function enabledCheckoutMethods(settings: StoreSettings): CheckoutMethod[] {
   const methods: CheckoutMethod[] = [];
+  if (settings.checkout.payfast) methods.push("payfast");
   if (settings.checkout.cashOnDelivery) methods.push("cod");
   if (settings.checkout.bankTransfer) methods.push("bank_transfer");
   if (settings.checkout.whatsapp) methods.push("whatsapp");

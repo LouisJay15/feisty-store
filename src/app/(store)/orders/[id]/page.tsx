@@ -7,6 +7,7 @@ import { Container } from "@/components/store/HomeSections";
 import { Receipt, ReceiptLine, ReceiptRule } from "@/components/store/Receipt";
 import { RichText } from "@/components/store/RichText";
 import { WhatsAppHandoff } from "@/components/store/WhatsAppHandoff";
+import { buttonClass } from "@/components/ui/button";
 import { formatMoney } from "@/lib/domain/money";
 import { isWhatsAppHandoff } from "@/lib/domain/orders";
 import { isWhatsAppConfigured, moneyFormatOf } from "@/lib/domain/settings";
@@ -16,6 +17,8 @@ import { getDictionary, intlLocaleOf } from "@/lib/i18n";
 import { getBackend } from "@/server/backend";
 import { sha256 } from "@/server/crypto";
 import { publicDemoMode } from "@/server/env";
+import { payfastConfig, paymentForm } from "@/server/payfast";
+import { siteOrigin } from "@/server/request";
 import { getStorefront } from "@/server/storefront";
 
 /**
@@ -28,7 +31,7 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 type Props = {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ key?: string | string[] }>;
+  searchParams: Promise<{ key?: string | string[]; payment?: string | string[] }>;
 };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -47,8 +50,10 @@ const STEPS = ["received", "confirmed", "fulfilled", "completed"] as const;
 
 export default async function OrderPage({ params, searchParams }: Props) {
   const { id } = await params;
-  const rawKey = (await searchParams).key;
-  const key = Array.isArray(rawKey) ? rawKey[0] : rawKey;
+  const query = await searchParams;
+  const key = Array.isArray(query.key) ? query.key[0] : query.key;
+  // Where Payfast sent the shopper back from. A message only: never proof of payment.
+  const returnedFrom = Array.isArray(query.payment) ? query.payment[0] : query.payment;
   const { settings } = await getStorefront();
   const t = getDictionary(settings.store.language);
   const money = moneyFormatOf(settings);
@@ -126,6 +131,13 @@ export default async function OrderPage({ params, searchParams }: Props) {
   const stepIndex = STEPS.indexOf(order.status as (typeof STEPS)[number]);
   const cancelled = order.status === "cancelled" || order.status === "discarded";
 
+  // An unpaid Payfast order can be paid (again) from here, e.g. after a cancelled attempt.
+  const awaitingPayfast = order.paymentMethod === "payfast" && order.paymentStatus === "unpaid" && !cancelled;
+  const payfast = awaitingPayfast ? payfastConfig() : null;
+  const payNow = payfast
+    ? paymentForm(order, { origin: await siteOrigin(settings), accessToken: key, storeName: settings.store.name, config: payfast })
+    : null;
+
   return (
     <Container className="pt-8 sm:pt-12">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-14">
@@ -182,6 +194,30 @@ export default async function OrderPage({ params, searchParams }: Props) {
               <p className="font-medium">
                 {order.paymentStatus === "paid" ? t.order.paymentPaid : t.order.paymentUnpaid[order.paymentMethod]}
               </p>
+              {awaitingPayfast && (
+                <div className="mt-4 space-y-3 text-sm">
+                  {returnedFrom === "return" && (
+                    <p role="status" className="rounded-[var(--radius-control)] bg-info-soft px-4 py-3 font-medium text-info">
+                      {t.order.paymentReturned}
+                    </p>
+                  )}
+                  {returnedFrom === "cancelled" && (
+                    <p role="status" className="rounded-[var(--radius-control)] bg-warning-soft px-4 py-3 font-medium text-warning">
+                      {t.order.paymentCancelled}
+                    </p>
+                  )}
+                  {payNow && (
+                    <form method="post" action={payNow.action}>
+                      {payNow.fields.map(([name, value]) => (
+                        <input key={name} type="hidden" name={name} value={value} />
+                      ))}
+                      <button type="submit" className={buttonClass({ variant: "primary" })} data-testid="pay-now">
+                        {t.order.payNow}
+                      </button>
+                    </form>
+                  )}
+                </div>
+              )}
               {order.paymentMethod === "bank_transfer" && order.paymentStatus !== "paid" && !cancelled && (
                 <div className="mt-4 rounded-card border border-line p-4 text-sm">
                   <p className="font-semibold">{t.order.bankDetails}</p>

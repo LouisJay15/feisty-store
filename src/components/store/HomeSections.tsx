@@ -1,4 +1,4 @@
-import { ArrowRight, Banknote, Landmark, Store, Truck } from "lucide-react";
+import { ArrowRight, Banknote, CreditCard, Landmark, Store, Truck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -227,6 +227,7 @@ export function Highlights({ settings, t }: { settings: StoreSettings; t: Dictio
     items.push({ icon: <Store size={22} strokeWidth={1.6} />, title: t.highlights.pickup, text: t.highlights.pickupText });
   }
   for (const method of enabledCheckoutMethods(settings)) {
+    if (method === "payfast") items.push({ icon: <CreditCard size={22} strokeWidth={1.6} />, title: t.highlights.payfast, text: t.highlights.payfastText });
     if (method === "cod") items.push({ icon: <Banknote size={22} strokeWidth={1.6} />, title: t.highlights.cod, text: t.highlights.codText });
     if (method === "bank_transfer") items.push({ icon: <Landmark size={22} strokeWidth={1.6} />, title: t.highlights.bank, text: t.highlights.bankText });
     if (method === "whatsapp") items.push({ icon: <WhatsAppIcon size={21} />, title: t.highlights.whatsapp, text: t.highlights.whatsappText });

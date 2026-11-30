@@ -21,7 +21,7 @@ import type { Order, OrderEvent, OrderItem } from "./types";
  *  already carries it).
  */
 
-export const CHECKOUT_METHODS = ["cod", "bank_transfer", "whatsapp"] as const;
+export const CHECKOUT_METHODS = ["cod", "bank_transfer", "whatsapp", "payfast"] as const;
 
 const field = (max: number) => z.string().trim().max(max, "too_long").default("");
 
@@ -161,14 +161,16 @@ export function buildOrder(
       ? options.whatsappConfigured
         ? "WhatsApp order message prepared for the shopper."
         : "WhatsApp order message prepared as a preview only — no WhatsApp number is configured, so it could not be sent."
-      : "Order submitted on the website.",
+      : input.method === "payfast"
+        ? "Order submitted on the website; the shopper was sent to Payfast to pay."
+        : "Order submitted on the website.",
   };
   if (input.adult) created.note = `${created.note} ${ADULT_CONFIRMED_NOTE}`;
 
   return {
     channel: isWhatsApp ? "whatsapp" : "web",
     status: isWhatsApp ? "prepared" : "received",
-    paymentMethod: isWhatsApp ? "whatsapp" : input.method === "bank_transfer" ? "bank_transfer" : "cod",
+    paymentMethod: input.method,
     paymentStatus: "unpaid",
     currency: settings.store.currency,
     items,

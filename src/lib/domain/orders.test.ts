@@ -151,6 +151,16 @@ describe("checkout", () => {
     expect(order.events[0].note).toContain(ADULT_CONFIRMED_NOTE);
   });
 
+  it("saves a Payfast order as a website order, received and unpaid, only when Payfast is on", () => {
+    const input = checkoutSchema.parse({ ...valid, method: "payfast" });
+    const quote = quoteCart(input.lines, [mug], settings, "standard");
+    expect(checkoutErrors(input, settings, quote).method).toBe("method_disabled");
+    const withPayfast = { ...settings, checkout: { ...settings.checkout, payfast: true } };
+    expect(checkoutErrors(input, withPayfast, quote)).toEqual({});
+    const order = buildOrder(input, quote, withPayfast, new Date(), { whatsappConfigured: true });
+    expect(order).toMatchObject({ channel: "web", status: "received", paymentMethod: "payfast", paymentStatus: "unpaid" });
+  });
+
   it("recognises plausible phone numbers", () => {
     expect(isPlausiblePhone("+44 7700 900123")).toBe(true);
     expect(isPlausiblePhone("(555) 010-0199")).toBe(true);
@@ -229,7 +239,7 @@ describe("WhatsApp messages", () => {
     free: "Free",
     total: "Total",
     payment: "Payment",
-    paymentMethods: { cod: "Cash on delivery", bank_transfer: "Bank transfer", whatsapp: "To arrange in this chat" },
+    paymentMethods: { cod: "Cash on delivery", bank_transfer: "Bank transfer", whatsapp: "To arrange in this chat", payfast: "Payfast" },
     name: "Name",
     phone: "Phone",
     address: "Address",

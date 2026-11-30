@@ -1,6 +1,6 @@
 "use client";
 
-import { Banknote, Landmark, Lock } from "lucide-react";
+import { Banknote, CreditCard, Landmark, Lock } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -13,6 +13,7 @@ import type { CartQuote } from "@/lib/domain/cart";
 import type { CheckoutErrors } from "@/lib/domain/checkout";
 import type { CheckoutMethod } from "@/lib/domain/settings";
 import { placeOrderAction } from "@/server/actions/storefront";
+import type { PayfastForm } from "@/server/payfast";
 import { CartLines } from "./CartLines";
 import { Receipt, ReceiptLine, ReceiptRule } from "./Receipt";
 import { useStore } from "./StoreProvider";
@@ -108,6 +109,11 @@ export function CheckoutForm({ formToken }: { formToken: string }) {
       });
       if (result.ok) {
         clearCart();
+        // A Payfast order is saved unpaid; the shopper now pays on Payfast's page.
+        if (result.payfast) {
+          goToPayfast(result.payfast);
+          return;
+        }
         router.push(result.orderUrl);
         return;
       }
@@ -135,6 +141,7 @@ export function CheckoutForm({ formToken }: { formToken: string }) {
     cod: <Banknote size={20} strokeWidth={1.6} />,
     bank_transfer: <Landmark size={20} strokeWidth={1.6} />,
     whatsapp: <WhatsAppIcon size={19} />,
+    payfast: <CreditCard size={20} strokeWidth={1.6} />,
   };
   const phoneOptional = method === "whatsapp";
 
@@ -343,6 +350,22 @@ export function CheckoutForm({ formToken }: { formToken: string }) {
       </div>
     </form>
   );
+}
+
+/** Posts the signed form to Payfast, as Payfast's integration requires. */
+function goToPayfast(payment: PayfastForm) {
+  const form = document.createElement("form");
+  form.method = "post";
+  form.action = payment.action;
+  for (const [name, value] of payment.fields) {
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = name;
+    input.value = value;
+    form.append(input);
+  }
+  document.body.append(form);
+  form.submit();
 }
 
 function Step({ number, title, children }: { number: number; title: string; children: ReactNode }) {

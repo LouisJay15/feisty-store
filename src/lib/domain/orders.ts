@@ -140,6 +140,7 @@ export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
   cod: "Cash on delivery",
   bank_transfer: "Bank transfer",
   whatsapp: "Arranged on WhatsApp",
+  payfast: "Payfast (card / instant EFT)",
 };
 
 export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {

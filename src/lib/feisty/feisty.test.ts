@@ -100,7 +100,7 @@ describe("Feisty™ settings", () => {
     expect(settings.theme).toEqual({ accent: FEISTY_PINK, fontPairing: "editorial", corners: "soft" });
     // Stored as digits only, the way wa.me links need it.
     expect(settings.contact.whatsapp).toBe("27837406232");
-    expect(settings.checkout).toMatchObject({ whatsapp: true, cashOnDelivery: false, bankTransfer: false });
+    expect(settings.checkout).toMatchObject({ payfast: true, whatsapp: true, cashOnDelivery: false, bankTransfer: false });
   });
 
   it("point the homepage at photos that exist", () => {

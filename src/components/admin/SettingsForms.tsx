@@ -289,7 +289,7 @@ export function SocialPanel() {
 
 /* --------------------------------------------------------------- checkout */
 
-export function CheckoutPanel() {
+export function CheckoutPanel({ payfast = "missing" }: { payfast?: "live" | "sandbox" | "missing" }) {
   const stored = useStoredSettings();
   const form = useSettingsDraft({
     read: (settings) => settings.checkout,
@@ -302,7 +302,7 @@ export function CheckoutPanel() {
   });
   const { draft, patch, errors } = form;
   const whatsappLive = isValidWhatsAppNumber(stored.contact.whatsapp);
-  const none = !draft.cashOnDelivery && !draft.bankTransfer && !draft.whatsapp;
+  const none = !draft.cashOnDelivery && !draft.bankTransfer && !draft.whatsapp && !(draft.payfast && payfast !== "missing");
 
   return (
     <SettingsPanel
@@ -316,6 +316,23 @@ export function CheckoutPanel() {
       testId="settings-checkout"
     >
       <div className="space-y-6">
+        <div className="space-y-3">
+          <Toggle
+            checked={draft.payfast}
+            onChange={(value) => patch({ payfast: value })}
+            label="Pay by card or instant EFT (Payfast)"
+            description="The order is saved here and the shopper pays on Payfast's page. It is marked paid only when Payfast's own notification has been verified."
+          />
+          {draft.payfast && payfast === "missing" && (
+            <Notice tone="warning">
+              Not shown to shoppers yet: the server has no Payfast keys. Add PAYFAST_MERCHANT_ID, PAYFAST_MERCHANT_KEY and
+              PAYFAST_PASSPHRASE in Netlify (Site configuration → Environment variables), then redeploy.
+            </Notice>
+          )}
+          {draft.payfast && payfast === "sandbox" && (
+            <Notice tone="info">Payfast sandbox: test payments only. Remove PAYFAST_SANDBOX in Netlify to take real payments.</Notice>
+          )}
+        </div>
         <Toggle
           checked={draft.cashOnDelivery}
           onChange={(value) => patch({ cashOnDelivery: value })}

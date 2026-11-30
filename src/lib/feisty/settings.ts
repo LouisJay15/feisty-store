@@ -65,15 +65,16 @@ export const FEISTY_SETTINGS: SettingsInput = {
   },
   social: {},
   checkout: {
-    // Until Payfast is connected (docs/feisty.md), orders come in on
-    // WhatsApp. Bank transfer stays off until Winona's bank details are in
-    // Settings → Checkout; pay on delivery does not suit a courier that
-    // only hands over to an adult with ID.
+    // Payfast (card / instant EFT) shows at checkout as soon as its keys are
+    // set on the server (docs/feisty.md). Bank transfer stays off until
+    // Winona's bank details are in Settings → Checkout; pay on delivery does
+    // not suit a courier that only hands over to an adult with ID.
+    payfast: true,
     whatsapp: true,
     cashOnDelivery: false,
     bankTransfer: false,
     bankTransferInstructions: "",
-    confirmationNote: "We'll be in touch to confirm your order, the courier fee and payment.",
+    confirmationNote: "We'll be in touch to confirm your order and its delivery.",
   },
   shipping: {
     methods: [
